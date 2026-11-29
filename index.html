@@ -3250,7 +3250,7 @@ function keyRect(v,sx,sy,sw,sh,W,Hh){const c=document.createElement("canvas");c.
   for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],m=Math.max(r,b);if(g>m+8){const k=Math.min(1,(g-m-8)/45);d[i+3]=Math.round(255*(1-k));d[i+1]=m}}
   x.putImageData(im,0,0);return c}
 async function gzBuild(){
-  if(innerWidth<821||still)return;                                   /* phones keep the lighter left↔right turn */
+  if(!matchMedia("(pointer:fine)").matches||still)return;            /* any mouse/trackpad, whatever the window width; touch phones keep the lighter turn */
   const v=document.createElement("video");v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";let url="";
   const wait=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej("timeout"),ms))]);
   const ready=()=>wait(new Promise((res,rej)=>{if(v.readyState>=2)return res();v.addEventListener("loadeddata",res,{once:true});v.addEventListener("error",rej,{once:true})}),20000);
