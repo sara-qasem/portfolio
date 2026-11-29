@@ -3222,7 +3222,7 @@ function loadPose(k){return new Promise(res=>{const v=document.createElement("vi
 const SPR=new Image();let sprOK=false;
 SPR.onload=()=>{sprOK=true;frames=[];const SW=SPR.naturalWidth/6,fh=SPR.naturalHeight/6;for(let k=0;k<NF;k++){const c=document.createElement("canvas");c.width=SW;c.height=fh;
     c.getContext("2d").drawImage(SPR,(k%6)*SW,Math.floor(k/6)*fh,SW,fh,0,0,SW,fh);frames.push(c)}
-  vcv.width=SW;vcv.height=fh;charEl.style.aspectRatio=SW+"/"+fh;charEl.classList.add("has-vid");vReady=true;loadPose("up");loadPose("down");setTimeout(gzBuild,600)};
+  vcv.width=SW;vcv.height=fh;charEl.style.aspectRatio=SW+"/"+fh;charEl.classList.add("has-vid");vReady=true;setTimeout(gzBuild,600)};   /* the old up/down overlays are retired: they left see-through patches */
 SPR.src="look-frames-hd.webp";
 vid.addEventListener("loadeddata",async()=>{
   if(sprOK||SPR.complete&&SPR.naturalWidth)return;   /* the sprite already did the work */
@@ -3251,9 +3251,14 @@ function keyRect(v,sx,sy,sw,sh,W,Hh){const c=document.createElement("canvas");c.
   x.putImageData(im,0,0);return c}
 async function gzBuild(){
   if(innerWidth<821||still)return;                                   /* phones keep the lighter left↔right turn */
-  const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";let url="";
-  try{url=URL.createObjectURL(await (await fetch("look-gaze.mp4")).blob());v.src=url;   /* whole clip in memory: every seek lands, on any server */
-    await new Promise((res,rej)=>{v.addEventListener("loadeddata",res,{once:true});v.addEventListener("error",rej,{once:true})});
+  const v=document.createElement("video");v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";let url="";
+  const wait=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej("timeout"),ms))]);
+  const ready=()=>wait(new Promise((res,rej)=>{if(v.readyState>=2)return res();v.addEventListener("loadeddata",res,{once:true});v.addEventListener("error",rej,{once:true})}),20000);
+  const seekOK=async t=>{await wait(seekTo(t,v),4000);return Math.abs(v.currentTime-t)<.06};
+  v.style.cssText="position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0";document.body.appendChild(v);   /* Safari decodes reliably when the video is in the page */
+  try{v.src="look-gaze.mp4";v.load();await ready();
+    if(!await seekOK(1.5)){url=URL.createObjectURL(await (await fetch("look-gaze.mp4")).blob());v.src=url;v.load();await ready();   /* server without ranges: whole clip in memory */
+      if(!await seekOK(1.5))throw "seek"}
     const VW=v.videoWidth,VH=v.videoHeight,DW=VW,DH=VH,s=1,[cx,cy,cw,ch]=GZ.crop;   /* full clip resolution, no downscale */
     const sx=VW*cx,sy=VH*cy,sw=VW*cw,sh=VH*ch,W=Math.round(sw*s),Hh=Math.round(sh*s);
     /* soft edges so the head layer melts into the still body */
@@ -3262,20 +3267,20 @@ async function gzBuild(){
     mx2.globalCompositeOperation="destination-in";const gh=mx2.createLinearGradient(0,0,W,0);
     gh.addColorStop(0,"rgba(0,0,0,0)");gh.addColorStop(.05,"#000");gh.addColorStop(.95,"#000");gh.addColorStop(1,"rgba(0,0,0,0)");mx2.fillStyle=gh;mx2.fillRect(0,0,W,Hh);
     GZ.core=[W*.05,0,W*.9,Hh*.9];   /* fully covered area: the still frame underneath is removed there */
-    await seekTo(7.9,v);GZ.base=keyRect(v,0,0,VW,VH,DW,DH);
+    await wait(seekTo(7.9,v),4000);GZ.base=keyRect(v,0,0,VW,VH,DW,DH);
     const fr=[];
     /* every 0.05s along the path the clip draws around her face (0.8s → 6.85s); gx/gy from the measured table. Blinks stay in,
        marked, so turns flow like real life — but she only ever comes to rest on open eyes. */
     const lab=t=>{for(let i=1;i<GZ_L.length;i++)if(t<=GZ_L[i][0]+1e-6){const a=GZ_L[i-1],b=GZ_L[i],k=(t-a[0])/(b[0]-a[0]);return [a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k]}return [0,0]};
-    for(let t=.8;t<=6.86;t+=.05){await seekTo(t,v);const [gx,gy]=lab(t);
+    for(let t=.8;t<=6.86;t+=.05){await wait(seekTo(t,v),4000);const [gx,gy]=lab(t);
       const c=keyRect(v,sx,sy,sw,sh,W,Hh),x=c.getContext("2d");x.globalCompositeOperation="destination-in";x.drawImage(mask,0,0);
-      const blob=await new Promise(r=>c.toBlob(r,"image/webp",.92));   /* kept compressed: big frames, little memory */
+      const blob=await new Promise(r=>c.toBlob(r,"image/webp",.92));if(!blob)throw "blob";   /* kept compressed (Safari keeps PNG): big frames, little memory */
       fr.push({blob,t,gx,gy,blink:GZ_BLINK.some(([a,b])=>t>a&&t<b)})}
     GZ.W=W;GZ.H=Hh;GZ.bm=new Map();
     GZ.frames=fr;GZ.at=[sx*s,sy*s];vcv.width=DW;vcv.height=DH;vctx.imageSmoothingQuality="high";GZ.key="";GZ.ready=true;
     for(const k of ["up","down"])if(poseF[k])poseF[k].style.display="none";
   }catch(e){GZ.ready=false}                                            /* local file or no video: keep the left↔right turn */
-  v.removeAttribute("src");v.load();if(url)URL.revokeObjectURL(url)}
+  v.removeAttribute("src");v.load();v.remove();if(url)URL.revokeObjectURL(url)}
 function gzDraw(tx,ty){
   /* the frames form a ring around her face, in the clip's own order (left → up → right → down). She glides along that ring by the
      shortest way and shows one real frame at a time — 0.05s apart — so the turn plays like video and the face never doubles. */
