@@ -1689,6 +1689,47 @@ html[dir="rtl"] .kp-name{font-family:inherit}
 @media (max-width:820px){.flow{grid-template-columns:1fr}.flow::before{top:0;bottom:0;inset-inline:21px auto;width:2px;height:auto}.flow li{padding-inline-start:64px}.flow li::before{position:absolute;inset-inline-start:0;top:0}}
 
 /* ---------------- CONTACT ---------------- */
+/* contact cards: four equal cards, icon on top */
+.c-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2);width:100%;max-width:1040px}
+.c-card{display:flex;flex-direction:column;align-items:center;gap:.55rem;padding:1.6rem 1rem 1.3rem;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(247,184,204,.18);transition:transform .25s,border-color .25s,background .25s}
+.c-card:hover{transform:translateY(-4px);border-color:rgba(232,80,138,.6);background:rgba(255,255,255,.08)}
+.c-ic{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(232,80,138,.14);border:1.5px solid rgba(232,80,138,.45);margin-bottom:.2rem}
+.c-ic svg{width:26px;height:26px;fill:none;stroke:var(--pink2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.c-card .label{color:var(--pink3)}
+.c-val{font-family:var(--f-mono);font-size:.92rem;color:#fff;direction:ltr;word-break:break-all;min-height:1.4em}
+.c-acts{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin-top:auto;padding-top:.3rem}
+.c-go{border:1.5px solid var(--accent);background:var(--accent);color:#fff;border-radius:999px;padding:.25rem .9rem;font-size:.78rem;font-weight:800}
+.c-go:hover{background:transparent;color:var(--pink1)}
+@media (max-width:980px){.c-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.c-grid{grid-template-columns:1fr}}
+
+/* quick-answers assistant */
+.qa-fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:60;display:flex;align-items:center;gap:.5rem;border:0;border-radius:999px;padding:.7rem 1.05rem .7rem .8rem;background:var(--ink);color:var(--pink1);box-shadow:0 10px 30px rgba(42,16,30,.3);font-weight:800;font-size:.9rem;cursor:pointer;transition:transform .2s}
+.qa-fab:hover{transform:translateY(-2px)}
+.qa-fab svg{width:24px;height:24px;fill:none;stroke:var(--pink2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.qa-fab .dot{position:absolute;top:6px;inset-inline-start:30px;width:9px;height:9px;border-radius:50%;background:#2BB673;box-shadow:0 0 0 3px var(--ink)}
+.qa{position:fixed;bottom:84px;inset-inline-start:18px;z-index:61;width:min(370px,calc(100vw - 36px));max-height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;border-radius:22px;background:#fff;box-shadow:0 24px 60px rgba(42,16,30,.28);overflow:hidden;transform-origin:bottom;animation:qaIn .25s ease}
+.qa[hidden]{display:none}
+@keyframes qaIn{from{opacity:0;transform:translateY(12px) scale(.97)}}
+.qa-top{display:flex;align-items:center;gap:.7rem;padding:.9rem 1rem;background:var(--ink);color:var(--pink1)}
+.qa-top img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:top;background:var(--pink2)}
+.qa-top b{display:block;font-size:.95rem}.qa-top small{color:var(--pink3);font-size:.75rem}
+.qa-x{margin-inline-start:auto;border:0;background:transparent;color:var(--pink2);font-size:1.1rem;cursor:pointer}
+.qa-log{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.55rem;background:var(--pink1)}
+.qa-m{max-width:86%;padding:.6rem .85rem;border-radius:16px;font-size:.88rem;line-height:1.55;background:#fff;color:var(--ink);align-self:flex-start;border-end-start-radius:4px;box-shadow:0 2px 6px rgba(42,16,30,.06)}
+.qa-m.me{align-self:flex-end;background:var(--accent);color:#fff;border-end-start-radius:16px;border-end-end-radius:4px}
+.qa-m bdi{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.qa-m a.qa-btn{display:inline-block;margin:.35rem .25rem 0 0;padding:.3rem .8rem;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:.8rem}
+.qa-m a.qa-btn:hover{background:var(--accent)}
+.qa-chips{display:flex;flex-wrap:wrap;gap:.4rem;padding:.7rem 1rem;border-top:1px solid #f4dbe4;background:#fff}
+.qa-chips button{border:1.5px solid var(--pink3);background:#fff;color:var(--ink);border-radius:999px;padding:.3rem .75rem;font-size:.8rem;font-weight:700;cursor:pointer}
+.qa-chips button:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.qa-in{display:flex;gap:.4rem;padding:.6rem .8rem .8rem;background:#fff}
+.qa-in input{flex:1;border:1.5px solid #f0d3de;border-radius:999px;padding:.5rem .9rem;font:inherit;font-size:.85rem;outline:none}
+.qa-in input:focus{border-color:var(--accent)}
+.qa-in button{border:0;border-radius:999px;background:var(--accent);color:#fff;padding:0 1rem;font-weight:800;cursor:pointer}
+@media (max-width:700px){.qa-fab .t{display:none}.qa-fab{padding:.75rem}}
+
 .contact{margin-top:var(--s5);padding:var(--s4) var(--s2);border-radius:28px;background:var(--ink);color:var(--pink1);text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--s3);position:relative;overflow:hidden}
 .contact h2{font-family:var(--f-big);font-weight:400;font-size:clamp(3rem,10vw,8rem);line-height:.95;color:#fff}
 :root[data-lang="ar"] .contact h2{font-family:var(--f-ar);font-weight:800;font-size:clamp(2.4rem,7vw,5.5rem);line-height:1.25}
@@ -2644,19 +2685,20 @@ html[dir="rtl"] .kp-name{font-family:inherit}
   <span class="label" style="color:var(--pink3)">Contact</span>
   <h2><span class="la">خلينا نشتغل سوا</span><span class="le">Let's work together</span></h2>
   <p><span class="la">عندك مشروع أو فكرة؟ احكيلي عنها.</span><span class="le">Have a project or an idea? Tell me about it.</span></p>
-  <div class="c-lines">
-    <div class="c-line"><span class="label"><span class="la">الإيميل</span><span class="le">Email</span></span>
-      <span class="mail" id="cMail">sarahmqqasem@gmail.com</span>
-      <button class="c-copy" type="button" data-copy="cMail"><span class="la">نسخ</span><span class="le">Copy</span></button></div>
-    <div class="c-line"><span class="label"><span class="la">الهاتف</span><span class="le">Phone</span></span>
-      <span class="mail" id="cPhone">+962 788 536 531</span>
-      <button class="c-copy" type="button" data-copy="cPhone"><span class="la">نسخ</span><span class="le">Copy</span></button></div>
+  <div class="c-grid">
+    <div class="c-card"><span class="c-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span><span class="label"><span class="la">الإيميل</span><span class="le">Email</span></span>
+      <span class="c-val" id="cMail">sarahmqqasem@gmail.com</span>
+      <div class="c-acts"><button class="c-copy" type="button" data-copy="cMail"><span class="la">نسخ</span><span class="le">Copy</span></button><a class="c-go" href="mailto:sarahmqqasem@gmail.com"><span class="la">ابعت إيميل</span><span class="le">Send email</span></a></div></div>
+    <div class="c-card"><span class="c-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3.8 9 3.4l1.6 4-2 1.4a11 11 0 0 0 6.6 6.6l1.4-2 4 1.6-.4 2.4a2 2 0 0 1-2 1.6A16 16 0 0 1 3 5.8a2 2 0 0 1 1.6-2Z"/></svg></span><span class="label"><span class="la">الهاتف وواتساب</span><span class="le">Phone & WhatsApp</span></span>
+      <span class="c-val" id="cPhone">+962 788 536 531</span>
+      <div class="c-acts"><button class="c-copy" type="button" data-copy="cPhone"><span class="la">نسخ</span><span class="le">Copy</span></button><a class="c-go" href="https://wa.me/962788536531" target="_blank" rel="noopener"><span class="la">واتساب</span><span class="le">WhatsApp</span></a></div></div>
+    <div class="c-card"><span class="c-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.6v.1M11.5 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M11.5 10.5V16"/></svg></span><span class="label">LinkedIn</span>
+      <span class="c-val">Sara Qasem</span>
+      <div class="c-acts"><a class="c-go" href="https://www.linkedin.com/in/sara-qasem-15062b250" target="_blank" rel="noopener"><span class="la">افتح البروفايل</span><span class="le">Open profile</span></a></div></div>
+    <div class="c-card"><span class="c-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 15.5h5M12.5 19.5v-6"/><path d="m10.6 17.8 1.9 1.9 1.9-1.9"/></svg></span><span class="label"><span class="la">السيرة الذاتية</span><span class="le">CV</span></span>
+      <span class="c-val">PDF</span>
+      <div class="c-acts"><a class="c-go" href="cv/Sara_Qasem_CV_AR.pdf" download>عربي</a><a class="c-go" href="cv/Sara_Qasem_CV_EN.pdf" download>English</a></div></div>
   </div>
-  <div class="c-btns">
-    <a class="btn" href="https://wa.me/962788536531" target="_blank" rel="noopener"><span class="la">راسلني واتساب</span><span class="le">Message on WhatsApp</span> <span class="arw">→</span></a>
-    <a class="btn btn-line c-mailbtn" href="mailto:sarahmqqasem@gmail.com"><span class="la">ابعت إيميل</span><span class="le">Send an email</span></a>
-  </div>
-  <div class="soc"><a href="https://www.linkedin.com/in/sara-qasem-15062b250" target="_blank" rel="noopener">LinkedIn</a></div>
 </section>
 
 <footer class="foot"><span class="ltr f-brand"><b class="logo" aria-hidden="true"></b>© 2026 Sara Qasem</span><span><span class="la">صُمم بحب</span><span class="le">Designed with care</span></span></footer>
@@ -2679,6 +2721,14 @@ html[dir="rtl"] .kp-name{font-family:inherit}
       <button class="tt-auto" type="button" id="ttAuto" aria-pressed="true">⟳ <span class="la">عرض تلقائي</span><span class="le">Auto spin</span></button></div>
   </div>
   <div class="tt-roster" id="ttRoster"></div>
+</div>
+<!-- quick-answers assistant: CV, contact, LinkedIn and latest work in one tap -->
+<button class="qa-fab" type="button" id="qaFab" aria-expanded="false" aria-controls="qa"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A2.5 2.5 0 0 1 3 13.5v-8"/><path d="M8 8.5h8M8 11.5h5"/></svg><i class="dot" aria-hidden="true"></i><span class="t"><span class="la">اسأل سارة</span><span class="le">Ask Sara</span></span></button>
+<div class="qa" id="qa" hidden role="dialog" aria-label="Quick answers">
+  <div class="qa-top"><img src="mascot/ok.png" alt=""><div><b>Sara Qasem</b><small><span class="la">بترد عليك فوراً</span><span class="le">Replies instantly</span></small></div><button class="qa-x" type="button" aria-label="Close">✕</button></div>
+  <div class="qa-log" id="qaLog" aria-live="polite"></div>
+  <div class="qa-chips" id="qaChips"></div>
+  <form class="qa-in" id="qaForm"><input id="qaText" type="text" autocomplete="off" placeholder="…"><button type="submit"><span class="la">إرسال</span><span class="le">Send</span></button></form>
 </div>
 <!-- mascot: Sara's character keeps the identity section company -->
 <div class="mascot" id="mascot" aria-live="polite">
@@ -2715,6 +2765,47 @@ document.querySelectorAll(".c-copy").forEach(b=>b.addEventListener("click",async
   const el=document.getElementById(b.dataset.copy),t=el.textContent.trim(),ar=document.documentElement.dataset.lang==="ar";
   try{await navigator.clipboard.writeText(t)}catch(e){const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}
   const old=b.innerHTML;b.textContent=ar?"تم النسخ ✓":"Copied ✓";setTimeout(()=>b.innerHTML=old,1500)}));
+/* ---------- quick-answers assistant: no AI, just the things clients ask for most ---------- */
+(function(){
+  const fab=document.getElementById("qaFab"),box=document.getElementById("qa"),log=document.getElementById("qaLog"),chips=document.getElementById("qaChips"),form=document.getElementById("qaForm"),inp=document.getElementById("qaText");
+  if(!fab)return;
+  const bi=(a,e)=>`<span class="la">${a}</span><span class="le">${e}</span>`;
+  const btn=(href,a,e,dl)=>`<a class="qa-btn" href="${href}"${dl?" download":' target="_blank" rel="noopener"'}>${bi(a,e)}</a>`;
+  const go=(id,a,e)=>`<a class="qa-btn" href="#${id}" data-qa-go="${id}">${bi(a,e)}</a>`;
+  const A={
+    cv:{q:["سيرة","سي في","cv","resume","السيفي"],me:bi("ابعتيلي الـ CV","Send me your CV"),
+        a:bi("أكيد! هاي سيرتي الذاتية PDF بالنسختين:","Sure! Here’s my CV as a PDF, in both languages:")+"<br>"+btn("cv/Sara_Qasem_CV_EN.pdf","English","English",1)+btn("cv/Sara_Qasem_CV_AR.pdf","عربي","Arabic",1)},
+    phone:{q:["رقم","تلفون","هاتف","واتس","phone","number","whatsapp","call"],me:bi("رقم التواصل","Your phone number"),
+        a:bi("رقمي <bdi dir=\"ltr\"><b>+962 788 536 531</b></bdi>، وبرد أسرع على واتساب:","My number is <b>+962 788 536 531</b>, and I reply fastest on WhatsApp:")+"<br>"+btn("https://wa.me/962788536531","راسلني واتساب","WhatsApp me")+btn("tel:+962788536531","اتصال","Call")},
+    email:{q:["ايميل","إيميل","بريد","mail","email"],me:bi("الإيميل","Your email"),
+        a:bi("إيميلي <bdi dir=\"ltr\"><b>sarahmqqasem@gmail.com</b></bdi>","My email is <b>sarahmqqasem@gmail.com</b>")+"<br>"+btn("mailto:sarahmqqasem@gmail.com","ابعت إيميل","Send an email")},
+    linkedin:{q:["لينكد","linkedin","لينكدان"],me:bi("رابط لينكد إن","Your LinkedIn"),
+        a:bi("هاد بروفايلي على لينكد إن:","Here’s my LinkedIn profile:")+"<br>"+btn("https://www.linkedin.com/in/sara-qasem-15062b250","افتح لينكد إن","Open LinkedIn")},
+    work:{q:["اعمال","أعمال","شغل","بورتفوليو","مشاريع","work","projects","portfolio","latest"],me:bi("آخر أعمالك","Your latest work"),
+        a:bi("آخر شغلي: هويات بصرية جديدة (شموع، سكوبس أوف جوي، فلامتشيك)، 15 مشهد أنيميشن جديد، وكتب مدرسية كاملة. اختار:","My latest work: new brand identities (Shomou, Scoops of Joy, Flamchick), 15 new animated scenes, and full school books. Pick one:")+"<br>"+go("identity","الهويات البصرية","Brand identities")+go("motion","الأنيميشن","Animation")+go("print","الكتب","Books")},
+    hire:{q:["سعر","تكلفة","price","cost","hire","توظيف","شغل معك","مشروع","project"],me:bi("بدي أشتغل معك","I’d like to work with you"),
+        a:bi("بكل سرور! احكيلي عن مشروعك على واتساب أو الإيميل، وبرد عليك بأقرب وقت.","Gladly! Tell me about your project on WhatsApp or email and I’ll get back to you soon.")+"<br>"+btn("https://wa.me/962788536531","واتساب","WhatsApp")+btn("mailto:sarahmqqasem@gmail.com","إيميل","Email")}
+  };
+  const ORDER=["cv","phone","linkedin","work","email","hire"];
+  function add(html,me){const m=document.createElement("div");m.className="qa-m"+(me?" me":"");m.innerHTML=html;log.appendChild(m);log.scrollTop=log.scrollHeight}
+  function answer(k){const x=A[k];add(x.me,true);setTimeout(()=>add(x.a),350)}
+  chips.innerHTML=ORDER.map(k=>`<button type="button" data-k="${k}">${A[k].me}</button>`).join("");
+  chips.addEventListener("click",e=>{const b=e.target.closest("button");if(b)answer(b.dataset.k)});
+  log.addEventListener("click",e=>{const a=e.target.closest("[data-qa-go]");if(!a)return;e.preventDefault();close();document.getElementById(a.dataset.qaGo)?.scrollIntoView({behavior:"smooth"})});
+  form.addEventListener("submit",e=>{e.preventDefault();const t=inp.value.trim();if(!t)return;inp.value="";const s=t.toLowerCase();
+    const k=ORDER.find(k=>A[k].q.some(w=>s.includes(w)));
+    add(t.replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c])),true);
+    setTimeout(()=>add(k?A[k].a:bi("ما فهمت عليك تماماً 🙈 اختار من الأزرار تحت، أو راسلني مباشرة:","I didn’t quite catch that 🙈 pick a button below, or message me directly:")+"<br>"+btn("https://wa.me/962788536531","واتساب","WhatsApp")),350)});
+  let started=false;
+  const ph=()=>inp.placeholder=document.documentElement.dataset.lang==="ar"?"اكتب سؤالك…":"Type a question…";ph();
+  new MutationObserver(ph).observe(document.documentElement,{attributes:true,attributeFilter:["data-lang"]});
+  function open(){box.hidden=false;fab.setAttribute("aria-expanded","true");
+    if(!started){started=true;add(bi("أهلاً! 👋 أنا سارة. شو بتحب أبعتلك؟","Hi! 👋 I’m Sara. What can I send you?"))}}
+  function close(){box.hidden=true;fab.setAttribute("aria-expanded","false")}
+  fab.addEventListener("click",()=>box.hidden?open():close());
+  box.querySelector(".qa-x").addEventListener("click",close);
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden)close()});
+})();
 /* ---------- social media: one client at a time ---------- */
 (function(){
   const C=[{"k": "panthera", "fol": "21.7K", "fing": "96", "hl": ["Rings", "Bracelets", "Necklaces", "Gifts", "New"], "ar": "بانثيرا ألبا", "en": "Panthera Alba", "far": "مجوهرات", "fen": "Jewellery", "h": "panthera.alba", "posts": ["post-01.jpg", "post-02.jpg", "post-03.jpg", "post-04.jpg", "post-05.jpg", "post-06.jpg", "post-07.jpg", "post-08.jpg", "post-09.jpg", "post-10.jpg"]}, {"k": "trunks", "fol": "12.4K", "fing": "318", "hl": ["New", "Games", "Events", "Offers", "Team"], "ar": "ترنكس جيمز", "en": "Trunks Games", "far": "ألعاب فيديو", "fen": "Video games", "h": "trunks.games", "posts": ["post-01.jpg", "post-02.jpg", "post-03.jpg", "post-04.jpg", "post-05.jpg", "post-06.jpg", "post-07.jpg", "post-08.jpg"]}, {"k": "remal", "fol": "8,920", "fing": "204", "hl": ["Turkey", "Georgia", "Egypt", "Umrah", "Offers"], "ar": "رمال تورز · عروض السفر", "en": "Remal Tours · Travel offers", "far": "سياحة وسفر", "fen": "Travel", "h": "remal.tours", "posts": ["post-01.jpg", "post-02.jpg", "post-03.jpg", "post-04.jpg", "post-05.jpg", "post-06.jpg", "post-07.jpg", "post-08.jpg", "post-09.jpg", "post-10.jpg", "post-11.jpg", "post-12.jpg", "post-13.jpg"]}, {"k": "remal-eid", "fol": "8,920", "fing": "204", "hl": ["Eid", "Friday", "Hajj", "Ramadan", "Travel"], "ar": "رمال تورز · مناسبات", "en": "Remal Tours · Occasions", "far": "سياحة وسفر", "fen": "Travel", "h": "remal.tours", "posts": ["post-01.jpg", "post-02.jpg", "post-03.jpg", "post-04.jpg", "post-05.jpg", "post-06.jpg", "post-07.jpg", "post-08.jpg"]}, {"k": "ravv", "fol": "6,310", "fing": "150", "hl": ["Fresh", "Mango", "Berry", "Citrus", "Green"], "ar": "راف", "en": "RAVV", "far": "عصائر طبيعية", "fen": "Natural juices", "h": "ravv.juice", "posts": ["post-01.jpg", "post-02.jpg", "post-03.jpg", "post-04.jpg", "post-05.jpg", "post-06.jpg", "post-07.jpg", "post-08.jpg", "post-09.jpg"]}, {"k": "assembla", "fol": "3,480", "fing": "122", "hl": ["AI", "Team", "Offers", "Clients", "Tips"], "ar": "أسمبلا", "en": "assembla", "far": "حلول برمجية بالذكاء الاصطناعي", "fen": "AI software", "h": "assembla.ai", "posts": ["post-01.jpg", "post-02.jpg", "post-03.jpg", "post-04.jpg", "post-05.jpg", "post-06.jpg"]}];
