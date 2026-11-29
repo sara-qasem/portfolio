@@ -3238,23 +3238,20 @@ vid.addEventListener("error",()=>vid.remove());
 let lastF=-1;
 function drawLook(p){const f=Math.round((gazeTime(p)-T_A)/(T_B-T_A)*(frames.length-1));if(f===lastF)return;lastF=f;   /* one clean frame, never two blended */
   vctx.clearRect(0,0,vcv.width,vcv.height);vctx.drawImage(frames[Math.max(0,Math.min(frames.length-1,f))],0,0)}
-/* ---------- 2D gaze: look-gaze.mp4 (head looks around: right, up, down, left…) ----------
+/* ---------- 2D gaze: look-gaze.mp4 (head looks all eight ways: left, up-left, up, up-right, right, down-right, down, down-left) ----------
    Frames are keyed once into head-sized canvases and tagged with where she looks (x: -1 left … 1 right, y: -1 up … 1 down,
-   as the viewer sees it). The body comes from one still frame; only the head layer changes. Blinks are skipped. */
+   as the viewer sees it). The body comes from one still frame; only the head layer changes. Blinks and in-between blurs are left out. */
 const GZ={ready:false,frames:[],base:null,cur:-1,sx:0,sy:0,crop:[.18,.02,.64,.44]};window.SQ_GAZE=GZ;
-const GZ_A=[[.1,0,0],[.3,.05,0],[.8,.85,0],[1.1,1,0],[1.4,1,-.3],[1.9,1,0],[2.4,1,-.1],[2.55,.75,-.75],[2.8,.25,-.3],[3,.05,-.3],[3.3,0,-1],
-  [3.6,.4,-.9],[3.9,.25,-.5],[4.2,.25,-.6],[4.4,.3,-.5],[4.9,.9,.6],[5.3,.9,.6],[5.7,-.1,.1],[5.9,-.8,0],[6.2,-1,0],[6.5,-1,.15],
-  [6.8,0,.7],[7,0,.9],[7.2,.3,.6],[7.4,.4,.5],[7.8,.55,.45],[8.1,.55,.45],[8.6,.1,0],[9,0,0],[9.9,0,0]];
-const GZ_SKIP=[[.35,.55],[1.55,1.75],[4.45,4.85],[5.35,5.65],[6.55,6.75],[8.25,8.45]];
-function gzLabel(t){for(let i=1;i<GZ_A.length;i++)if(t<=GZ_A[i][0]){const a=GZ_A[i-1],b=GZ_A[i],k=(t-a[0])/(b[0]-a[0]);return [a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k]}return [0,0]}
+const GZ_L=[[0,0.02,0.00],[0.1,0.02,0.00],[0.2,0.01,0.00],[0.3,-0.02,0.01],[0.4,-0.07,0.01],[0.8,-0.89,-0.01],[0.9,-1.00,-0.07],[1,-1.00,-0.10],[1.1,-1.00,-0.13],[1.2,-1.00,-0.14],[1.3,-1.00,-0.24],[1.4,-1.00,-0.43],[1.5,-1.00,-0.71],[1.6,-1.00,-0.80],[1.7,-1.00,-0.86],[1.8,-1.00,-0.90],[1.9,-1.00,-0.93],[2,-1.00,-0.96],[2.1,-1.00,-1.00],[2.4,-0.27,-1.00],[2.5,-0.05,-1.00],[2.6,0.04,-1.00],[2.7,0.10,-1.00],[3,0.49,-1.00],[3.1,0.61,-1.00],[3.2,0.66,-1.00],[3.3,0.58,-1.00],[3.4,0.59,-1.00],[3.5,0.73,-1.00],[3.6,0.73,-1.00],[3.7,0.75,-1.00],[3.8,0.81,-0.97],[3.9,0.88,-0.80],[4,0.95,-0.51],[4.1,0.98,-0.43],[4.2,0.98,-0.37],[4.3,1.00,-0.33],[4.4,1.00,-0.31],[4.7,0.99,0.14],[4.8,0.97,0.43],[4.9,0.97,0.53],[5,0.97,0.59],[5.1,0.96,0.63],[5.2,0.95,0.64],[5.3,0.87,0.69],[5.4,0.78,0.71],[5.5,0.67,0.76],[5.8,0.11,0.81],[5.9,-0.02,0.81],[6,-0.31,0.80],[6.1,-0.61,0.76],[6.4,-0.94,0.64],[6.5,-0.97,0.61],[6.6,-1.00,0.59],[6.7,-1.00,0.57],[6.8,-1.00,0.54],[7.3,-0.15,0.14],[7.5,-0.05,0.06],[7.7,0.01,0.03],[7.9,0.02,0.00]];
 function keyRect(v,sx,sy,sw,sh,W,Hh){const c=document.createElement("canvas");c.width=W;c.height=Hh;const x=c.getContext("2d",{willReadFrequently:true});
   x.drawImage(v,sx,sy,sw,sh,0,0,W,Hh);const im=x.getImageData(0,0,W,Hh),d=im.data;
   for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],m=Math.max(r,b);if(g>m+8){const k=Math.min(1,(g-m-8)/45);d[i+3]=Math.round(255*(1-k));d[i+1]=m}}
   x.putImageData(im,0,0);return c}
 async function gzBuild(){
   if(innerWidth<821||still)return;                                   /* phones keep the lighter left↔right turn */
-  const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";v.src="look-gaze.mp4";
-  try{await new Promise((res,rej)=>{v.addEventListener("loadeddata",res,{once:true});v.addEventListener("error",rej,{once:true})});
+  const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";let url="";
+  try{url=URL.createObjectURL(await (await fetch("look-gaze.mp4")).blob());v.src=url;   /* whole clip in memory: every seek lands, on any server */
+    await new Promise((res,rej)=>{v.addEventListener("loadeddata",res,{once:true});v.addEventListener("error",rej,{once:true})});
     const VW=v.videoWidth,VH=v.videoHeight,DW=vcv.width,DH=vcv.height,s=DW/VW,[cx,cy,cw,ch]=GZ.crop;
     const sx=VW*cx,sy=VH*cy,sw=VW*cw,sh=VH*ch,W=Math.round(sw*s),Hh=Math.round(sh*s);
     /* soft edges so the head layer melts into the still body */
@@ -3262,15 +3259,15 @@ async function gzBuild(){
     const gv=mx2.createLinearGradient(0,0,0,Hh);gv.addColorStop(0,"#000");gv.addColorStop(.78,"#000");gv.addColorStop(1,"rgba(0,0,0,0)");mx2.fillStyle=gv;mx2.fillRect(0,0,W,Hh);
     mx2.globalCompositeOperation="destination-in";const gh=mx2.createLinearGradient(0,0,W,0);
     gh.addColorStop(0,"rgba(0,0,0,0)");gh.addColorStop(.08,"#000");gh.addColorStop(.92,"#000");gh.addColorStop(1,"rgba(0,0,0,0)");mx2.fillStyle=gh;mx2.fillRect(0,0,W,Hh);
-    await seekTo(9.5,v);GZ.base=keyRect(v,0,0,VW,VH,DW,DH);
+    await seekTo(7.9,v);GZ.base=keyRect(v,0,0,VW,VH,DW,DH);
     const fr=[];
-    for(let t=0;t<=9.9;t+=.1){if(GZ_SKIP.some(([a,b])=>t>a&&t<b))continue;await seekTo(t,v);
+    for(const [t,gx,gy] of GZ_L){await seekTo(t,v);                  /* gx/gy measured per frame from head turn and tilt, as the viewer sees it */
       const c=keyRect(v,sx,sy,sw,sh,W,Hh),x=c.getContext("2d");x.globalCompositeOperation="destination-in";x.drawImage(mask,0,0);
-      const [gx,gy]=gzLabel(t);fr.push({c,gx:-gx,gy})}   /* labels were written from her side: flip to the viewer's */
+      fr.push({c,gx,gy})}
     GZ.frames=fr;GZ.at=[sx*s,sy*s];GZ.ready=true;
     for(const k of ["up","down"])if(poseF[k])poseF[k].style.display="none";
   }catch(e){GZ.ready=false}                                            /* local file or no video: keep the left↔right turn */
-  v.removeAttribute("src");v.load()}
+  v.removeAttribute("src");v.load();if(url)URL.revokeObjectURL(url)}
 function gzDraw(tx,ty){
   const n=performance.now(),dt=Math.min(.05,(n-(GZ.t||n))/1000);GZ.t=n;const k=1-Math.exp(-4.5*dt);
   GZ.sx+=(tx-GZ.sx)*k;GZ.sy+=(ty-GZ.sy)*k;
