@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" href="brand/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Amiri:wght@700&family=Fredoka:wght@700&family=Changa:wght@700&family=Noto+Sans+Arabic:wght@400&family=Tajawal:wght@500;700&family=Cairo:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Libre+Caslon+Display&family=Bagel+Fat+One&family=Caveat:wght@600;700&family=Josefin+Sans:wght@300;400;700&family=Almarai:wght@300;400;800&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Amiri:wght@700&family=Fredoka:wght@700&family=Changa:wght@700&family=Noto+Sans+Arabic:wght@400&family=Tajawal:wght@500;700&family=Montserrat:wght@500;700&family=Baloo+2:wght@700&family=Cairo:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Libre+Caslon+Display&family=Bagel+Fat+One&family=Caveat:wght@600;700&family=Josefin+Sans:wght@300;400;700&family=Almarai:wght@300;400;800&family=JetBrains+Mono&display=swap">
 <style>
 /* ============================================================
    DESIGN SYSTEM
@@ -543,6 +543,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
 .cs-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .cs-img:hover img{transform:scale(1.03)}
 .cs-hero{aspect-ratio:16/10}
+.cs-hero.cs-port{aspect-ratio:4/5;max-width:620px;margin-inline:auto;width:100%}
 .cs-row{display:grid;grid-template-columns:1fr 1.4fr;gap:var(--s2);align-items:start}
 .cs-row .cs-img{aspect-ratio:auto}
 .cs-fig{margin:0;display:flex;flex-direction:column;gap:.5rem}
@@ -1866,7 +1867,7 @@ html[dir="rtl"] .kp-name{font-family:inherit}
     <p class="lead"><span class="la">كل مشروع باسمه، وكل واحد بيوديك على قسمه.</span><span class="le">Every project by name — each one leads to its section.</span></p>
   </header>
   <div class="windex rv">
-    <a class="wrow" href="#identity"><span class="n">01</span><span class="t"><span class="la">الهوية البصرية</span><span class="le">Brand Identity</span></span><span class="d"><span class="la">8 هويات: البرنس، تخصّصي، سيرا، ديناميت، أمواج، لاروش، السراب، موكي</span><span class="le">8 identities: Al Prince, Takhasosi, CERA, Dynamite, Amwaj, La Roche, Al Sarab, MOKI</span></span><span class="y">2025</span><span class="go"><span class="arw">→</span></span></a>
+    <a class="wrow" href="#identity"><span class="n">01</span><span class="t"><span class="la">الهوية البصرية</span><span class="le">Brand Identity</span></span><span class="d"><span class="la">8 هويات: شموع، تخصّصي، سيرا، سكوبس أوف جوي، أمواج، لاروش، السراب، موكي</span><span class="le">8 identities: Shomou, Takhasosi, CERA, Scoops of Joy, Amwaj, La Roche, Al Sarab, MOKI</span></span><span class="y">2025</span><span class="go"><span class="arw">→</span></span></a>
     <a class="wrow" href="#social"><span class="n">02</span><span class="t"><span class="la">سوشال ميديا</span><span class="le">Social Media</span></span><span class="d"><span class="la">حملات وبوستات لرمال، بانثيرا، راف، ترانكس وأسمبلا</span><span class="le">Campaigns and posts for Remal, Panthera, Ravv, Trunks and Assembla</span></span><span class="y">2024</span><span class="go"><span class="arw">→</span></span></a>
     <a class="wrow" href="#print"><span class="n">03</span><span class="t"><span class="la">تصميم الكتب</span><span class="le">Book Design</span></span><span class="d"><span class="la">21 كتاب مدرسي من 6 سلاسل: أغلفة، صفحات داخلية، أدلة معلّم وبطاقات</span><span class="le">21 books: Talking Time, Speak to Lead, Setup English, Trendy, Navigator and Big Thinkers</span></span><span class="y">2025</span><span class="go"><span class="arw">→</span></span></a>
     <a class="wrow" href="#motion"><span class="n">04</span><span class="t"><span class="la">موشن وفيديو</span><span class="le">Motion & Video</span></span><span class="d"><span class="la">حلقة حمدان، وقصص متحركة بتفتح على صفحات الكتب</span><span class="le">The Hamdan episode, and animated stories that open on their book pages</span></span><span class="y">2025</span><span class="go"><span class="arw">→</span></span></a>
@@ -1884,10 +1885,10 @@ html[dir="rtl"] .kp-name{font-family:inherit}
   </header>
   <div class="lg-head rv"><h3><span class="la">معرض الشعارات</span><span class="le">Logofolio</span></h3><span class="label"><span class="la">8 شعارات · اضغط على الشعار لتشوف هويته</span><span class="le">8 logos · tap a logo to see its identity</span></span></div>
   <div class="logofolio rv">
-    <button class="lg" type="button" data-brand="alprince" data-ar="عصائر البرنس" data-en="Al Prince Juices" aria-expanded="false" aria-controls="csPanels"><span class="lg-badge"><span class="la">هوية كاملة</span><span class="le">Full identity</span></span><span class="lg-img"><img src="identity/logos/alprince.png" alt="Al Prince Juices logo" loading="lazy"></span><span class="lg-cap"><b><span class="la">عصائر البرنس</span><span class="le">Al Prince Juices</span></b><small><span class="la">عصائر طبيعية</span><span class="le">Natural juices</span></small></span></button>
+    <button class="lg" type="button" data-brand="shomou" data-ar="شموع" data-en="Shomou" aria-expanded="false" aria-controls="csPanels"><span class="lg-badge"><span class="la">هوية كاملة</span><span class="le">Full identity</span></span><span class="lg-img"><img src="identity/logos/shomou.png" alt="Shomou logo" loading="lazy"></span><span class="lg-cap"><b><span class="la">شموع</span><span class="le">Shomou</span></b><small><span class="la">شموع عطرية</span><span class="le">Scented candles</span></small></span></button>
     <button class="lg" type="button" data-brand="takhasosi" data-ar="مجمع القريات التخصصي الطبي" data-en="Takhasosi Clinic" aria-expanded="false" aria-controls="csPanels"><span class="lg-badge"><span class="la">هوية كاملة</span><span class="le">Full identity</span></span><span class="lg-img"><img src="identity/logos/takhasosi.png" alt="Takhasosi Clinic logo" loading="lazy"></span><span class="lg-cap"><b><span class="la">مجمع القريات التخصصي الطبي</span><span class="le">Takhasosi Clinic</span></b><small><span class="la">مجمع طبي</span><span class="le">Medical centre</span></small></span></button>
     <button class="lg" type="button" data-brand="cera" data-ar="سيرا" data-en="CERA" aria-expanded="false" aria-controls="csPanels"><span class="lg-badge"><span class="la">هوية كاملة</span><span class="le">Full identity</span></span><span class="lg-img"><img src="identity/logos/cera.png" alt="CERA logo" loading="lazy"></span><span class="lg-cap"><b><span class="la">سيرا</span><span class="le">CERA</span></b><small><span class="la">مستلزمات طب الأسنان</span><span class="le">Dental supplies</span></small></span></button>
-    <button class="lg" type="button" data-brand="dynamite" data-ar="ذا داينمايت بوكس" data-en="The Dynamite Box" aria-expanded="false" aria-controls="csPanels"><span class="lg-badge"><span class="la">هوية كاملة</span><span class="le">Full identity</span></span><span class="lg-img"><img src="identity/logos/dynamite.png" alt="The Dynamite Box logo" loading="lazy"></span><span class="lg-cap"><b><span class="la">ذا داينمايت بوكس</span><span class="le">The Dynamite Box</span></b><small><span class="la">مطعم برجر</span><span class="le">Burger restaurant</span></small></span></button>
+    <button class="lg" type="button" data-brand="scoops" data-ar="سكوبس أوف جوي" data-en="Scoops of Joy" aria-expanded="false" aria-controls="csPanels"><span class="lg-badge"><span class="la">هوية كاملة</span><span class="le">Full identity</span></span><span class="lg-img"><img src="identity/logos/scoops.png" alt="Scoops of Joy logo" loading="lazy"></span><span class="lg-cap"><b><span class="la">سكوبس أوف جوي</span><span class="le">Scoops of Joy</span></b><small><span class="la">آيس كريم</span><span class="le">Ice cream</span></small></span></button>
     <button class="lg" type="button" data-brand="amwaj" data-ar="أمواج الخليج" data-en="Amwaj Al Khaleej" aria-expanded="false" aria-controls="csPanels"><span class="lg-badge"><span class="la">هوية كاملة</span><span class="le">Full identity</span></span><span class="lg-img"><img src="identity/logos/amwaj.png" alt="Amwaj Al Khaleej logo" loading="lazy"></span><span class="lg-cap"><b><span class="la">أمواج الخليج</span><span class="le">Amwaj Al Khaleej</span></b><small><span class="la">مياه</span><span class="le">Water company</span></small></span></button>
     <button class="lg" type="button" data-brand="laroche" data-ar="لا روش" data-en="La Roche" aria-expanded="false" aria-controls="csPanels"><span class="lg-badge"><span class="la">هوية كاملة</span><span class="le">Full identity</span></span><span class="lg-img"><img src="identity/logos/laroche.png" alt="La Roche logo" loading="lazy"></span><span class="lg-cap"><b><span class="la">لا روش</span><span class="le">La Roche</span></b><small><span class="la">شوكولاتة</span><span class="le">Chocolate</span></small></span></button>
     <button class="lg" type="button" data-brand="alsarab" data-ar="مطاعم السراب" data-en="Al Sarab" aria-expanded="false" aria-controls="csPanels"><span class="lg-badge"><span class="la">هوية كاملة</span><span class="le">Full identity</span></span><span class="lg-img"><img src="identity/logos/alsarab.png" alt="Al Sarab logo" loading="lazy"></span><span class="lg-cap"><b><span class="la">مطاعم السراب</span><span class="le">Al Sarab</span></b><small><span class="la">مأكولات بحرية</span><span class="le">Seafood restaurant</span></small></span></button>
@@ -1895,111 +1896,96 @@ html[dir="rtl"] .kp-name{font-family:inherit}
   </div>
   <!-- identity panels: one opens under the grid when its logo is clicked -->
   <div class="cs-panels" id="csPanels">
-    <div class="cs-panel" data-brand="dynamite" hidden>
+    <div class="cs-panel" data-brand="shomou" hidden>
       <button class="cs-close" type="button" aria-label="Close">✕</button>
-  <div class="cs" style="--brand:#C92524">
+  <div class="cs" style="--brand:#4A1F0E">
     <div class="cs-head">
       <div>
         <span class="label"><span class="la">دراسة حالة · هوية بصرية كاملة</span><span class="le">Case study · Full brand identity</span></span>
-        <h3 class="cs-title"><span class="la">ذا داينمايت بوكس</span><span class="le">The Dynamite Box</span></h3>
+        <h3 class="cs-title"><span class="la">شموع</span><span class="le">Shomou</span></h3>
       </div>
-      <p class="cs-story"><span class="la">مطعم برجر مستقل وبسيط يقدّم برجر طازج عالي الجودة ومعدّ بعناية. الشعار دائرة ذهبية بكلمة DYNAMITE بين شريطين أحمرين متل طبقات البرجر، وطاقة ألوان دافئة بتفتح الشهية.</span><span class="le">A simple, independent burger restaurant serving fresh, high-quality burgers made with care. A gold circle holds the word DYNAMITE between two red bars, stacked like a burger, in warm colours that spark appetite.</span></p>
+      <p class="cs-story"><span class="la">علامة شموع عطرية طبيعية بشعار عربي هندسي مبني من دوائر وأقواس ناعمة، وشعار «ضوءٌ له إحساس». من منحنيات الشعار طلع باترن هندسي بدرجات البني والعسلي، بيعطي إحساس دافي وهادي على العلب والأكياس والواجهة.</span><span class="le">A natural scented-candle brand with a geometric Arabic logo built from soft circles and arcs, and the line “Light with feeling.” The logo’s curves become a geometric pattern in browns and honey that brings a warm, calm mood to boxes, bags and the storefront.</span></p>
     </div>
-    <button class="cs-img cs-hero" type="button" data-zoom="identity/dynamite/hero.jpg" data-ar="ذا داينمايت بوكس" data-en="The Dynamite Box"><img src="identity/dynamite/hero.jpg" alt="The Dynamite Box identity on a cup, burger box and card" loading="lazy"></button>
+    <button class="cs-img cs-hero cs-port" type="button" data-zoom="identity/shomou/hero.jpg" data-ar="شموع" data-en="Shomou"><img src="identity/shomou/hero.jpg" alt="Shomou shopping bag and gift box" loading="lazy"></button>
     <div class="cs-row">
-      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/dynamite/construction.jpg" data-ar="المساحة الآمنة" data-en="Clear space"><img src="identity/dynamite/construction.jpg" alt="Logo clear-space guide" loading="lazy"></button>
-        <figcaption><span class="la">المساحة الآمنة حول الشعار = 1x</span><span class="le">Clear space around the logo = 1x</span></figcaption></figure>
-      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/dynamite/logo-versions.jpg" data-ar="نسخ الشعار" data-en="Logo versions"><img src="identity/dynamite/logo-versions.jpg" alt="Six logo versions" loading="lazy"></button>
-        <figcaption><span class="la">نسخ الشعار: أساسي، أفقي، عمودي، أيقونة، معكوس، أسود</span><span class="le">Versions: primary, horizontal, stacked, icon, reversed, black</span></figcaption></figure>
+      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/shomou/core.jpg" data-ar="الهوية الأساسية" data-en="Core sheet"><img src="identity/shomou/core.jpg" alt="Brand identity core sheet" loading="lazy"></button>
+        <figcaption><span class="la">الشعار والألوان والخطوط والباترن والأيقونات</span><span class="le">Logo, colours, type, pattern and icons</span></figcaption></figure>
+      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/shomou/box.jpg" data-ar="الشمعة وعلبتها" data-en="Candle & box"><img src="identity/shomou/box.jpg" alt="Candle jar and box" loading="lazy"></button>
+        <figcaption><span class="la">الشمعة وعلبتها بنكهة فانيلا وعنبر</span><span class="le">The Vanilla Amber candle and its box</span></figcaption></figure>
     </div>
     <div class="cs-sys">
       <div class="cs-pal">
-        <div style="--c:#FFB719;--t:#28231F"><b>Gold</b><code>#FFB719</code></div>
-        <div style="--c:#C92524;--t:#fff"><b>Red</b><code>#C92524</code></div>
-        <div style="--c:#AD681E;--t:#fff"><b>Toast</b><code>#AD681E</code></div>
-        <div style="--c:#FFF5DF;--t:#28231F"><b>Cream</b><code>#FFF5DF</code></div>
-        <div style="--c:#28231F;--t:#fff"><b>Charcoal</b><code>#28231F</code></div>
+        <div style="--c:#4A1F0E;--t:#fff"><b>Deep Brown</b><code>#4A1F0E</code></div>
+        <div style="--c:#9C5A2C;--t:#fff"><b>Caramel</b><code>#9C5A2C</code></div>
+        <div style="--c:#E0A458;--t:#2B1A10"><b>Honey</b><code>#E0A458</code></div>
+        <div style="--c:#F3E3CF;--t:#2B1A10"><b>Cream</b><code>#F3E3CF</code></div>
+        <div style="--c:#FAF3EC;--t:#2B1A10"><b>Off White</b><code>#FAF3EC</code></div>
       </div>
       <div class="cs-type">
-        <div><span class="aa" style="font-family:'Changa',sans-serif;font-weight:700">Aa أب</span><b>Changa Bold</b><small><span class="la">الإنجليزي</span><span class="le">English</span></small></div>
-        <div><span class="aa" style="font-family:'Noto Sans Arabic',sans-serif;font-weight:400">Aa أب</span><b>Noto Sans Arabic</b><small><span class="la">العربي</span><span class="le">Arabic</span></small></div>
+        <div><span class="aa" style="font-family:'Tajawal',sans-serif;font-weight:700">Aa أب</span><b>Tajawal</b><small><span class="la">العربي</span><span class="le">Arabic</span></small></div>
+        <div><span class="aa" style="font-family:'Montserrat',sans-serif;font-weight:500">Aa أب</span><b>Montserrat</b><small><span class="la">الإنجليزي</span><span class="le">English</span></small></div>
       </div>
     </div>
     <div class="cs-row">
-      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/dynamite/pattern-icons.jpg" data-ar="الأيقونات والباترن" data-en="Icons & pattern"><img src="identity/dynamite/pattern-icons.jpg" alt="Burger box with icons and pattern" loading="lazy"></button>
-        <figcaption><span class="la">6 أيقونات خطية وباترن من خطوط ودوائر</span><span class="le">Six line icons and a pattern of strokes and dots</span></figcaption></figure>
-      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/dynamite/stationery.jpg" data-ar="القرطاسية" data-en="Stationery"><img src="identity/dynamite/stationery.jpg" alt="Business cards, letterhead and envelope" loading="lazy"></button>
-        <figcaption><span class="la">القرطاسية: كروت، أوراق وظروف</span><span class="le">Stationery: cards, letterhead, envelopes</span></figcaption></figure>
+      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/shomou/stationery.jpg" data-ar="القرطاسية" data-en="Stationery"><img src="identity/shomou/stationery.jpg" alt="Business cards and letterhead" loading="lazy"></button>
+        <figcaption><span class="la">كروت العمل والورق الرسمي</span><span class="le">Business cards and letterhead</span></figcaption></figure>
+      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/shomou/instagram.jpg" data-ar="السوشال ميديا" data-en="Social media"><img src="identity/shomou/instagram.jpg" alt="Social media kit" loading="lazy"></button>
+        <figcaption><span class="la">منشور وستوري وأغلفة الهايلايت</span><span class="le">Post, story and highlight covers</span></figcaption></figure>
     </div>
     <div class="cs-apps">
-      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/dynamite/storefront.jpg" data-ar="واجهة المطعم" data-en="Storefront"><img src="identity/dynamite/storefront.jpg" alt="Restaurant storefront sign" loading="lazy"></button>
-        <figcaption><span class="la">لافتة واجهة المطعم</span><span class="le">Storefront sign</span></figcaption></figure>
-      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/dynamite/takeaway.jpg" data-ar="التغليف الخارجي" data-en="Takeaway"><img src="identity/dynamite/takeaway.jpg" alt="Takeaway bag and cup" loading="lazy"></button>
-        <figcaption><span class="la">كيس وكوب الطلبات الخارجية</span><span class="le">Takeaway bag and cup</span></figcaption></figure>
-      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/dynamite/tote-tee.jpg" data-ar="المنتجات" data-en="Merch"><img src="identity/dynamite/tote-tee.jpg" alt="Tote bag and T-shirt" loading="lazy"></button>
-        <figcaption><span class="la">شنطة قماش وتيشيرت</span><span class="le">Tote bag and T-shirt</span></figcaption></figure>
-      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/dynamite/instagram.jpg" data-ar="إنستغرام" data-en="Instagram"><img src="identity/dynamite/instagram.jpg" alt="Instagram grid on a phone" loading="lazy"></button>
-        <figcaption><span class="la">شبكة منشورات إنستغرام</span><span class="le">Instagram grid</span></figcaption></figure>
+      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/shomou/storefront.jpg" data-ar="واجهة المحل" data-en="Storefront"><img src="identity/shomou/storefront.jpg" alt="Candle shop storefront" loading="lazy"></button>
+        <figcaption><span class="la">واجهة المحل المضاءة</span><span class="le">The lit storefront</span></figcaption></figure>
     </div>
   </div>
   <div class="meta">
-    <div><span class="label">Client</span><span><span class="la">ذا داينمايت بوكس</span><span class="le">The Dynamite Box</span></span></div>
+    <div><span class="label">Client</span><span><span class="la">شموع</span><span class="le">Shomou</span></span></div>
     <div><span class="label">Role</span><span><span class="la">تصميم الهوية</span><span class="le">Brand identity design</span></span></div>
     <div><span class="label">Tools</span><span class="ltr">Illustrator · AI-assisted mockups</span></div>
     <div><span class="label">Year</span><span class="ltr">2026</span></div>
   </div>
     </div>
-    <div class="cs-panel" data-brand="alprince" hidden>
+    <div class="cs-panel" data-brand="scoops" hidden>
       <button class="cs-close" type="button" aria-label="Close">✕</button>
-  <div class="cs" style="--brand:#293764">
+  <div class="cs" style="--brand:#6A28C9">
     <div class="cs-head">
       <div>
         <span class="label"><span class="la">دراسة حالة · هوية بصرية كاملة</span><span class="le">Case study · Full brand identity</span></span>
-        <h3 class="cs-title"><span class="la">عصائر البرنس الطبيعية</span><span class="le">Al Prince Natural Juices</span></h3>
+        <h3 class="cs-title"><span class="la">سكوبس أوف جوي</span><span class="le">Scoops of Joy</span></h3>
       </div>
-      <p class="cs-story"><span class="la">عصائر طبيعية 100% من أجود أنواع الفواكه، بدون إضافات صناعية. الشعار لافتة كحلية بحروف ذهبية عليها قطرات عصير، مع فاكهة صغيرة وانسيابة برتقالية متل العصير وهو بينسكب.</span><span class="le">100% natural juices from the finest fruit, with no artificial additives. A navy badge carries golden lettering dotted with juice drops, a small fruit, and an orange swoosh like juice being poured.</span></p>
+      <p class="cs-story"><span class="la">محل آيس كريم وحلويات مرح وملوّن. الشعار غيمة على شكل سكوب آيس كريم مع ابتسامة تحت كلمة JOY، بألوان البنفسجي والتركوازي والأصفر. العناصر المساندة من غيوم وقطرات ورشّات حلوى بتعطي الهوية طاقة فرحانة على الكاسات والأكياس والواجهة.</span><span class="le">A playful, colourful ice-cream and dessert shop. The logo is a cloud shaped like a scoop with a smile under the word JOY, in purple, teal and yellow. Supporting clouds, drips and sprinkles carry a joyful energy across cups, bags and the storefront.</span></p>
     </div>
-    <button class="cs-img cs-hero" type="button" data-zoom="identity/alprince/hero.jpg" data-ar="عصائر البرنس" data-en="Al Prince"><img src="identity/alprince/hero.jpg" alt="Al Prince juice cup, bag and card" loading="lazy"></button>
+    <button class="cs-img cs-hero" type="button" data-zoom="identity/scoops/hero.jpg" data-ar="سكوبس أوف جوي" data-en="Scoops of Joy"><img src="identity/scoops/hero.jpg" alt="Scoops of Joy ice-cream cups" loading="lazy"></button>
     <div class="cs-row">
-      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/alprince/construction.jpg" data-ar="بناء الشعار" data-en="Logo construction"><img src="identity/alprince/construction.jpg" alt="Logo construction guide" loading="lazy"></button>
-        <figcaption><span class="la">بناء الشعار: العرض 16x، الارتفاع 8x، والمساحة الآمنة x</span><span class="le">Construction: 16x wide, 8x tall, x clear space</span></figcaption></figure>
-      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/alprince/logo-versions.jpg" data-ar="نسخ الشعار" data-en="Logo versions"><img src="identity/alprince/logo-versions.jpg" alt="Logo versions board" loading="lazy"></button>
-        <figcaption><span class="la">نسخ الشعار: أساسي، أفقي، عمودي، أيقونة، أبيض على كحلي، أسود</span><span class="le">Versions: primary, horizontal, stacked, icon, white on navy, black</span></figcaption></figure>
+      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/scoops/core.jpg" data-ar="الهوية الأساسية" data-en="Core sheet"><img src="identity/scoops/core.jpg" alt="Brand identity board" loading="lazy"></button>
+        <figcaption><span class="la">الشعار والألوان والخطوط والعناصر والباترن</span><span class="le">Logo, colours, type, elements and pattern</span></figcaption></figure>
+      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/scoops/takeaway.jpg" data-ar="التغليف" data-en="Packaging"><img src="identity/scoops/takeaway.jpg" alt="Ice-cream packaging" loading="lazy"></button>
+        <figcaption><span class="la">الكاسة والكونو والعلبة والكيس</span><span class="le">Cup, cone sleeve, box and bag</span></figcaption></figure>
     </div>
     <div class="cs-sys">
       <div class="cs-pal">
-        <div style="--c:#293764;--t:#fff"><b>Navy</b><code>#293764</code></div>
-        <div style="--c:#F3A838;--t:#232A35"><b>Mango</b><code>#F3A838</code></div>
-        <div style="--c:#9AB04B;--t:#fff"><b>Leaf</b><code>#9AB04B</code></div>
-        <div style="--c:#FFFFFF;--t:#232A35"><b>White</b><code>#FFFFFF</code></div>
-        <div style="--c:#232A35;--t:#fff"><b>Charcoal</b><code>#232A35</code></div>
+        <div style="--c:#6A28C9;--t:#fff"><b>Purple</b><code>#6A28C9</code></div>
+        <div style="--c:#00B5B8;--t:#fff"><b>Teal</b><code>#00B5B8</code></div>
+        <div style="--c:#FFD24D;--t:#2A1B3D"><b>Yellow</b><code>#FFD24D</code></div>
+        <div style="--c:#FFF5E6;--t:#2A1B3D"><b>Cream</b><code>#FFF5E6</code></div>
       </div>
       <div class="cs-type">
-        <div><span class="aa" style="font-family:'Changa',sans-serif;font-weight:700">Aa أب</span><b>Changa Bold</b><small><span class="la">أساسي</span><span class="le">Primary</span></small></div>
-        <div><span class="aa" style="font-family:'Noto Sans Arabic',sans-serif;font-weight:400">Aa أب</span><b>Noto Sans Arabic</b><small><span class="la">ثانوي</span><span class="le">Secondary</span></small></div>
+        <div><span class="aa" style="font-family:'Baloo 2',sans-serif;font-weight:700">Aa أب</span><b>Baloo 2</b><small><span class="la">العناوين</span><span class="le">Headlines</span></small></div>
+        <div><span class="aa" style="font-family:'Nunito',sans-serif;font-weight:600">Aa أب</span><b>Nunito</b><small><span class="la">النصوص</span><span class="le">Body</span></small></div>
       </div>
     </div>
     <div class="cs-row">
-      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/alprince/pattern-icons.jpg" data-ar="الأيقونات والعناصر" data-en="Icons & elements"><img src="identity/alprince/pattern-icons.jpg" alt="Logo with icons and juice elements" loading="lazy"></button>
-        <figcaption><span class="la">6 أيقونات خطية وعناصر من الفواكه والانسيابة</span><span class="le">Six line icons with fruit and swoosh elements</span></figcaption></figure>
-      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/alprince/stationery.jpg" data-ar="القرطاسية" data-en="Stationery"><img src="identity/alprince/stationery.jpg" alt="Stationery flat lay" loading="lazy"></button>
-        <figcaption><span class="la">القرطاسية: كروت، أوراق وظروف</span><span class="le">Stationery: cards, letterhead, envelopes</span></figcaption></figure>
+      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/scoops/tote-tee.jpg" data-ar="المنتجات والقرطاسية" data-en="Merch & stationery"><img src="identity/scoops/tote-tee.jpg" alt="Merchandise and stationery" loading="lazy"></button>
+        <figcaption><span class="la">زي الموظفين والمريول والكوب وكرت الولاء</span><span class="le">Staff polo, apron, mug and loyalty card</span></figcaption></figure>
+      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/scoops/instagram.jpg" data-ar="السوشال ميديا" data-en="Social media"><img src="identity/scoops/instagram.jpg" alt="Instagram kit" loading="lazy"></button>
+        <figcaption><span class="la">البروفايل والستوري والمنشور والأيقونات</span><span class="le">Profile, story, post and icons</span></figcaption></figure>
     </div>
     <div class="cs-apps">
-      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/alprince/storefront.jpg" data-ar="واجهة المحل" data-en="Storefront"><img src="identity/alprince/storefront.jpg" alt="Juice bar storefront" loading="lazy"></button>
-        <figcaption><span class="la">لافتة محل العصير</span><span class="le">Juice bar storefront sign</span></figcaption></figure>
-      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/alprince/takeaway.jpg" data-ar="الكوب والكيس" data-en="Cup & bag"><img src="identity/alprince/takeaway.jpg" alt="Juice cup and bag" loading="lazy"></button>
-        <figcaption><span class="la">كوب العصير وكيس الطلبات</span><span class="le">Juice cup and carry bag</span></figcaption></figure>
-      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/alprince/box.jpg" data-ar="علبة الهدايا" data-en="Gift box"><img src="identity/alprince/box.jpg" alt="Juice carry box" loading="lazy"></button>
-        <figcaption><span class="la">علبة عبوات العصير</span><span class="le">Juice bottle box</span></figcaption></figure>
-      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/alprince/tote-tee.jpg" data-ar="المنتجات" data-en="Merch"><img src="identity/alprince/tote-tee.jpg" alt="Tote bag and T-shirt" loading="lazy"></button>
-        <figcaption><span class="la">شنطة قماش وتيشيرت</span><span class="le">Tote bag and T-shirt</span></figcaption></figure>
-      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/alprince/instagram.jpg" data-ar="إنستغرام" data-en="Instagram"><img src="identity/alprince/instagram.jpg" alt="Instagram feed on phone" loading="lazy"></button>
-        <figcaption><span class="la">حساب إنستغرام وكرت العمل</span><span class="le">Instagram feed and business card</span></figcaption></figure>
+      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/scoops/storefront.jpg" data-ar="واجهة المحل" data-en="Storefront"><img src="identity/scoops/storefront.jpg" alt="Ice-cream shop storefront" loading="lazy"></button>
+        <figcaption><span class="la">واجهة المحل والمظلة</span><span class="le">Storefront and awning</span></figcaption></figure>
     </div>
   </div>
   <div class="meta">
-    <div><span class="label">Client</span><span><span class="la">عصائر البرنس الطبيعية</span><span class="le">Al Prince Natural Juices</span></span></div>
+    <div><span class="label">Client</span><span><span class="la">سكوبس أوف جوي</span><span class="le">Scoops of Joy</span></span></div>
     <div><span class="label">Role</span><span><span class="la">تصميم الهوية</span><span class="le">Brand identity design</span></span></div>
     <div><span class="label">Tools</span><span class="ltr">Illustrator · AI-assisted mockups</span></div>
     <div><span class="label">Year</span><span class="ltr">2026</span></div>
@@ -3998,8 +3984,8 @@ addEventListener("DOMContentLoaded",function(){
 <script>
 /* ---------- brands: build an envelope for each logo; the first card is the logo, the others are files from that identity ---------- */
 (function(){
-  const F={"amwaj": ["bag.jpg", "carton.jpg", "construction.jpg", "hero.jpg", "logo-versions.jpg", "pattern-icons.jpg", "phone.jpg", "showroom.jpg", "stationery.jpg", "tote-tee.jpg"], "alsarab": ["carton.jpg", "construction.jpg", "hero.jpg", "instagram.jpg", "logo-versions.jpg", "pattern-icons.jpg", "stationery.jpg", "takeaway.jpg", "ticket.jpg", "tote.jpg"], "dynamite": ["construction.jpg", "hero.jpg", "instagram.jpg", "logo-versions.jpg", "pattern-icons.jpg", "stationery.jpg", "storefront.jpg", "takeaway.jpg", "tote-tee.jpg"], "moki": ["box.jpg", "construction.jpg", "hero.jpg", "instagram.jpg", "logo-versions.jpg", "pattern-icons.jpg", "stationery.jpg", "storefront.jpg", "takeaway.jpg", "tote-tee.jpg"], "takhasosi": ["construction.jpg", "folder.jpg", "hero.jpg", "logo-versions.jpg", "pattern-icons.jpg", "phone.jpg", "reception.jpg", "stationery.jpg", "wayfinding.jpg"], "alprince": ["box.jpg", "construction.jpg", "hero.jpg", "instagram.jpg", "logo-versions.jpg", "pattern-icons.jpg", "stationery.jpg", "storefront.jpg", "takeaway.jpg", "tote-tee.jpg"], "cera": ["booth.jpg", "construction.jpg", "drawer.jpg", "hero.jpg", "kit.jpg", "logo-versions.jpg", "pattern-icons.jpg", "phone.jpg", "stationery.jpg", "tote.jpg"], "laroche": ["box.jpg", "construction.jpg", "hero.jpg", "instagram.jpg", "logo-versions.jpg", "pattern-icons.jpg", "stationery.jpg", "storefront.jpg", "takeaway.jpg", "tote-tee.jpg"]};
-  const COL={dynamite:"#C92524",alprince:"#293764",laroche:"#574237",takhasosi:"#8FBA55",alsarab:"#AE302E",cera:"#C9A189",amwaj:"#4865A3",moki:"#164995"};
+  const F={"amwaj": ["bag.jpg", "carton.jpg", "construction.jpg", "hero.jpg", "logo-versions.jpg", "pattern-icons.jpg", "phone.jpg", "showroom.jpg", "stationery.jpg", "tote-tee.jpg"], "alsarab": ["carton.jpg", "construction.jpg", "hero.jpg", "instagram.jpg", "logo-versions.jpg", "pattern-icons.jpg", "stationery.jpg", "takeaway.jpg", "ticket.jpg", "tote.jpg"], "scoops": ["core.jpg", "hero.jpg", "instagram.jpg", "storefront.jpg", "takeaway.jpg", "tote-tee.jpg"], "moki": ["box.jpg", "construction.jpg", "hero.jpg", "instagram.jpg", "logo-versions.jpg", "pattern-icons.jpg", "stationery.jpg", "storefront.jpg", "takeaway.jpg", "tote-tee.jpg"], "takhasosi": ["construction.jpg", "folder.jpg", "hero.jpg", "logo-versions.jpg", "pattern-icons.jpg", "phone.jpg", "reception.jpg", "stationery.jpg", "wayfinding.jpg"], "shomou": ["box.jpg", "core.jpg", "hero.jpg", "instagram.jpg", "stationery.jpg", "storefront.jpg"], "cera": ["booth.jpg", "construction.jpg", "drawer.jpg", "hero.jpg", "kit.jpg", "logo-versions.jpg", "pattern-icons.jpg", "phone.jpg", "stationery.jpg", "tote.jpg"], "laroche": ["box.jpg", "construction.jpg", "hero.jpg", "instagram.jpg", "logo-versions.jpg", "pattern-icons.jpg", "stationery.jpg", "storefront.jpg", "takeaway.jpg", "tote-tee.jpg"]};
+  const COL={scoops:"#6A28C9",shomou:"#4A1F0E",laroche:"#574237",takhasosi:"#8FBA55",alsarab:"#AE302E",cera:"#C9A189",amwaj:"#4865A3",moki:"#164995"};
   const grid=document.querySelector(".logofolio");if(!grid)return;grid.classList.add("env-grid");
   grid.querySelectorAll(".lg").forEach(b=>{const k=b.dataset.brand,fs=F[k]||[],logo=b.querySelector(".lg-img img"),cap=b.querySelector(".lg-cap");
     const name=cap?cap.querySelector("b").innerHTML:"",field=cap&&cap.querySelector("small")?cap.querySelector("small").innerHTML:"";
