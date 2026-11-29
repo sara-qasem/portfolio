@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" href="brand/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Amiri:wght@700&family=Fredoka:wght@700&family=Changa:wght@700&family=Noto+Sans+Arabic:wght@400&family=Tajawal:wght@500;700&family=Montserrat:wght@500;700&family=Baloo+2:wght@700&family=Cairo:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Libre+Caslon+Display&family=Bagel+Fat+One&family=Caveat:wght@600;700&family=Josefin+Sans:wght@300;400;700&family=Almarai:wght@300;400;800&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Amiri:wght@700&family=Fredoka:wght@700&family=Changa:wght@700&family=Noto+Sans+Arabic:wght@400&family=Tajawal:wght@500;700&family=Montserrat:wght@500;700&family=Bebas+Neue&family=Baloo+2:wght@700&family=Cairo:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Libre+Caslon+Display&family=Bagel+Fat+One&family=Caveat:wght@600;700&family=Josefin+Sans:wght@300;400;700&family=Almarai:wght@300;400;800&family=JetBrains+Mono&display=swap">
 <style>
 /* ============================================================
    DESIGN SYSTEM
@@ -549,7 +549,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
 .cs-fig{margin:0;display:flex;flex-direction:column;gap:.5rem}
 .cs-fig figcaption{font-size:.85rem;color:var(--mist)}
 .cs-sys{display:grid;grid-template-columns:1.5fr 1fr;gap:var(--s2)}
-.cs-pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.cs-pal{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
 .cs-pal div{background:var(--c);color:var(--t);min-height:150px;padding:1rem .8rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.15rem}
 .cs-pal b{font-family:var(--f-en);font-size:.82rem;line-height:1.2}
 .cs-pal code{font-family:var(--f-mono);font-size:.72rem;opacity:.85}
@@ -559,7 +559,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
 .cs-type b{font-family:var(--f-en);font-size:.95rem;color:#25211F}
 .cs-type small{font-size:.78rem;color:var(--mist)}
 @media (max-width:900px){.cs-head,.cs-row,.cs-sys{grid-template-columns:1fr}.cs-pal div{min-height:110px}}
-@media (max-width:520px){.cs-pal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.cs-pal{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* logo → identity panel */
 .lg{position:relative}
 .lg[aria-expanded="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),0 18px 34px rgba(58,20,38,.12)}
@@ -1867,7 +1867,7 @@ html[dir="rtl"] .kp-name{font-family:inherit}
     <p class="lead"><span class="la">كل مشروع باسمه، وكل واحد بيوديك على قسمه.</span><span class="le">Every project by name — each one leads to its section.</span></p>
   </header>
   <div class="windex rv">
-    <a class="wrow" href="#identity"><span class="n">01</span><span class="t"><span class="la">الهوية البصرية</span><span class="le">Brand Identity</span></span><span class="d"><span class="la">8 هويات: شموع، تخصّصي، سيرا، سكوبس أوف جوي، أمواج، لاروش، السراب، موكي</span><span class="le">8 identities: Shomou, Takhasosi, CERA, Scoops of Joy, Amwaj, La Roche, Al Sarab, MOKI</span></span><span class="y">2025</span><span class="go"><span class="arw">→</span></span></a>
+    <a class="wrow" href="#identity"><span class="n">01</span><span class="t"><span class="la">الهوية البصرية</span><span class="le">Brand Identity</span></span><span class="d"><span class="la">9 هويات: شموع، تخصّصي، سيرا، سكوبس أوف جوي، أمواج، لاروش، السراب، موكي، فلامتشيك</span><span class="le">9 identities: Shomou, Takhasosi, CERA, Scoops of Joy, Amwaj, La Roche, Al Sarab, MOKI, Flamchick</span></span><span class="y">2025</span><span class="go"><span class="arw">→</span></span></a>
     <a class="wrow" href="#social"><span class="n">02</span><span class="t"><span class="la">سوشال ميديا</span><span class="le">Social Media</span></span><span class="d"><span class="la">حملات وبوستات لرمال، بانثيرا، راف، ترانكس وأسمبلا</span><span class="le">Campaigns and posts for Remal, Panthera, Ravv, Trunks and Assembla</span></span><span class="y">2024</span><span class="go"><span class="arw">→</span></span></a>
     <a class="wrow" href="#print"><span class="n">03</span><span class="t"><span class="la">تصميم الكتب</span><span class="le">Book Design</span></span><span class="d"><span class="la">21 كتاب مدرسي من 6 سلاسل: أغلفة، صفحات داخلية، أدلة معلّم وبطاقات</span><span class="le">21 books: Talking Time, Speak to Lead, Setup English, Trendy, Navigator and Big Thinkers</span></span><span class="y">2025</span><span class="go"><span class="arw">→</span></span></a>
     <a class="wrow" href="#motion"><span class="n">04</span><span class="t"><span class="la">موشن وفيديو</span><span class="le">Motion & Video</span></span><span class="d"><span class="la">حلقة حمدان، وقصص متحركة بتفتح على صفحات الكتب</span><span class="le">The Hamdan episode, and animated stories that open on their book pages</span></span><span class="y">2025</span><span class="go"><span class="arw">→</span></span></a>
@@ -1883,7 +1883,7 @@ html[dir="rtl"] .kp-name{font-family:inherit}
     <div class="tt"><h2><span class="la">الهوية البصرية</span><span class="le">Brand identity</span></h2><span class="en-sub la">Brand identity</span></div>
     <p class="lead"><span class="la">شعارات صممتها لعملاء من مجالات مختلفة: طب، مطاعم، تقنية وجهات حكومية.</span><span class="le">Logos I designed for clients across healthcare, food, tech and government.</span></p>
   </header>
-  <div class="lg-head rv"><h3><span class="la">معرض الشعارات</span><span class="le">Logofolio</span></h3><span class="label"><span class="la">8 شعارات · اضغط على الشعار لتشوف هويته</span><span class="le">8 logos · tap a logo to see its identity</span></span></div>
+  <div class="lg-head rv"><h3><span class="la">معرض الشعارات</span><span class="le">Logofolio</span></h3><span class="label"><span class="la">9 شعارات · اضغط على الشعار لتشوف هويته</span><span class="le">9 logos · tap a logo to see its identity</span></span></div>
   <div class="logofolio rv">
     <button class="lg" type="button" data-brand="shomou" data-ar="شموع" data-en="Shomou" aria-expanded="false" aria-controls="csPanels"><span class="lg-badge"><span class="la">هوية كاملة</span><span class="le">Full identity</span></span><span class="lg-img"><img src="identity/logos/shomou.png" alt="Shomou logo" loading="lazy"></span><span class="lg-cap"><b><span class="la">شموع</span><span class="le">Shomou</span></b><small><span class="la">شموع عطرية</span><span class="le">Scented candles</span></small></span></button>
     <button class="lg" type="button" data-brand="takhasosi" data-ar="مجمع القريات التخصصي الطبي" data-en="Takhasosi Clinic" aria-expanded="false" aria-controls="csPanels"><span class="lg-badge"><span class="la">هوية كاملة</span><span class="le">Full identity</span></span><span class="lg-img"><img src="identity/logos/takhasosi.png" alt="Takhasosi Clinic logo" loading="lazy"></span><span class="lg-cap"><b><span class="la">مجمع القريات التخصصي الطبي</span><span class="le">Takhasosi Clinic</span></b><small><span class="la">مجمع طبي</span><span class="le">Medical centre</span></small></span></button>
@@ -1893,9 +1893,53 @@ html[dir="rtl"] .kp-name{font-family:inherit}
     <button class="lg" type="button" data-brand="laroche" data-ar="لا روش" data-en="La Roche" aria-expanded="false" aria-controls="csPanels"><span class="lg-badge"><span class="la">هوية كاملة</span><span class="le">Full identity</span></span><span class="lg-img"><img src="identity/logos/laroche.png" alt="La Roche logo" loading="lazy"></span><span class="lg-cap"><b><span class="la">لا روش</span><span class="le">La Roche</span></b><small><span class="la">شوكولاتة</span><span class="le">Chocolate</span></small></span></button>
     <button class="lg" type="button" data-brand="alsarab" data-ar="مطاعم السراب" data-en="Al Sarab" aria-expanded="false" aria-controls="csPanels"><span class="lg-badge"><span class="la">هوية كاملة</span><span class="le">Full identity</span></span><span class="lg-img"><img src="identity/logos/alsarab.png" alt="Al Sarab logo" loading="lazy"></span><span class="lg-cap"><b><span class="la">مطاعم السراب</span><span class="le">Al Sarab</span></b><small><span class="la">مأكولات بحرية</span><span class="le">Seafood restaurant</span></small></span></button>
     <button class="lg" type="button" data-brand="moki" data-ar="موكي كوفي" data-en="MOKI Coffee" aria-expanded="false" aria-controls="csPanels"><span class="lg-badge"><span class="la">هوية كاملة</span><span class="le">Full identity</span></span><span class="lg-img"><img src="identity/logos/moki.png" alt="MOKI Coffee logo" loading="lazy"></span><span class="lg-cap"><b><span class="la">موكي كوفي</span><span class="le">MOKI Coffee</span></b><small><span class="la">مقهى</span><span class="le">Café</span></small></span></button>
+    <button class="lg" type="button" data-brand="flamchick" data-ar="فلامتشيك" data-en="Flamchick" aria-expanded="false" aria-controls="csPanels"><span class="lg-badge"><span class="la">هوية كاملة</span><span class="le">Full identity</span></span><span class="lg-img"><img src="identity/logos/flamchick.png" alt="Flamchick logo" loading="lazy"></span><span class="lg-cap"><b><span class="la">فلامتشيك</span><span class="le">Flamchick</span></b><small><span class="la">دجاج بروستد</span><span class="le">Broasted chicken</span></small></span></button>
   </div>
   <!-- identity panels: one opens under the grid when its logo is clicked -->
   <div class="cs-panels" id="csPanels">
+    <div class="cs-panel" data-brand="flamchick" hidden>
+      <button class="cs-close" type="button" aria-label="Close">✕</button>
+  <div class="cs" style="--brand:#C11212">
+    <div class="cs-head">
+      <div>
+        <span class="label"><span class="la">دراسة حالة · هوية بصرية كاملة</span><span class="le">Case study · Full brand identity</span></span>
+        <h3 class="cs-title"><span class="la">فلامتشيك</span><span class="le">Flamchick</span></h3>
+      </div>
+      <p class="cs-story"><span class="la">مطعم دجاج بروستد مقرمش وحار، شعاره «Heat. Crunch. Repeat.». الشعار حرف F أحمر بيطلع منه ديك جوّا لهب، فبيجمع الدجاج والنار بشكل واحد بسيط وجريء. الأحمر والبرتقالي الذهبي بيفتحوا الشهية، والموجات المتل اللهب بتربط كل التطبيقات من العلب للصينية للواجهة.</span><span class="le">A crispy, spicy broasted-chicken restaurant with the line “Heat. Crunch. Repeat.” The logo is a red F that rises into a rooster inside a flame, joining chicken and fire in one bold, simple mark. Deep red and golden orange spark appetite, and flame-like waves tie every touchpoint together, from boxes and trays to the storefront.</span></p>
+    </div>
+    <button class="cs-img cs-hero cs-port" type="button" data-zoom="identity/flamchick/hero.jpg" data-ar="فلامتشيك" data-en="Flamchick"><img src="identity/flamchick/hero.jpg" alt="Flamchick bucket, burger box, fries, cup and bag on a tray" loading="lazy"></button>
+    <div class="cs-row">
+      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/flamchick/core.jpg" data-ar="الهوية الأساسية" data-en="Core sheet"><img src="identity/flamchick/core.jpg" alt="Brand identity core sheet" loading="lazy"></button>
+        <figcaption><span class="la">الشعار والشارة والنسخة الأحادية والألوان والخطوط والعناصر</span><span class="le">Logo, badge, monochrome, colours, type and elements</span></figcaption></figure>
+      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/flamchick/storefront.jpg" data-ar="واجهة المطعم" data-en="Storefront"><img src="identity/flamchick/storefront.jpg" alt="Restaurant storefront" loading="lazy"></button>
+        <figcaption><span class="la">واجهة المطعم المضاءة</span><span class="le">The lit restaurant storefront</span></figcaption></figure>
+    </div>
+    <div class="cs-sys">
+      <div class="cs-pal">
+        <div style="--c:#C11212;--t:#fff"><b>Deep Red</b><code>#C11212</code></div>
+        <div style="--c:#F59E0B;--t:#222"><b>Golden Orange</b><code>#F59E0B</code></div>
+        <div style="--c:#FFF6E6;--t:#222"><b>Warm Cream</b><code>#FFF6E6</code></div>
+        <div style="--c:#222222;--t:#fff"><b>Charcoal</b><code>#222222</code></div>
+      </div>
+      <div class="cs-type">
+        <div><span class="aa" style="font-family:'Bebas Neue',sans-serif;font-weight:400">Aa أب</span><b>Bebas Neue</b><small><span class="la">العناوين</span><span class="le">Headlines</span></small></div>
+        <div><span class="aa" style="font-family:'Montserrat',sans-serif;font-weight:500">Aa أب</span><b>Montserrat</b><small><span class="la">النصوص</span><span class="le">Body</span></small></div>
+      </div>
+    </div>
+    <div class="cs-row">
+      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/flamchick/stationery.jpg" data-ar="القرطاسية والمطبوعات" data-en="Stationery & print"><img src="identity/flamchick/stationery.jpg" alt="Stationery and print set" loading="lazy"></button>
+        <figcaption><span class="la">كروت وورق وظرف وإيصال وكرت ولاء وصينية ومنيو</span><span class="le">Cards, letterhead, envelope, receipt, loyalty card, tray and menu</span></figcaption></figure>
+      <figure class="cs-fig"><button class="cs-img" type="button" data-zoom="identity/flamchick/instagram.jpg" data-ar="السوشال ميديا" data-en="Social media"><img src="identity/flamchick/instagram.jpg" alt="Social media kit" loading="lazy"></button>
+        <figcaption><span class="la">البروفايل والمنشور والستوري وأيقونات الهايلايت</span><span class="le">Profile, post, story and highlight icons</span></figcaption></figure>
+    </div>
+  </div>
+  <div class="meta">
+    <div><span class="label">Client</span><span><span class="la">فلامتشيك</span><span class="le">Flamchick</span></span></div>
+    <div><span class="label">Role</span><span><span class="la">تصميم الهوية</span><span class="le">Brand identity design</span></span></div>
+    <div><span class="label">Tools</span><span class="ltr">Illustrator · AI-assisted mockups</span></div>
+    <div><span class="label">Year</span><span class="ltr">2026</span></div>
+  </div>
+    </div>
     <div class="cs-panel" data-brand="shomou" hidden>
       <button class="cs-close" type="button" aria-label="Close">✕</button>
   <div class="cs" style="--brand:#4A1F0E">
@@ -3984,8 +4028,8 @@ addEventListener("DOMContentLoaded",function(){
 <script>
 /* ---------- brands: build an envelope for each logo; the first card is the logo, the others are files from that identity ---------- */
 (function(){
-  const F={"amwaj": ["bag.jpg", "carton.jpg", "construction.jpg", "hero.jpg", "logo-versions.jpg", "pattern-icons.jpg", "phone.jpg", "showroom.jpg", "stationery.jpg", "tote-tee.jpg"], "alsarab": ["carton.jpg", "construction.jpg", "hero.jpg", "instagram.jpg", "logo-versions.jpg", "pattern-icons.jpg", "stationery.jpg", "takeaway.jpg", "ticket.jpg", "tote.jpg"], "scoops": ["core.jpg", "hero.jpg", "instagram.jpg", "storefront.jpg", "takeaway.jpg", "tote-tee.jpg"], "moki": ["box.jpg", "construction.jpg", "hero.jpg", "instagram.jpg", "logo-versions.jpg", "pattern-icons.jpg", "stationery.jpg", "storefront.jpg", "takeaway.jpg", "tote-tee.jpg"], "takhasosi": ["construction.jpg", "folder.jpg", "hero.jpg", "logo-versions.jpg", "pattern-icons.jpg", "phone.jpg", "reception.jpg", "stationery.jpg", "wayfinding.jpg"], "shomou": ["box.jpg", "core.jpg", "hero.jpg", "instagram.jpg", "stationery.jpg", "storefront.jpg"], "cera": ["booth.jpg", "construction.jpg", "drawer.jpg", "hero.jpg", "kit.jpg", "logo-versions.jpg", "pattern-icons.jpg", "phone.jpg", "stationery.jpg", "tote.jpg"], "laroche": ["box.jpg", "construction.jpg", "hero.jpg", "instagram.jpg", "logo-versions.jpg", "pattern-icons.jpg", "stationery.jpg", "storefront.jpg", "takeaway.jpg", "tote-tee.jpg"]};
-  const COL={scoops:"#6A28C9",shomou:"#4A1F0E",laroche:"#574237",takhasosi:"#8FBA55",alsarab:"#AE302E",cera:"#C9A189",amwaj:"#4865A3",moki:"#164995"};
+  const F={"amwaj": ["bag.jpg", "carton.jpg", "construction.jpg", "hero.jpg", "logo-versions.jpg", "pattern-icons.jpg", "phone.jpg", "showroom.jpg", "stationery.jpg", "tote-tee.jpg"], "alsarab": ["carton.jpg", "construction.jpg", "hero.jpg", "instagram.jpg", "logo-versions.jpg", "pattern-icons.jpg", "stationery.jpg", "takeaway.jpg", "ticket.jpg", "tote.jpg"], "scoops": ["core.jpg", "hero.jpg", "instagram.jpg", "storefront.jpg", "takeaway.jpg", "tote-tee.jpg"], "moki": ["box.jpg", "construction.jpg", "hero.jpg", "instagram.jpg", "logo-versions.jpg", "pattern-icons.jpg", "stationery.jpg", "storefront.jpg", "takeaway.jpg", "tote-tee.jpg"], "takhasosi": ["construction.jpg", "folder.jpg", "hero.jpg", "logo-versions.jpg", "pattern-icons.jpg", "phone.jpg", "reception.jpg", "stationery.jpg", "wayfinding.jpg"], "shomou": ["box.jpg", "core.jpg", "hero.jpg", "instagram.jpg", "stationery.jpg", "storefront.jpg"], "cera": ["booth.jpg", "construction.jpg", "drawer.jpg", "hero.jpg", "kit.jpg", "logo-versions.jpg", "pattern-icons.jpg", "phone.jpg", "stationery.jpg", "tote.jpg"], "laroche": ["box.jpg", "construction.jpg", "hero.jpg", "instagram.jpg", "logo-versions.jpg", "pattern-icons.jpg", "stationery.jpg", "storefront.jpg", "takeaway.jpg", "tote-tee.jpg"], "flamchick": ["core.jpg", "hero.jpg", "instagram.jpg", "stationery.jpg", "storefront.jpg"]};
+  const COL={flamchick:"#C11212",scoops:"#6A28C9",shomou:"#4A1F0E",laroche:"#574237",takhasosi:"#8FBA55",alsarab:"#AE302E",cera:"#C9A189",amwaj:"#4865A3",moki:"#164995"};
   const grid=document.querySelector(".logofolio");if(!grid)return;grid.classList.add("env-grid");
   grid.querySelectorAll(".lg").forEach(b=>{const k=b.dataset.brand,fs=F[k]||[],logo=b.querySelector(".lg-img img"),cap=b.querySelector(".lg-cap");
     const name=cap?cap.querySelector("b").innerHTML:"",field=cap&&cap.querySelector("small")?cap.querySelector("small").innerHTML:"";
