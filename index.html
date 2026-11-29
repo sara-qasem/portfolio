@@ -361,6 +361,8 @@ html.intro-on,html.intro-on body{overflow:hidden}
           mask-image:radial-gradient(ellipse 33% 22% at 50% 24%,#000 62%,transparent 100%)}
 /* the down clip sits 1.8% to the right and 0.3% higher than the main clip: line its head up */
 .lookpose.down{transform:translate(-1.8%,.33%)}
+.lookpose.keyed{filter:none;object-fit:contain}
+.character .tilt{transform-origin:50% 100%}
 .character.has-vid > .tilt > .bob > img,.character.has-vid .pupils,.character.has-vid .looks{display:none!important}
 .looks{position:absolute;inset:0;display:none}
 .looks img{opacity:0}
@@ -3182,7 +3184,7 @@ if(document.querySelector(".character")){
 const hero=document.querySelector(".hero"),tilt=document.querySelector(".character .tilt"),
       spark=document.querySelector(".spark"),eyes=document.querySelectorAll(".eye");
 const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let tx=0,ty=0,x=0,y=0;
+let tx=0,ty=0,x=0,y=0,lean=0;
 /* video mode: look.mp4 (green screen, head turns left→right) is read once into keyed frames;
    then the cursor's left↔right position picks the frame, blending neighbours so the turn is smooth. */
 const vid=document.querySelector(".lookvid"),vcv=document.querySelector(".lookcv"),vctx=vcv.getContext("2d");
@@ -3197,11 +3199,11 @@ function gazeTime(p){                        /* p: 0 = cursor far left, .5 = cen
   for(let i=1;i<YAW.length;i++)if(yw<=YAW[i][1]){const [t0,y0]=YAW[i-1],[t1,y1]=YAW[i];return t0+(t1-t0)*Math.max(0,Math.min(1,(yw-y0)/(y1-y0)))}
   return T_B}
 let vReady=false,vCur=.5,vTarget=.5,frames=[];
-function keyFrame(v=vid){
-  const sx=v.videoWidth*CROP[0],sw=v.videoWidth*(CROP[1]-CROP[0]),sh=v.videoHeight,fh=Math.round(FW*sh/sw);
-  const c=document.createElement("canvas");c.width=FW;c.height=fh;const x=c.getContext("2d",{willReadFrequently:true});
-  x.drawImage(v,sx,0,sw,sh,0,0,FW,fh);
-  const im=x.getImageData(0,0,FW,fh),d=im.data;                 /* throws on file:// — handled below */
+function keyFrame(v=vid,W=FW){
+  const sx=v.videoWidth*CROP[0],sw=v.videoWidth*(CROP[1]-CROP[0]),sh=v.videoHeight,fh=Math.round(W*sh/sw);
+  const c=document.createElement("canvas");c.width=W;c.height=fh;const x=c.getContext("2d",{willReadFrequently:true});
+  x.drawImage(v,sx,0,sw,sh,0,0,W,fh);
+  const im=x.getImageData(0,0,W,fh),d=im.data;                 /* throws on file:// — handled below */
   for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],m=Math.max(r,b);
     if(g>m+8){const k=Math.min(1,(g-m-8)/45);d[i+3]=Math.round(255*(1-k));d[i+1]=m}}   /* key out green + spill */
   x.putImageData(im,0,0);return c}
@@ -3210,13 +3212,16 @@ function seekTo(t,v=vid){return new Promise(res=>{const done=()=>{v.removeEventL
 const POSES={up:{src:"look-up.mp4",t:3.0},down:{src:"look-down.mp4",t:4.4}},poseF={},pw={up:0,down:0};
 function loadPose(k){return new Promise(res=>{const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";
   v.className="lookpose "+k;v.setAttribute("aria-hidden","true");v.src=POSES[k].src;vid.parentNode.appendChild(v);
-  v.addEventListener("loadeddata",async()=>{await seekTo(POSES[k].t,v);poseF[k]=v;res()},{once:true});
+  v.addEventListener("loadeddata",async()=>{await seekTo(POSES[k].t,v);
+    try{const c=keyFrame(v,vcv.width||FW);c.className="lookpose "+k+" keyed";c.setAttribute("aria-hidden","true");v.replaceWith(c);poseF[k]=c}   /* same clean key as the turn frames */
+    catch(e){poseF[k]=v}                                                                                       /* local file: the SVG key on the video */
+    res()},{once:true});
   v.addEventListener("error",()=>{v.remove();res()},{once:true})})}
 /* the turn is pre-rendered into look-frames.webp (36 keyed frames, 6×6, 440×782 each): it works everywhere, even opened as a local file */
 const SPR=new Image();let sprOK=false;
 SPR.onload=()=>{sprOK=true;frames=[];const SW=SPR.naturalWidth/6,fh=SPR.naturalHeight/6;for(let k=0;k<NF;k++){const c=document.createElement("canvas");c.width=SW;c.height=fh;
     c.getContext("2d").drawImage(SPR,(k%6)*SW,Math.floor(k/6)*fh,SW,fh,0,0,SW,fh);frames.push(c)}
-  vcv.width=SW;vcv.height=fh;charEl.style.aspectRatio=SW+"/"+fh;charEl.classList.add("has-vid");vReady=true};
+  vcv.width=SW;vcv.height=fh;charEl.style.aspectRatio=SW+"/"+fh;charEl.classList.add("has-vid");vReady=true;loadPose("up");loadPose("down")};
 SPR.src="look-frames-hd.webp";
 vid.addEventListener("loadeddata",async()=>{
   if(sprOK||SPR.complete&&SPR.naturalWidth)return;   /* the sprite already did the work */
@@ -3252,12 +3257,17 @@ hero.addEventListener("pointerleave",()=>{tx=0;ty=0});
   spark.style.translate=`${-x*30}px ${-y*20}px`;
   eyes.forEach(el=>{el.style.setProperty("--ex",x*8+"px");el.style.setProperty("--ey",y*8+"px")});
   if(vReady){
-    const r=charEl.getBoundingClientRect(),cx=r.left+r.width/2;
-    const ax=Math.max(-1,Math.min(1,(mx-cx)/(innerWidth*.35))),idle=performance.now()-lastLook>2500;
-    const eyeY=r.top+r.height*.16,act=lookAt&&!idle,side=Math.abs(ax)>.7;
-    const vs=act&&!side&&poseF.up&&my<eyeY-20?"up":act&&!side&&poseF.down&&my>r.top+r.height*.62?"down":"mid";
-    pw.up+=((vs==="up"?1:0)-pw.up)*.14;pw.down+=((vs==="down"?1:0)-pw.down)*.14;
-    vTarget=act&&vs==="mid"?(ax+1)/2:.5;{const n=performance.now(),dt=Math.min(.05,(n-(window.__lkT||n))/1000);window.__lkT=n;vCur+=(vTarget-vCur)*(1-Math.exp(-3.5*dt))}
+    /* she follows the cursor everywhere on the page and keeps looking where it stopped */
+    const r=charEl.getBoundingClientRect(),cx=r.left+r.width/2,eyeY=r.top+r.height*.2,act=lookAt;
+    const ax=Math.max(-1,Math.min(1,(mx-cx)/(Math.max(cx,innerWidth-cx)*.75)));          /* left ↔ right across the whole screen */
+    const ay=Math.max(-1,Math.min(1,(my-eyeY)/(Math.max(eyeY,innerHeight-eyeY)*.7)));     /* up ↔ down */
+    /* the up/down faces are drawn facing forward: show them when the cursor is more above/below than to the side,
+       otherwise turn the head (never both at once, so the two faces don't overlap) */
+    const vert=act&&Math.abs(ay)>.16&&Math.abs(ay)>Math.abs(ax)*.9;
+    const wu=vert&&ay<0&&poseF.up?1:0,wd=vert&&ay>0&&poseF.down?1:0;
+    pw.up+=(wu-pw.up)*.16;pw.down+=(wd-pw.down)*.16;
+    vTarget=act&&!vert?(ax+1)/2:.5;{const n=performance.now(),dt=Math.min(.05,(n-(window.__lkT||n))/1000);window.__lkT=n;vCur+=(vTarget-vCur)*(1-Math.exp(-5*dt))}
+    lean+=((act?ay:0)-lean)*.07;tilt.style.transform+=` rotateX(${(-lean*5).toFixed(2)}deg)`;  /* a small lean sells up/down at every angle */
     for(const k of ["up","down"])if(poseF[k])poseF[k].style.opacity=pw[k].toFixed(3);
     (vReady===true?vcv:vid).style.setProperty("--keep",(1-Math.max(pw.up,pw.down)).toFixed(3));
     if(vReady===true)drawLook(vCur);
