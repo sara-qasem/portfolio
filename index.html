@@ -3288,8 +3288,9 @@ function gzDraw(tx,ty){
   GZ.r+=(tr-GZ.r)*(1-Math.exp(-16*dt));if(Math.abs(tr-GZ.r)<.02)GZ.r=tr;
   const R=GZ.ring,N=R.length,moving=Math.abs(GZ.va)>.9;let best=0,bd=9;for(let k=0;k<N;k++){if(R[k].blink&&!moving)continue;const d=Math.abs(Math.atan2(Math.sin(R[k].a-GZ.th),Math.cos(R[k].a-GZ.th)));if(d<bd){bd=d;best=k}}
   const ahead=Math.sign(GZ.va||0)||1;for(let d=-3;d<=8;d++)gzWant((best+d*ahead+N)%N);   /* decode further ahead in the direction she is turning */                          /* decode this frame and its neighbours ahead of time */
-  let show=best;if(!GZ.bm.get(best)){show=GZ.shown??-1;if(show<0||!GZ.bm.get(show))return}   /* not ready yet: hold the last frame */
-  const ws=GZ.r*GZ.r*(3-2*GZ.r),key=show+":"+(ws*100|0);if(key===GZ.key)return;GZ.key=key;GZ.shown=show;
+  let ws=GZ.r*GZ.r*(3-2*GZ.r),show=best;
+  if(!GZ.bm.get(best)){show=GZ.shown??-1;if(show<0||!GZ.bm.get(show))ws=0}   /* not decoded yet: hold the last frame, or the still pose */
+  const key=(ws<=.01?"still":show)+":"+(ws*100|0);if(key===GZ.key)return;GZ.key=key;if(ws>.01)GZ.shown=show;
   vctx.clearRect(0,0,vcv.width,vcv.height);vctx.drawImage(GZ.base,0,0);
   if(ws<=.01)return;                                                    /* looking at you: the still frame is the centre pose */
   const [hx,hy]=GZ.at,[cx0,cy0,cw0,ch0]=GZ.core;
