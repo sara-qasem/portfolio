@@ -3242,8 +3242,9 @@ function drawLook(p){const f=Math.round((gazeTime(p)-T_A)/(T_B-T_A)*(frames.leng
 /* ---------- 2D gaze: look-gaze.mp4 (head looks all eight ways: left, up-left, up, up-right, right, down-right, down, down-left) ----------
    Frames are keyed once into head-sized canvases and tagged with where she looks (x: -1 left … 1 right, y: -1 up … 1 down,
    as the viewer sees it). The body comes from one still frame; only the head layer changes. Blinks and in-between blurs are left out. */
-const GZ={ready:false,frames:[],base:null,cur:-1,sx:0,sy:0,crop:[.21,.02,.58,.43]};window.SQ_GAZE=GZ;
-const GZ_L=[[0,0.02,0.00],[0.1,0.02,0.00],[0.2,0.01,0.00],[0.3,-0.02,0.01],[0.4,-0.07,0.01],[0.8,-0.89,-0.01],[0.9,-1.00,-0.07],[1,-1.00,-0.10],[1.1,-1.00,-0.13],[1.2,-1.00,-0.14],[1.3,-1.00,-0.24],[1.4,-1.00,-0.43],[1.5,-1.00,-0.71],[1.6,-1.00,-0.80],[1.7,-1.00,-0.86],[1.8,-1.00,-0.90],[1.9,-1.00,-0.93],[2,-1.00,-0.96],[2.1,-1.00,-1.00],[2.4,-0.27,-1.00],[2.5,-0.05,-1.00],[2.6,0.04,-1.00],[2.7,0.10,-1.00],[3,0.49,-1.00],[3.1,0.61,-1.00],[3.2,0.66,-1.00],[3.3,0.58,-1.00],[3.4,0.59,-1.00],[3.5,0.73,-1.00],[3.6,0.73,-1.00],[3.7,0.75,-1.00],[3.8,0.81,-0.97],[3.9,0.88,-0.80],[4,0.95,-0.51],[4.1,0.98,-0.43],[4.2,0.98,-0.37],[4.3,1.00,-0.33],[4.4,1.00,-0.31],[4.7,0.99,0.14],[4.8,0.97,0.43],[4.9,0.97,0.53],[5,0.97,0.59],[5.1,0.96,0.63],[5.2,0.95,0.64],[5.3,0.87,0.69],[5.4,0.78,0.71],[5.5,0.67,0.76],[5.8,0.11,0.81],[5.9,-0.02,0.81],[6,-0.31,0.80],[6.1,-0.61,0.76],[6.4,-0.94,0.64],[6.5,-0.97,0.61],[6.6,-1.00,0.59],[6.7,-1.00,0.57],[6.8,-1.00,0.54],[7.3,-0.15,0.14],[7.5,-0.05,0.06],[7.7,0.01,0.03],[7.9,0.02,0.00]];
+const GZ={ready:false,frames:[],base:null,cur:-1,sx:0,sy:0,crop:[.23,.02,.54,.41]};window.SQ_GAZE=GZ;
+const GZ_L=[[0,0.02,0.00],[0.1,0.02,0.00],[0.2,0.01,0.00],[0.3,-0.02,0.01],[0.4,-0.07,0.01],[0.5,-0.24,-0.01],[0.6,-0.42,-0.06],[0.7,-0.61,-0.03],[0.8,-0.89,-0.01],[0.9,-1.00,-0.07],[1,-1.00,-0.10],[1.1,-1.00,-0.13],[1.2,-1.00,-0.14],[1.3,-1.00,-0.24],[1.4,-1.00,-0.43],[1.5,-1.00,-0.71],[1.6,-1.00,-0.80],[1.7,-1.00,-0.86],[1.8,-1.00,-0.90],[1.9,-1.00,-0.93],[2,-1.00,-0.96],[2.1,-1.00,-1.00],[2.2,-0.73,-1.00],[2.3,-0.42,-1.00],[2.4,-0.27,-1.00],[2.5,-0.05,-1.00],[2.6,0.04,-1.00],[2.7,0.10,-1.00],[2.8,0.15,-1.00],[2.9,0.26,-1.00],[3,0.49,-1.00],[3.1,0.61,-1.00],[3.2,0.66,-1.00],[3.3,0.58,-1.00],[3.4,0.59,-1.00],[3.5,0.73,-1.00],[3.6,0.73,-1.00],[3.7,0.75,-1.00],[3.8,0.81,-0.97],[3.9,0.88,-0.80],[4,0.95,-0.51],[4.1,0.98,-0.43],[4.2,0.98,-0.37],[4.3,1.00,-0.33],[4.4,1.00,-0.31],[4.5,1.00,-0.27],[4.6,1.00,-0.11],[4.7,0.99,0.14],[4.8,0.97,0.43],[4.9,0.97,0.53],[5,0.97,0.59],[5.1,0.96,0.63],[5.2,0.95,0.64],[5.3,0.87,0.69],[5.4,0.78,0.71],[5.5,0.67,0.76],[5.6,0.48,0.74],[5.7,0.33,0.79],[5.8,0.11,0.81],[5.9,-0.02,0.81],[6,-0.31,0.80],[6.1,-0.61,0.76],[6.2,-0.79,0.71],[6.3,-0.87,0.66],[6.4,-0.94,0.64],[6.5,-0.97,0.61],[6.6,-1.00,0.59],[6.7,-1.00,0.57],[6.8,-1.00,0.54],[6.9,-1.00,0.53],[7,-0.96,0.43]];
+const GZ_BLINK=[[.5,.78],[2.08,2.24],[2.79,3.02],[4.41,4.72],[5.47,5.76],[6.88,7.15]];   /* a little wide: lids start dropping early */
 function keyRect(v,sx,sy,sw,sh,W,Hh){const c=document.createElement("canvas");c.width=W;c.height=Hh;const x=c.getContext("2d",{willReadFrequently:true});
   x.drawImage(v,sx,sy,sw,sh,0,0,W,Hh);const im=x.getImageData(0,0,W,Hh),d=im.data;
   for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2],m=Math.max(r,b);if(g>m+8){const k=Math.min(1,(g-m-8)/45);d[i+3]=Math.round(255*(1-k));d[i+1]=m}}
@@ -3253,7 +3254,7 @@ async function gzBuild(){
   const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";let url="";
   try{url=URL.createObjectURL(await (await fetch("look-gaze.mp4")).blob());v.src=url;   /* whole clip in memory: every seek lands, on any server */
     await new Promise((res,rej)=>{v.addEventListener("loadeddata",res,{once:true});v.addEventListener("error",rej,{once:true})});
-    const VW=v.videoWidth,VH=v.videoHeight,DW=vcv.width,DH=vcv.height,s=DW/VW,[cx,cy,cw,ch]=GZ.crop;
+    const VW=v.videoWidth,VH=v.videoHeight,DW=VW,DH=VH,s=1,[cx,cy,cw,ch]=GZ.crop;   /* full clip resolution, no downscale */
     const sx=VW*cx,sy=VH*cy,sw=VW*cw,sh=VH*ch,W=Math.round(sw*s),Hh=Math.round(sh*s);
     /* soft edges so the head layer melts into the still body */
     const mask=document.createElement("canvas");mask.width=W;mask.height=Hh;const mx2=mask.getContext("2d");
@@ -3262,26 +3263,27 @@ async function gzBuild(){
     gh.addColorStop(0,"rgba(0,0,0,0)");gh.addColorStop(.08,"#000");gh.addColorStop(.92,"#000");gh.addColorStop(1,"rgba(0,0,0,0)");mx2.fillStyle=gh;mx2.fillRect(0,0,W,Hh);
     await seekTo(7.9,v);GZ.base=keyRect(v,0,0,VW,VH,DW,DH);
     const fr=[];
-    /* every 0.05s along the path the clip draws around her face; gx/gy come from the measured table (head turn + tilt, viewer's side) */
-    for(let i=0;i<GZ_L.length-1;i++){const [t0,x0,y0]=GZ_L[i],[t1,x1,y1]=GZ_L[i+1];if(t1-t0>.15||Math.hypot(x0,y0)<.5)continue;
-      for(const t of [t0,t0+.05]){const k=(t-t0)/(t1-t0);await seekTo(t,v);
-        const c=keyRect(v,sx,sy,sw,sh,W,Hh),x=c.getContext("2d");x.globalCompositeOperation="destination-in";x.drawImage(mask,0,0);
-        fr.push({c,t,gx:x0+(x1-x0)*k,gy:y0+(y1-y0)*k})}}
-    GZ.frames=fr;GZ.at=[sx*s,sy*s];GZ.ready=true;
+    /* every 0.05s along the path the clip draws around her face (0.8s → 6.85s); gx/gy from the measured table. Blinks stay in,
+       marked, so turns flow like real life — but she only ever comes to rest on open eyes. */
+    const lab=t=>{for(let i=1;i<GZ_L.length;i++)if(t<=GZ_L[i][0]+1e-6){const a=GZ_L[i-1],b=GZ_L[i],k=(t-a[0])/(b[0]-a[0]);return [a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k]}return [0,0]};
+    for(let t=.8;t<=6.86;t+=.05){await seekTo(t,v);const [gx,gy]=lab(t);
+      const c=keyRect(v,sx,sy,sw,sh,W,Hh),x=c.getContext("2d");x.globalCompositeOperation="destination-in";x.drawImage(mask,0,0);
+      fr.push({c,t,gx,gy,blink:GZ_BLINK.some(([a,b])=>t>a&&t<b)})}
+    GZ.frames=fr;GZ.at=[sx*s,sy*s];vcv.width=DW;vcv.height=DH;vctx.imageSmoothingQuality="high";GZ.key="";GZ.ready=true;
     for(const k of ["up","down"])if(poseF[k])poseF[k].style.display="none";
   }catch(e){GZ.ready=false}                                            /* local file or no video: keep the left↔right turn */
   v.removeAttribute("src");v.load();if(url)URL.revokeObjectURL(url)}
 function gzDraw(tx,ty){
   /* the frames form a ring around her face, in the clip's own order (left → up → right → down). She glides along that ring by the
      shortest way and shows one real frame at a time — 0.05s apart — so the turn plays like video and the face never doubles. */
-  if(!GZ.ring){const R=[];for(const f of GZ.frames){const a=Math.atan2(f.gy,f.gx);if(R.length&&a<=R[R.length-1].a+.004)continue;R.push({c:f.c,a})}
+  if(!GZ.ring){const R=[];for(const f of GZ.frames){const a=Math.atan2(f.gy,f.gx);if(R.length&&a<=R[R.length-1].a+.002)continue;R.push({c:f.c,a,blink:f.blink})}
     GZ.ring=R;GZ.th=0;GZ.r=0}
   const n=performance.now(),dt=Math.min(.05,(n-(GZ.t||n))/1000);GZ.t=n;
   const d0=Math.hypot(tx,ty);GZ.on=GZ.on?d0>.07:d0>.13;const tr=GZ.on?1:0,tth=Math.atan2(ty,tx);   /* centre pose only while the cursor sits on her face */
   const dA=Math.atan2(Math.sin(tth-GZ.th),Math.cos(tth-GZ.th));        /* a soft spring: eases in and out like a real head */
-  GZ.va=(GZ.va||0)+((tr?dA:0)*34-(GZ.va||0)*10.5)*dt;GZ.th+=GZ.va*dt;GZ.th=Math.atan2(Math.sin(GZ.th),Math.cos(GZ.th));
+  GZ.va=(GZ.va||0)+((tr?dA:0)*58-(GZ.va||0)*14.5)*dt;GZ.th+=GZ.va*dt;GZ.th=Math.atan2(Math.sin(GZ.th),Math.cos(GZ.th));
   GZ.r+=(tr-GZ.r)*(1-Math.exp(-16*dt));if(Math.abs(tr-GZ.r)<.02)GZ.r=tr;
-  const R=GZ.ring,N=R.length;let best=0,bd=9;for(let k=0;k<N;k++){const d=Math.abs(Math.atan2(Math.sin(R[k].a-GZ.th),Math.cos(R[k].a-GZ.th)));if(d<bd){bd=d;best=k}}
+  const R=GZ.ring,N=R.length,moving=Math.abs(GZ.va)>.9;let best=0,bd=9;for(let k=0;k<N;k++){if(R[k].blink&&!moving)continue;const d=Math.abs(Math.atan2(Math.sin(R[k].a-GZ.th),Math.cos(R[k].a-GZ.th)));if(d<bd){bd=d;best=k}}
   const ws=GZ.r*GZ.r*(3-2*GZ.r),key=best+":"+(ws*100|0);if(key===GZ.key)return;GZ.key=key;
   vctx.clearRect(0,0,vcv.width,vcv.height);vctx.drawImage(GZ.base,0,0);
   if(ws<=.01)return;                                                    /* looking at you: the still frame is the centre pose */
