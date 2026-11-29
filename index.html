@@ -3324,12 +3324,12 @@ hero.addEventListener("pointerleave",()=>{tx=0;ty=0});
     const ay=Math.max(-1,Math.min(1,(my-eyeY)/(Math.max(eyeY,innerHeight-eyeY)*.7)));     /* up ↔ down */
     /* the up/down faces are drawn facing forward: show them when the cursor is more above/below than to the side,
        otherwise turn the head (never both at once, so the two faces don't overlap) */
-    const vert=act&&Math.abs(ay)>.16&&Math.abs(ay)>Math.abs(ax)*.9;
+    const vert=act&&!GZ.ready&&Math.abs(ay)>.16&&Math.abs(ay)>Math.abs(ax)*.9;   /* the old up/down faces retire once the 2D gaze is ready */
     const wu=vert&&ay<0&&poseF.up?1:0,wd=vert&&ay>0&&poseF.down?1:0;
     pw.up+=(wu-pw.up)*.16;pw.down+=(wd-pw.down)*.16;
     vTarget=act&&!vert?(ax+1)/2:.5;{const n=performance.now(),dt=Math.min(.05,(n-(window.__lkT||n))/1000);window.__lkT=n;vCur+=(vTarget-vCur)*(1-Math.exp(-5*dt))}
     lean+=((act?ay:0)-lean)*.07;tilt.style.transform+=` rotateX(${(-lean*5).toFixed(2)}deg)`;  /* a small lean sells up/down at every angle */
-    for(const k of ["up","down"])if(poseF[k])poseF[k].style.opacity=pw[k].toFixed(3);
+    for(const k of ["up","down"])if(poseF[k]){poseF[k].style.opacity=GZ.ready?0:pw[k].toFixed(3);if(GZ.ready)poseF[k].style.display="none"}
     (vReady===true?vcv:vid).style.setProperty("--keep",(1-Math.max(pw.up,pw.down)).toFixed(3));
     if(GZ.ready){pw.up=pw.down=0;vcv.style.setProperty("--keep","1");gzDraw(act?ax:0,act?ay:0)}
     else if(vReady===true)drawLook(vCur);
