@@ -3773,7 +3773,7 @@ cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(do
     onCover=!isOpen&&Math.abs(mx-W/2)<.55*d&&Math.abs(my-scy)<.55*H&&Math.abs(T-s)<.3;
     const gy=onCover?(mx-W/2)/(.55*d)*9:(mx-W/2)/W*5,gx=onCover?-(my-scy)/(H/2)*6:0;
     tY+=(gy-tY)*(1-Math.exp(-7*dt));tX+=(gx-tX)*(1-Math.exp(-7*dt));
-    for(const t of tapes){const r=rel(t.v,s);const x=r*(ws+gap)+(d-ws+3.4*gap)*B(r);
+    for(const t of tapes){const r=rel(t.v,s);const x=r*(ws+gap)+(d-ws+1.6*gap)*B(r);
       if(Math.abs(x)>W/2+1.5*d){if(t.el.style.visibility!=="hidden")t.el.style.visibility="hidden";continue}
       t.el.style.visibility="";t.lt=hover===t&&Math.abs(r)>.5?1:0;t.lift+=(t.lt-t.lift)*(1-Math.exp(-(rm?60:12)*dt));
       const o=sm(Math.max(0,1-Math.abs(r)));
@@ -3786,7 +3786,7 @@ cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(do
   /* which book is under the pointer: worked out from the layout, not from 3D hit-testing */
   function pick(){const sr=shelf.getBoundingClientRect(),rr=root.getBoundingClientRect(),scy=sr.top-rr.top+sr.height/2;
     if(Math.abs(my-scy)>H*.62)return null;const px=mx-W/2;let best=null,bd=1e9;
-    for(const t of tapes){const r=rel(t.v,s);const x=r*(ws+gap)+(d-ws+3.4*gap)*B(r);const o=sm(Math.max(0,1-Math.abs(r)));const half=(ws+(d-ws)*o)/2*(1+.2*o)+gap/2;
+    for(const t of tapes){const r=rel(t.v,s);const x=r*(ws+gap)+(d-ws+1.6*gap)*B(r);const o=sm(Math.max(0,1-Math.abs(r)));const half=(ws+(d-ws)*o)/2*(1+.2*o)+gap/2;
       const dd=Math.abs(px-x);if(dd<=half&&dd<bd){bd=dd;best=t}}return best}
   function start(){if(running)return;running=true;last=performance.now();requestAnimationFrame(frame)}
   new IntersectionObserver(es=>{if(es[0].isIntersecting)start();else running=false},{rootMargin:"100px"}).observe(root);
