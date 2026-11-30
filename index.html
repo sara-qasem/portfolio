@@ -1712,10 +1712,15 @@ html[dir="rtl"] .kp-name{font-family:inherit}
 
 
 
-.contact{margin-top:var(--s5);padding:var(--s4) var(--s2);border-radius:28px;background:rgba(58,20,38,.62);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.14);color:var(--pink1);text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--s3);position:relative;overflow:hidden}
+.contact{margin-top:var(--s5);padding:var(--s4) var(--s2);border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.06) 45%,rgba(255,255,255,.12)),rgba(70,26,48,.42);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),0 24px 60px rgba(58,20,38,.18);color:var(--pink1);text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--s3);position:relative;overflow:hidden}
 .contact h2{font-family:var(--f-big);font-weight:400;font-size:clamp(3rem,10vw,8rem);line-height:.95;color:#fff}
 :root[data-lang="ar"] .contact h2{font-family:var(--f-ar);font-weight:800;font-size:clamp(2.4rem,7vw,5.5rem);line-height:1.25}
-.contact p{color:var(--pink3);max-width:30em}
+.contact p{color:rgba(255,255,255,.92);max-width:30em}
+.contact{text-shadow:0 1px 12px rgba(58,20,38,.25)}
+.contact > .label{color:#fff!important;opacity:.85}
+.contact .c-val{color:rgba(255,255,255,.88)}
+.contact .c-acts .c-copy,.contact .c-go{color:#fff}
+.contact .c-card{background:rgba(58,20,38,.28);border-color:rgba(255,255,255,.28)}
 .mail{font-family:var(--f-mono);font-size:clamp(.95rem,2.4vw,1.3rem);border-bottom:2px solid var(--accent);padding-bottom:.2rem;direction:ltr}
 .soc{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.4rem;font-family:var(--f-en);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;direction:ltr}
 .soc a{color:var(--pink2)}
