@@ -827,7 +827,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
 .cover .has{position:absolute;top:8px;inset-inline-end:8px;z-index:2;display:flex;gap:3px;background:rgba(255,255,255,.92);border-radius:999px;padding:3px 6px;color:var(--ink)}
 .cover .has svg{width:12px;height:12px}
 
-@font-face{font-family:"Molypop";src:url("fonts/Molypop.woff2") format("woff2"),url("fonts/Molypop.otf") format("opentype"),url("fonts/Molypop.ttf") format("truetype");font-display:swap}
+
 /* ---- section colors: every section overrides the same tokens ---- */
 #print{--accent:#F26B1D;--accent-ink:#C2470A;--pink1:#FFF5EC;--pink2:#FFDCC0;--pink3:#FBB27A;
   --line:#F2CFB3;--card:#FFF9F3;--ink:#3B1A0C;--mist:#80553F}
@@ -968,7 +968,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
 .bs-top{position:absolute;top:9%;inset-inline:var(--gut);display:flex;justify-content:space-between;gap:1rem;z-index:3}
 .bs-top .label{color:var(--mist)}
 .bs-word{position:absolute;left:0;right:0;top:11%;margin:0;text-align:center;direction:ltr;z-index:1;
-  font-family:"Molypop","Bagel Fat One",sans-serif;font-weight:400;font-size:calc(var(--fs) * 1.25);line-height:1;letter-spacing:.01em;opacity:0;
+  font-family:"Bagel Fat One",sans-serif;font-weight:400;font-size:calc(var(--fs) * 1.25);line-height:1;letter-spacing:.01em;opacity:0;
   color:var(--accent-ink)}
 .bs-word .bw{position:relative;display:inline-block}
 /* bubbly letters: a bouncy baseline, each one pops in after the other */
@@ -981,7 +981,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
 .bs-word .bw>span:nth-child(5){--y:-.02em;--r:-3deg}
 .bstage.on .bs-word .bw>span{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.2s + var(--k) * 90ms)}
 @keyframes pop{from{transform:translateY(.4em) scale(.3) rotate(0)}to{transform:translateY(var(--y,0)) rotate(var(--r,0))}}
-.bs-by{position:absolute;inset-inline-end:-.15em;bottom:-.22em;font-family:"Molypop","Bagel Fat One",sans-serif;font-style:normal;font-weight:400;
+.bs-by{position:absolute;inset-inline-end:-.15em;bottom:-.22em;font-family:"Bagel Fat One",sans-serif;font-style:normal;font-weight:400;
   font-size:max(16px,calc(var(--fs) * .15));line-height:1;color:#FFF5EC;background:var(--ink);text-shadow:none;
   padding:.28em .6em .32em;border-radius:.6em;-webkit-text-stroke:0;border:.12em solid #fff;transform:rotate(-6deg);box-shadow:0 .12em 0 rgba(59,26,12,.25);white-space:nowrap}
 .bstage.on .bs-by{animation:pop .6s cubic-bezier(.3,1.6,.5,1) .85s both;--r:-6deg}
@@ -1560,6 +1560,7 @@ html[dir="rtl"] .kp-name{font-family:inherit}
 #characters.is-jo .sec-head{border-top-color:rgba(255,255,255,.6)}
 #characters.is-jo .ksw button[aria-selected="true"]{background:#fff;color:#CE1126}
 .ksw-dot.jo{background:#CE1126;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #000}
+@media (max-width:560px){.ksw{display:flex;width:100%;max-width:100%;box-sizing:border-box}.ksw button{flex:1 1 0;min-width:0;justify-content:center;text-align:center;padding:.45rem .5rem;font-size:.78rem;line-height:1.25;gap:.35rem}.ksw-dot{flex:none;width:9px;height:9px}}
 .jo-bg{position:absolute;z-index:-1;left:50%;top:calc(var(--s5) - 10px);width:min(620px,calc(84 * var(--vw,1vw)));transform:translateX(calc(-50% - calc(100 * var(--vw,1vw))));opacity:0;pointer-events:none;transition:opacity .5s ease,transform 1.3s cubic-bezier(.16,.84,.3,1)}
 .jo-flag{display:block;width:100%;height:auto;border-radius:6px}
 #characters.is-jo .jo-bg{opacity:.2;transform:translateX(-50%);transition:opacity .4s ease .1s,transform 1.3s cubic-bezier(.16,.84,.3,1) .1s}
@@ -3749,7 +3750,7 @@ cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(do
     b.onclick=()=>{const first=BK.findIndex(x=>x.s===k);const base=Math.round(T),cm=((base%N)+N)%N;let dlt=first-cm;if(dlt>N/2)dlt-=N;if(dlt<-N/2)dlt+=N;T=base+dlt};tabs.append(b)});
   function moveInd(){const a=tabs.querySelector('[aria-current="true"]');if(!a)return;ind.style.width=a.offsetWidth+"px";ind.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`;
     tabs.classList.toggle("wr",tabs.lastElementChild.offsetTop>tabs.querySelector("button").offsetTop)}
-  addEventListener("resize",moveInd)
+  addEventListener("resize",moveInd);new ResizeObserver(()=>moveInd()).observe(tabs);document.fonts&&document.fonts.ready.then(moveInd)
   /* motion state */
   let s=N+Math.max(0,BK.findIndex(x=>x.b.id==="talking-time-1")),T=s,hover=null,active=-1,mx=0,my=0,cx=0,cy=0,tX=0,tY=0,onCover=false,isOpen=false,dragging=false,dragged=false,running=false;
   const rel=(v,ss)=>{let r=(v-ss)%TOT;if(r>TOT/2)r-=TOT;if(r<-TOT/2)r+=TOT;return r};
