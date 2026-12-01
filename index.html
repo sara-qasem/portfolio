@@ -851,6 +851,8 @@ html.intro-on,html.intro-on body{overflow:hidden}
 @keyframes rlDraw{to{stroke-dashoffset:0}}
 .rl-note.n1{right:calc(var(--u) * 70);top:calc(var(--u) * 6);transform:rotate(12deg);display:flex;flex-direction:column;align-items:center}
 .rl-note.n1 svg{width:calc(var(--u) * 80);height:calc(var(--u) * 100);margin-top:8px;margin-right:calc(var(--u) * -30)}
+.rl-note.n1>span,.rl-note.n3>span{text-shadow:0 0 3px #fff,0 0 6px #fff,0 0 10px rgba(255,255,255,.85)}
+.rl-note.n1 svg,.rl-note.n3 svg{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px rgba(255,255,255,.8));overflow:visible}
 .rl-note.n2{left:calc(var(--u) * 150);top:calc(var(--u) * 18)}.rl-note.n2 svg{width:calc(var(--u) * 46)}
 .rl-note.n3{left:calc(var(--u) * 150);bottom:calc(var(--u) * 22);white-space:nowrap;transform:rotate(-8deg);display:flex;align-items:flex-end;gap:6px}.rl-note.n3 svg{width:calc(var(--u) * 70)}
 .rl-foot{position:absolute;right:calc(var(--u) * 60);bottom:calc(var(--u) * 22)}
@@ -2564,7 +2566,7 @@ html[dir="rtl"] .kp-name{font-family:inherit}
   <div class="rl" id="rl" aria-label="Motion videos">
     <div class="rl-row" id="rlRow"></div>
     <div class="rl-note n1" aria-hidden="true"><span><span class="la">اكبس على<br>أي فيديو</span><span class="le">Tap any<br>clip</span></span>
-      <svg viewBox="0 0 120 150"><path d="M20 6 C 70 20, 100 60, 80 110 C 74 124, 66 132, 58 140" /><path d="M46 128 L58 141 L66 124" /></svg></div>
+      <svg viewBox="0 0 120 150"><path d="M30 8 C 75 25, 92 70, 62 128" /><path d="M75 119 L62 128 L62 112" /></svg></div>
     <div class="rl-note n2" aria-hidden="true"><svg viewBox="0 0 60 40"><path d="M6 30 L22 8 M24 32 L40 10" /></svg></div>
     <div class="rl-note n3" aria-hidden="true"><svg viewBox="0 0 90 60"><path d="M84 10 C 60 6, 30 18, 14 44" /><path d="M10 30 L13 46 L28 42" /></svg><span><span class="la">اسحب يمين وشمال</span><span class="le">Drag me</span></span></div>
     <div class="rl-foot"><span class="rl-count ltr" id="rlNo"></span></div>
