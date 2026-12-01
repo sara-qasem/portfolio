@@ -3732,7 +3732,8 @@ cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(do
   const stage=document.getElementById("vshStage"),shelf=document.getElementById("vshShelf"),play=document.getElementById("vshPlay"),cur=document.getElementById("vshCur");
   const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
   let H=300,ws=34,d=225,gap=9,W=root.clientWidth;
-  function measure(){const pr=document.createElement("div");pr.style.cssText="position:absolute;visibility:hidden;height:var(--H)";root.append(pr);H=pr.getBoundingClientRect().height;pr.remove();
+  const probe=document.createElement("div");probe.style.cssText="position:absolute;left:0;top:0;width:1px;visibility:hidden;pointer-events:none;height:var(--H)";root.append(probe);
+  function measure(){H=parseFloat(getComputedStyle(probe).height)||H;
     ws=H*.11;d=H*.75;gap=H*.028;W=root.clientWidth;stage.style.setProperty("--ws",ws+"px");stage.style.setProperty("--d",d+"px");root.style.setProperty("--Hpx",H+"px")}
   /* books: three copies so the shelf never ends */
   const tapes=[];
@@ -3790,7 +3791,7 @@ cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(do
       const dd=Math.abs(px-x);if(dd<=half&&dd<bd){bd=dd;best=t}}return best}
   function start(){if(running)return;running=true;last=performance.now();requestAnimationFrame(frame)}
   new IntersectionObserver(es=>{if(es[0].isIntersecting)start();else running=false},{rootMargin:"100px"}).observe(root);
-  measure();addEventListener("resize",measure);
+  measure();addEventListener("resize",measure);new ResizeObserver(measure).observe(probe);new ResizeObserver(measure).observe(root);addEventListener("load",measure);
   /* inputs */
   root.addEventListener("pointermove",e=>{const r=root.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;root.classList.add("cur-on");
     cur.classList.toggle("btn",!!e.target.closest("button:not(.vsh-play)")&&!e.target.closest(".vbk"))});
