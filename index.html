@@ -1684,6 +1684,19 @@ html[dir="rtl"] .kp-name{font-family:inherit}
 .ai-sw button{border:0;border-radius:999px;padding:.3rem .75rem;font:800 .78rem/1 ui-monospace,monospace;background:transparent;color:var(--ink);cursor:pointer}.ai-sw button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .ai-out figcaption{position:absolute;top:14px;inset-inline-start:14px;z-index:2;display:flex;gap:8px;align-items:center;padding:.3rem .8rem;border-radius:999px;background:rgba(255,255,255,.9);font-size:.75rem;font-weight:800;color:var(--ink)}
 .ai-out figcaption small{font-family:ui-monospace,monospace;color:var(--pink,#E8508A)}
+/* AI section: the mascot points at the 01/02/03 switch so visitors try every example */
+.ai-sw button{position:relative}
+.ai-sw button.new::after{content:"";position:absolute;top:-3px;inset-inline-end:-2px;width:9px;height:9px;border-radius:50%;background:#FF4FA3;box-shadow:0 0 0 0 rgba(255,79,163,.6);animation:kswPing 1.6s infinite}
+.ai-guide{position:absolute;bottom:0;inset-inline-end:var(--swW,170px);z-index:3;display:flex;flex-direction:column;align-items:flex-end;cursor:pointer;pointer-events:auto}
+html[dir="ltr"] .ai-guide{align-items:flex-start}
+.ai-guide img{height:128px;width:auto;display:block;transform-origin:50% 100%;animation:kswBob 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
+.ai-out .ai-guide img{position:static;inset:auto;width:auto;opacity:1;object-fit:contain;transform:none;transition:none}
+html[dir="ltr"] .ai-out .ai-guide img{transform:scaleX(-1)}
+.ai-guide .ksw-say{position:absolute;z-index:2;bottom:calc(100% + 2px);inset-inline-end:-6px;white-space:nowrap;max-width:none;font-size:.8rem;padding:.45rem .8rem}
+.ai-guide .ksw-say::before{top:auto;bottom:-5px;inset-inline-start:auto;inset-inline-end:30px;transform:rotate(45deg)}
+.ai-guide .ksw-say.aipop{animation:kswPop .45s cubic-bezier(.3,1.6,.5,1)}
+@media (max-width:640px){.ai-guide img{height:84px}.ai-guide .ksw-say{font-size:.7rem;white-space:normal;width:150px}}
+@media (prefers-reduced-motion:reduce){.ai-guide img,.ai-sw button.new::after{animation:none}}
 @media (max-width:900px){.editor,.output{grid-column:span 12}}
 
 /* ---------------- PROCESS (continuity) ---------------- */
@@ -2664,7 +2677,7 @@ html[dir="rtl"] .kp-name{font-family:inherit}
       <div class="ed-foot"><span class="label" id="aiTool" style="color:var(--pink3)">AI video · 16:9</span><button class="copy" id="copyBtn"><span class="la">نسخ البرومبت</span><span class="le">Copy prompt</span></button></div>
     </div>
     <div class="output rv">
-      <figure class="ai-out wide"><video class="on" src="ai/jewel-reel.mp4" muted loop playsinline autoplay preload="metadata" aria-label="AI video: macro shot of a gold ring paved with multicoloured gemstones"></video><img src="ai/jewel-portrait.webp" alt="AI image: an elegant woman in an ivory silk blouse wearing a sapphire butterfly necklace, holding a hellebore stem" loading="lazy"><img src="ai/jewel-closeup.webp" alt="AI image: close-up of a woman in profile wearing a sapphire cuff with a diamond flower" loading="lazy"><figcaption><span class="la" id="aiCapAr">الفيديو الناتج</span><span class="le" id="aiCapEn">Output video</span><small id="aiRatio">16:9</small></figcaption><div class="ai-sw" role="group" aria-label="Examples"><button type="button" aria-pressed="true" data-i="0">▶ 01</button><button type="button" aria-pressed="false" data-i="1">02</button><button type="button" aria-pressed="false" data-i="2">03</button></div></figure>
+      <figure class="ai-out wide"><video class="on" src="ai/jewel-reel.mp4" muted loop playsinline autoplay preload="metadata" aria-label="AI video: macro shot of a gold ring paved with multicoloured gemstones"></video><img src="ai/jewel-portrait.webp" alt="AI image: an elegant woman in an ivory silk blouse wearing a sapphire butterfly necklace, holding a hellebore stem" loading="lazy"><img src="ai/jewel-closeup.webp" alt="AI image: close-up of a woman in profile wearing a sapphire cuff with a diamond flower" loading="lazy"><figcaption><span class="la" id="aiCapAr">الفيديو الناتج</span><span class="le" id="aiCapEn">Output video</span><small id="aiRatio">16:9</small></figcaption><div class="ai-sw" role="group" aria-label="Examples"><button type="button" aria-pressed="true" data-i="0">▶ 01</button><button type="button" aria-pressed="false" data-i="1">02</button><button type="button" aria-pressed="false" data-i="2">03</button></div><div class="ai-guide" aria-live="polite"><span class="ksw-say"></span><img src="mascot/point.png" alt=""></div></figure>
     </div>
   </div>
 
@@ -3704,7 +3717,7 @@ const gb=document.getElementById("gridBtn");
 gb.addEventListener("click",()=>{const on=gb.getAttribute("aria-pressed")!=="true";gb.setAttribute("aria-pressed",on);book.classList.toggle("grid-on",on)});
 const cb=document.getElementById("copyBtn");
 /* AI output: a video and two images, each with its own prompt */
-(function(){const sw=document.querySelector(".ai-sw");if(!sw)return;const fig=document.querySelector(".ai-out"),media=[...fig.querySelectorAll("video,img")],pr=document.getElementById("prompt");
+(function(){const sw=document.querySelector(".ai-sw");if(!sw)return;const fig=document.querySelector(".ai-out"),media=[...fig.querySelectorAll(":scope>video,:scope>img")],pr=document.getElementById("prompt");
   const P=[pr.innerHTML,'<span class="pf">/imagine</span> <span class="tk tk-a">an elegant young woman with sleek black hair in a low bun, ivory silk high-neck blouse, holding a stem of pale green hellebore, wearing a butterfly necklace, ear climber and bracelet in diamonds and ombre blue sapphires, a diamond leaf ring</span>, <span class="tk tk-b">seamless pure white studio</span>, <span class="tk tk-c">photorealistic high-jewelry editorial, luxury magazine campaign, natural skin texture</span>, <span class="tk tk-d">soft even beauty light, medium format, 85mm, f/5.6, waist-up</span> --ar 4:5','<span class="pf">/imagine</span> <span class="tk tk-a">close-up of an elegant young woman in three-quarter profile, hand raised to her ear, a wide cuff paved with deep blue sapphires and a large diamond flower, a butterfly ear climber</span>, <span class="tk tk-b">seamless white studio</span>, <span class="tk tk-c">photorealistic luxury jewelry campaign, dewy skin with real texture and pores</span>, <span class="tk tk-d">soft frontal beauty light, 100mm macro, f/8, razor-sharp gemstone facets</span> --ar 4:5'];
   const vid=media[0],tool=document.getElementById("aiTool"),ra=document.getElementById("aiRatio"),ca=document.getElementById("aiCapAr"),ce=document.getElementById("aiCapEn");
   sw.querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,isV=i===0;sw.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
@@ -4107,6 +4120,21 @@ addEventListener("DOMContentLoaded",function(){
     say.innerHTML=bi(m[0],m[1]);say.classList.remove("pop");void say.offsetWidth;say.classList.add("pop")}
   tabs.forEach(b=>b.addEventListener("click",()=>setTimeout(upd,30)));
   row.querySelector(".ksw-guide").onclick=()=>{const next=tabs.find(b=>b.classList.contains("new"))||tabs[0];next.click()};
+  upd()})();
+(function(){const g=document.querySelector(".ai-guide"),sw=document.querySelector(".ai-sw");if(!g||!sw)return;
+  const bs=[...sw.querySelectorAll("button")],say=g.querySelector(".ksw-say"),seen=new Set(),img=g.querySelector("img");
+  const bi=(a,e)=>`<span class="la">${a}</span><span class="le">${e}</span>`;
+  function upd(){const cur=bs.find(b=>b.getAttribute("aria-pressed")==="true")||bs[0];seen.add(cur.dataset.i);
+    bs.forEach(b=>b.classList.toggle("new",!seen.has(b.dataset.i)));
+    const left=bs.filter(b=>!seen.has(b.dataset.i)).length;
+    const m=seen.size===1?["👆 اكبس على 02 و 03، في نتائج ثانية لنفس الفكرة!","👆 Tap 02 and 03 for more results!"]
+      :left?["حلو؟ 😍 ضل واحد، جرّبه 👆","Nice? 😍 One more to go 👆"]
+      :["شفت كل الأمثلة! 🎉 انسخ البرومبت وجرّبه بنفسك","You've seen them all! 🎉 Copy the prompt and try it"];
+    img.src=left?"mascot/point.png":"mascot/excited.png";
+    say.innerHTML=bi(m[0],m[1]);say.classList.remove("aipop");void say.offsetWidth;say.classList.add("aipop")}
+  const fit=()=>g.style.setProperty("--swW",(sw.offsetWidth+22)+"px");fit();addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);
+  bs.forEach(b=>b.addEventListener("click",()=>setTimeout(upd,30)));
+  g.onclick=()=>{const next=bs.find(b=>!seen.has(b.dataset.i))||bs[(bs.findIndex(b=>b.getAttribute("aria-pressed")==="true")+1)%bs.length];next.click()};
   upd()})();
 </script>
 </body>
