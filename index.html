@@ -101,7 +101,7 @@ html,body{overflow-x:clip}
 .bgv{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:var(--bg)}
 .bgv video{position:absolute;inset:0;width:100%;height:130%;object-fit:cover;object-position:top;opacity:0;transition:opacity 1.2s}
 .bgv video.ok{opacity:1}
-.bgv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(251,234,240,.62),rgba(251,226,236,.74) 60%,rgba(251,234,240,.82));backdrop-filter:saturate(1.05)}
+.bgv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(251,234,240,.62),rgba(251,226,236,.74) 60%,rgba(251,234,240,.82))}
 body{background:transparent}
 /* ---------------- NAV ---------------- */
 .nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -1687,15 +1687,14 @@ html[dir="rtl"] .kp-name{font-family:inherit}
 /* AI section: the mascot points at the 01/02/03 switch so visitors try every example */
 .ai-sw button{position:relative}
 .ai-sw button.new::after{content:"";position:absolute;top:-3px;inset-inline-end:-2px;width:9px;height:9px;border-radius:50%;background:#FF4FA3;box-shadow:0 0 0 0 rgba(255,79,163,.6);animation:kswPing 1.6s infinite}
-.ai-guide{position:absolute;bottom:0;inset-inline-end:var(--swW,170px);z-index:3;display:flex;flex-direction:column;align-items:flex-end;cursor:pointer;pointer-events:auto}
-html[dir="ltr"] .ai-guide{align-items:flex-start}
-.ai-guide img{height:128px;width:auto;display:block;transform-origin:50% 100%;animation:kswBob 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
-.ai-out .ai-guide img{position:static;inset:auto;width:auto;opacity:1;object-fit:contain;transform:none;transition:none}
-html[dir="ltr"] .ai-out .ai-guide img{transform:scaleX(-1)}
-.ai-guide .ksw-say{position:absolute;z-index:2;bottom:calc(100% + 2px);inset-inline-end:-6px;white-space:nowrap;max-width:none;font-size:.8rem;padding:.45rem .8rem}
-.ai-guide .ksw-say::before{top:auto;bottom:-5px;inset-inline-start:auto;inset-inline-end:30px;transform:rotate(45deg)}
+.ai-guide{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:-4px;padding-inline-end:6px;cursor:pointer}
+.ai-guide img{height:96px;width:auto;display:block;flex:none;transform-origin:50% 100%;animation:kswBob 2.4s ease-in-out infinite}
+html[dir="ltr"] .ai-guide img{transform:scaleX(-1)}
+.ai-guide .ksw-say{font-size:.82rem;padding:.5rem .9rem;max-width:300px}
+.ai-guide .ksw-say::before{inset-inline-start:auto;inset-inline-end:-6px}
 .ai-guide .ksw-say.aipop{animation:kswPop .45s cubic-bezier(.3,1.6,.5,1)}
-@media (max-width:640px){.ai-guide img{height:84px}.ai-guide .ksw-say{font-size:.7rem;white-space:normal;width:150px}}
+@media (max-width:640px){.ai-guide img{height:72px}.ai-guide .ksw-say{font-size:.74rem}}
+.zz *,.zz *::before,.zz *::after{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.ai-guide img,.ai-sw button.new::after{animation:none}}
 @media (max-width:900px){.editor,.output{grid-column:span 12}}
 
@@ -2677,7 +2676,7 @@ html[dir="ltr"] .ai-out .ai-guide img{transform:scaleX(-1)}
       <div class="ed-foot"><span class="label" id="aiTool" style="color:var(--pink3)">AI video · 16:9</span><button class="copy" id="copyBtn"><span class="la">نسخ البرومبت</span><span class="le">Copy prompt</span></button></div>
     </div>
     <div class="output rv">
-      <figure class="ai-out wide"><video class="on" src="ai/jewel-reel.mp4" muted loop playsinline autoplay preload="metadata" aria-label="AI video: macro shot of a gold ring paved with multicoloured gemstones"></video><img src="ai/jewel-portrait.webp" alt="AI image: an elegant woman in an ivory silk blouse wearing a sapphire butterfly necklace, holding a hellebore stem" loading="lazy"><img src="ai/jewel-closeup.webp" alt="AI image: close-up of a woman in profile wearing a sapphire cuff with a diamond flower" loading="lazy"><figcaption><span class="la" id="aiCapAr">الفيديو الناتج</span><span class="le" id="aiCapEn">Output video</span><small id="aiRatio">16:9</small></figcaption><div class="ai-sw" role="group" aria-label="Examples"><button type="button" aria-pressed="true" data-i="0">▶ 01</button><button type="button" aria-pressed="false" data-i="1">02</button><button type="button" aria-pressed="false" data-i="2">03</button></div><div class="ai-guide" aria-live="polite"><span class="ksw-say"></span><img src="mascot/point.png" alt=""></div></figure>
+      <figure class="ai-out wide"><video class="on" src="ai/jewel-reel.mp4" muted loop playsinline autoplay preload="metadata" aria-label="AI video: macro shot of a gold ring paved with multicoloured gemstones"></video><img src="ai/jewel-portrait.webp" alt="AI image: an elegant woman in an ivory silk blouse wearing a sapphire butterfly necklace, holding a hellebore stem" loading="lazy"><img src="ai/jewel-closeup.webp" alt="AI image: close-up of a woman in profile wearing a sapphire cuff with a diamond flower" loading="lazy"><figcaption><span class="la" id="aiCapAr">الفيديو الناتج</span><span class="le" id="aiCapEn">Output video</span><small id="aiRatio">16:9</small></figcaption><div class="ai-sw" role="group" aria-label="Examples"><button type="button" aria-pressed="true" data-i="0">▶ 01</button><button type="button" aria-pressed="false" data-i="1">02</button><button type="button" aria-pressed="false" data-i="2">03</button></div></figure><div class="ai-guide" aria-live="polite"><span class="ksw-say"></span><img loading="lazy" src="mascot/point.png" alt=""></div>
     </div>
   </div>
 
@@ -3370,8 +3369,10 @@ addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;lookAt=true;lastLoo
 document.documentElement.addEventListener("pointerleave",()=>lookAt=false);
 hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1});
 hero.addEventListener("pointerleave",()=>{tx=0;ty=0});
+let heroOn=true;new IntersectionObserver(e=>{heroOn=e[0].isIntersecting}).observe(hero);
 (function loop(){
   if(still) return;
+  if(!heroOn){requestAnimationFrame(loop);return}
   x+=(tx-x)*.08; y+=(ty-y)*.08;
   tilt.style.transform=`translate(${(x*8).toFixed(2)}px,0)`;
   giant.style.transform=`translate(${-x*18}px,${-y*6}px)`;
@@ -4075,11 +4076,11 @@ addEventListener("DOMContentLoaded",function(){
     const p=at(cur),b=at(Math.max(0,cur-10)),ang=Math.atan2(p[2]-b[2],p[1]-b[1]),hx=Math.cos(ang)*40,hy=Math.sin(ang)*40;
     hl.setAttribute("x1",p[1]-hx);hl.setAttribute("y1",p[2]-hy);hl.setAttribute("x2",p[1]+hx);hl.setAttribute("y2",p[2]+hy);
     hc[0].setAttribute("cx",p[1]-hx);hc[0].setAttribute("cy",p[2]-hy);hc[1].setAttribute("cx",p[1]+hx);hc[1].setAttribute("cy",p[2]+hy);
-    nib.setAttribute("transform",`translate(${(p[1]+10).toFixed(1)} ${(p[2]+28).toFixed(1)}) rotate(${(-24+Math.sin(now/500)*6).toFixed(1)})`);
+    nib.setAttribute("transform",`translate(${(p[1]+10).toFixed(1)} ${(p[2]+28).toFixed(1)}) rotate(-24)`);
     anchors.forEach(([c,al])=>c.classList.toggle("on",al<=cur+1))}
   function step(now){raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;cur+=(goal-cur)*(1-Math.exp(-4*dt));if(Math.abs(goal-cur)<.3)cur=goal;paint(now);
-    raf=requestAnimationFrame(step)}   /* keeps running so the nib keeps its gentle wobble */
-  function onScroll(){goal=lenAtY((scrollY+innerHeight*.7)/Z())}
+    if(cur!==goal)raf=requestAnimationFrame(step)}   /* sleeps when settled; scrolling wakes it */   /* keeps running so the nib keeps its gentle wobble */
+  function onScroll(){goal=lenAtY((scrollY+innerHeight*.7)/Z());if(!raf&&S.length){last=performance.now();raf=requestAnimationFrame(step)}}
   addEventListener("scroll",onScroll,{passive:true});
   let rt,lw=0,lh=0;const rebuild=f=>{clearTimeout(rt);rt=setTimeout(()=>{const w=document.documentElement.clientWidth,h=document.documentElement.scrollHeight;
     if(f!==true&&w===lw&&Math.abs(h-lh)<80)return;lw=w;lh=h;build();onScroll()},300)};
@@ -4132,10 +4133,16 @@ addEventListener("DOMContentLoaded",function(){
       :["شفت كل الأمثلة! 🎉 انسخ البرومبت وجرّبه بنفسك","You've seen them all! 🎉 Copy the prompt and try it"];
     img.src=left?"mascot/point.png":"mascot/excited.png";
     say.innerHTML=bi(m[0],m[1]);say.classList.remove("aipop");void say.offsetWidth;say.classList.add("aipop")}
-  const fit=()=>g.style.setProperty("--swW",(sw.offsetWidth+22)+"px");fit();addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);
   bs.forEach(b=>b.addEventListener("click",()=>setTimeout(upd,30)));
   g.onclick=()=>{const next=bs.find(b=>!seen.has(b.dataset.i))||bs[(bs.findIndex(b=>b.getAttribute("aria-pressed")==="true")+1)%bs.length];next.click()};
   upd()})();
+</script>
+<script>
+/* ---------- performance: sections off screen pause their looping animations and videos ---------- */
+(function(){if(!("IntersectionObserver" in window))return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const on=e.isIntersecting;e.target.classList.toggle("zz",!on);
+    e.target.querySelectorAll("video[autoplay]").forEach(v=>{if(!on)v.pause();else if(v.classList.contains("on")||!v.closest(".ai-out"))v.play().catch(()=>{})})}),{rootMargin:"150px 0px"});
+  document.querySelectorAll("section.sec,section.hero").forEach(s=>io.observe(s))})();
 </script>
 </body>
 </html>
