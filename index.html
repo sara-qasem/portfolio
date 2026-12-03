@@ -24,7 +24,9 @@
 <link rel="icon" type="image/png" href="brand/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Amiri:wght@700&family=Fredoka:wght@700&family=Changa:wght@700&family=Noto+Sans+Arabic:wght@400&family=Tajawal:wght@500;700&family=Montserrat:wght@500;700&family=Bebas+Neue&family=Baloo+2:wght@700&family=Cairo:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Libre+Caslon+Display&family=Bagel+Fat+One&family=Caveat:wght@600;700&family=Josefin+Sans:wght@300;400;700&family=Almarai:wght@300;400;800&family=JetBrains+Mono&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Amiri:wght@700&family=Fredoka:wght@700&family=Changa:wght@700&family=Noto+Sans+Arabic:wght@400&family=Tajawal:wght@500;700&family=Montserrat:wght@500;700&family=Bebas+Neue&family=Baloo+2:wght@700&family=Cairo:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Libre+Caslon+Display&family=Bagel+Fat+One&family=Caveat:wght@600;700&family=Almarai:wght@300;400;800&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Amiri:wght@700&family=Fredoka:wght@700&family=Changa:wght@700&family=Noto+Sans+Arabic:wght@400&family=Tajawal:wght@500;700&family=Montserrat:wght@500;700&family=Bebas+Neue&family=Baloo+2:wght@700&family=Cairo:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Libre+Caslon+Display&family=Bagel+Fat+One&family=Caveat:wght@600;700&family=Almarai:wght@300;400;800&family=JetBrains+Mono&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&family=Amiri:wght@700&family=Fredoka:wght@700&family=Changa:wght@700&family=Noto+Sans+Arabic:wght@400&family=Tajawal:wght@500;700&family=Montserrat:wght@500;700&family=Bebas+Neue&family=Baloo+2:wght@700&family=Cairo:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500&family=Libre+Caslon+Display&family=Bagel+Fat+One&family=Caveat:wght@600;700&family=Almarai:wght@300;400;800&family=JetBrains+Mono&display=swap"></noscript>
 <style>
 /* ============================================================
    DESIGN SYSTEM
@@ -2676,7 +2678,7 @@ html[dir="ltr"] .ai-guide img{transform:scaleX(-1)}
       <div class="ed-foot"><span class="label" id="aiTool" style="color:var(--pink3)">AI video · 16:9</span><button class="copy" id="copyBtn"><span class="la">نسخ البرومبت</span><span class="le">Copy prompt</span></button></div>
     </div>
     <div class="output rv">
-      <figure class="ai-out wide"><video class="on" src="ai/jewel-reel.mp4" muted loop playsinline autoplay preload="metadata" aria-label="AI video: macro shot of a gold ring paved with multicoloured gemstones"></video><img src="ai/jewel-portrait.webp" alt="AI image: an elegant woman in an ivory silk blouse wearing a sapphire butterfly necklace, holding a hellebore stem" loading="lazy"><img src="ai/jewel-closeup.webp" alt="AI image: close-up of a woman in profile wearing a sapphire cuff with a diamond flower" loading="lazy"><figcaption><span class="la" id="aiCapAr">الفيديو الناتج</span><span class="le" id="aiCapEn">Output video</span><small id="aiRatio">16:9</small></figcaption><div class="ai-sw" role="group" aria-label="Examples"><button type="button" aria-pressed="true" data-i="0">▶ 01</button><button type="button" aria-pressed="false" data-i="1">02</button><button type="button" aria-pressed="false" data-i="2">03</button></div></figure><div class="ai-guide" aria-live="polite"><span class="ksw-say"></span><img loading="lazy" src="mascot/point.png" alt=""></div>
+      <figure class="ai-out wide"><video class="on" src="ai/jewel-reel.mp4" muted loop playsinline data-autoplay preload="none" aria-label="AI video: macro shot of a gold ring paved with multicoloured gemstones"></video><img src="ai/jewel-portrait.webp" alt="AI image: an elegant woman in an ivory silk blouse wearing a sapphire butterfly necklace, holding a hellebore stem" loading="lazy"><img src="ai/jewel-closeup.webp" alt="AI image: close-up of a woman in profile wearing a sapphire cuff with a diamond flower" loading="lazy"><figcaption><span class="la" id="aiCapAr">الفيديو الناتج</span><span class="le" id="aiCapEn">Output video</span><small id="aiRatio">16:9</small></figcaption><div class="ai-sw" role="group" aria-label="Examples"><button type="button" aria-pressed="true" data-i="0">▶ 01</button><button type="button" aria-pressed="false" data-i="1">02</button><button type="button" aria-pressed="false" data-i="2">03</button></div></figure><div class="ai-guide" aria-live="polite"><span class="ksw-say"></span><img loading="lazy" src="mascot/point.png" alt=""></div>
     </div>
   </div>
 
@@ -2752,7 +2754,7 @@ html[dir="ltr"] .ai-guide img{transform:scaleX(-1)}
   <figure><img alt=""><figcaption></figcaption></figure>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script src="js/page-flip.browser.js"></script>
 <script>
 /* ---------- language ---------- */
 const root=document.documentElement;
@@ -2789,13 +2791,13 @@ document.querySelectorAll(".c-copy").forEach(b=>b.addEventListener("click",async
     document.getElementById("igFollowers").textContent=c.fol;document.getElementById("igFollowing").textContent=c.fing;
     document.getElementById("igName").textContent=c.en.split(" · ")[0];document.getElementById("igCat").textContent=c.fen;
     document.getElementById("igHl").innerHTML=c.posts.slice(1,6).map((f,n)=>`<div><i style="background-image:url(${src(f)})"></i>${c.hl[n]||""}</div>`).join("");
-    feed.innerHTML=c.posts.map(f=>`<img src="${src(f)}" alt="">`).join("");
+    feed.innerHTML=c.posts.map(f=>`<img loading="lazy" decoding="async" src="${src(f)}" alt="">`).join("");
     const page=document.getElementById("igPage");page.classList.remove("run");
     const measure=()=>{const view=page.parentNode.clientHeight,dist=Math.max(0,page.scrollHeight-view);
       page.style.setProperty("--dist",dist+"px");page.style.setProperty("--dur",Math.max(8,dist/38)+"s");
       void page.offsetWidth;if(dist>0)page.classList.add("run")};
     requestAnimationFrame(measure);feed.querySelectorAll("img").forEach(im=>im.addEventListener("load",measure,{once:true}));
-    grid.innerHTML=c.posts.map((f,n)=>`<button class="cs-img" type="button" data-zoom="${src(f)}" data-ar="${c.ar}" data-en="${c.en}"><img src="${src(f)}" alt="${c.en} post ${n+1}" loading="lazy"></button>`).join("");
+    grid.innerHTML=c.posts.map((f,n)=>`<button class="cs-img" type="button" data-zoom="${src(f)}" data-ar="${c.ar}" data-en="${c.en}"><img loading="lazy" decoding="async" src="${src(f)}" alt="${c.en} post ${n+1}" loading="lazy"></button>`).join("");
     document.getElementById("socClient").innerHTML=bi(c.ar,c.en);document.getElementById("socField").innerHTML=bi(c.far,c.fen)}
   C.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML=bi(c.ar,c.en);b.onclick=()=>show(i);tabs.append(b)});
   show(0);
@@ -3014,7 +3016,7 @@ addEventListener("DOMContentLoaded",function(){
     strip.querySelectorAll(".fl-ep").forEach((b,k)=>b.setAttribute("aria-current",k===i));
     const who=f.chars.map(k=>CH[k]).filter(Boolean);cast.classList.toggle("many",who.length>2);
     cast.innerHTML=`<span class="label">${bi({ar:"شخصيات المشهد",en:"In this scene"})}</span>`+
-      (who.length?who.map(c=>`<div class="fl-who"><button type="button" data-turn="${c.k}"><img src="characters/${c.k}.jpg" alt="${c.en}"></button>
+      (who.length?who.map(c=>`<div class="fl-who"><button type="button" data-turn="${c.k}"><img loading="lazy" decoding="async" src="characters/${c.k}.jpg" alt="${c.en}"></button>
         <div><h4>${bi(c)}</h4><p>${bi({ar:c.dar,en:c.den})}</p></div></div>`).join("")
       :`<p class="fl-none">${bi(f.note||{ar:"مشهد للعيلة كاملة بشخصيات سلسلة Speak to Lead.",en:"A whole-family scene with the Speak to Lead cast."})}</p>`);
     if(play)vid.play().catch(()=>{})}
@@ -3125,7 +3127,7 @@ addEventListener("DOMContentLoaded",function(){   /* runs after the book list (S
     document.getElementById("moSeries").innerHTML=bi(b.cat);document.getElementById("moTitle").innerHTML=bi(b.title);
     const vs=VIDEOS[b.id]||[];
     document.getElementById("moDesc").innerHTML=vs.length?bi({ar:vs.length+" فيديو لهالكتاب",en:vs.length+" video"+(vs.length>1?"s":"")+" for this book"}):bi({ar:"فيديوهات هالكتاب جاية قريباً",en:"Videos coming soon"});
-    list.innerHTML=vs.length>1?vs.map(v=>`<button type="button" data-src="${v.src}"><img src="${v.poster}" alt=""><span>${bi(v.t)}</span></button>`).join(""):"";
+    list.innerHTML=vs.length>1?vs.map(v=>`<button type="button" data-src="${v.src}"><img loading="lazy" decoding="async" src="${v.poster}" alt=""><span>${bi(v.t)}</span></button>`).join(""):"";
     list.querySelectorAll("button").forEach((x,k)=>x.onclick=()=>{playItem(vs[k]);vid.play().catch(()=>{})});
     vid.pause();if(vs.length)playItem(vs[0]);else{vid.removeAttribute("src");vid.load();vid.hidden=true;empty.hidden=false}}
   /* books that have videos first */
@@ -3563,7 +3565,7 @@ BOOKS.forEach((b,i)=>{
   const el=document.createElement("button");el.className="cover";el.dataset.i=i;el.style.setProperty("--c",b.c);
   el.setAttribute("aria-label",b.title.en);
   const extras=TABS.slice(1).filter(T=>T.has(b)).map(T=>ICON[T.k]).join("");
-  el.innerHTML=`<img src="books/${b.id}/cover.jpg" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">${extras?`<span class="has">${extras}</span>`:""}<span class="ct">${bi(b.title)}<small>${b.year}</small></span>`;
+  el.innerHTML=`<img loading="lazy" decoding="async" src="books/${b.id}/cover.jpg" alt="" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">${extras?`<span class="has">${extras}</span>`:""}<span class="ct">${bi(b.title)}<small>${b.year}</small></span>`;
   el.onclick=()=>{openBook(i);const v=document.getElementById("viewer"),r=v.getBoundingClientRect();if(r.top>innerHeight*.6)v.scrollIntoView({behavior:"smooth",block:"start"})};
   shelf.append(el)});
 countBooks();
@@ -3683,7 +3685,7 @@ function renderSpread(dir){
   const b=BOOKS[cur],n=String(sp+1).padStart(2,"0"),v=sp%4+1,pl=sp*2+2,pre=tab==="guide"?"guide":"spread";
   book.className="book"+(document.getElementById("gridBtn").getAttribute("aria-pressed")==="true"?" grid-on":"");
   book.innerHTML=
-   `<img class="spread-img" src="books/${b.id}/${pre}-${n}.jpg" alt="${b.title.en} — ${pre} ${sp+1}" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+   `<img loading="lazy" decoding="async" class="spread-img" src="books/${b.id}/${pre}-${n}.jpg" alt="${b.title.en} — ${pre} ${sp+1}" onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
     <div class="page l"><div class="pg v${v}"><div class="img">${bi({ar:"صفحة "+pl,en:"Page "+pl})}</div><div class="txt"></div></div><span class="num">${pl}</span><span class="gridov"></span></div>
     <div class="page r"><div class="pg v${(v%4)+1}"><div class="txt"></div><div class="img">${bi({ar:"صفحة "+(pl+1),en:"Page "+(pl+1)})}</div></div><span class="num">${pl+1}</span><span class="gridov"></span></div>`;
   if(dir){void book.offsetWidth;book.classList.add(dir>0?"turn-next":"turn-prev")}
@@ -3701,8 +3703,8 @@ function renderCards(b){const box=document.getElementById("cards");box.innerHTML
   for(let i=1;i<=b.cards;i++){const n=String(i).padStart(2,"0"),c=document.createElement("button");c.className="fc";
     c.setAttribute("aria-label","Flashcard "+i);
     c.innerHTML=`<div class="in">
-      <div class="f"><img src="books/${b.id}/card-${n}-front.jpg" alt="" onerror="this.remove()"><div class="ph"><span>${bi({ar:"بطاقة "+i,en:"Card "+i})}<small>front</small></span></div></div>
-      <div class="b"><img src="books/${b.id}/card-${n}-back.jpg" alt="" onerror="this.remove()"><div class="ph"><span>${bi({ar:"الخلف",en:"Back"})}<small>back</small></span></div></div></div>`;
+      <div class="f"><img loading="lazy" decoding="async" src="books/${b.id}/card-${n}-front.jpg" alt="" onerror="this.remove()"><div class="ph"><span>${bi({ar:"بطاقة "+i,en:"Card "+i})}<small>front</small></span></div></div>
+      <div class="b"><img loading="lazy" decoding="async" src="books/${b.id}/card-${n}-back.jpg" alt="" onerror="this.remove()"><div class="ph"><span>${bi({ar:"الخلف",en:"Back"})}<small>back</small></span></div></div></div>`;
     c.onclick=()=>c.classList.toggle("flip");box.append(c)}}
 
 function renderVideo(b){document.getElementById("vid").innerHTML=
@@ -3849,7 +3851,7 @@ cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(do
   document.getElementById("vshClose").onclick=()=>closeDetail();
   addEventListener("keydown",e=>{if(e.key==="Escape"&&isOpen)closeDetail()});
   document.getElementById("dGo").onclick=()=>{const i=BK[active].i;closeDetail(()=>{SQ.openBook(i);document.getElementById("viewer").scrollIntoView({behavior:"smooth",block:"start"})})};
-  [...new Set(BK.map(x=>x.b.coverSrc||`books/${x.b.id}/cover.jpg`))].forEach(u=>{const im=new Image();im.src=u});
+  {const pre=()=>[...new Set(BK.map(x=>x.b.coverSrc||`books/${x.b.id}/cover.jpg`))].forEach(u=>{const im=new Image();im.src=u});const sh=document.getElementById("vshShelf")||document.getElementById("print");if(sh&&"IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();pre()}},{rootMargin:"1200px 0px"});io.observe(sh)}else pre()}  /* covers load only when the shelf is near */
 })();
 </script>
 <script>
@@ -3865,7 +3867,7 @@ addEventListener("DOMContentLoaded",function(){
   const N=L.length;if(!N)return;
   const row=document.getElementById("rlRow");
   const cards=L.map((v,i)=>{const c=document.createElement("div");c.className="rl-card";c.dataset.i=i;
-    c.innerHTML=`<img src="${v.poster}" alt="" loading="lazy" draggable="false"><video muted loop playsinline preload="none"></video><span class="tt">${bi(v.t)}</span><i class="pi"></i>`;
+    c.innerHTML=`<img loading="lazy" decoding="async" src="${v.poster}" alt="" loading="lazy" draggable="false"><video muted loop playsinline preload="none"></video><span class="tt">${bi(v.t)}</span><i class="pi"></i>`;
     const vid=c.querySelector("video");vid.addEventListener("loadeddata",()=>vid.classList.add("ok"));row.append(c);return {el:c,vid,on:false}});
   let W=0,H=0,u=1;
   function size(){W=root.clientWidth;u=W>820?Math.max(W/1440,.82):W/700;root.style.setProperty("--u",u+"px");H=root.clientHeight}
@@ -4141,7 +4143,7 @@ addEventListener("DOMContentLoaded",function(){
 /* ---------- performance: sections off screen pause their looping animations and videos ---------- */
 (function(){if(!("IntersectionObserver" in window))return;
   const io=new IntersectionObserver(es=>es.forEach(e=>{const on=e.isIntersecting;e.target.classList.toggle("zz",!on);
-    e.target.querySelectorAll("video[autoplay]").forEach(v=>{if(!on)v.pause();else if(v.classList.contains("on")||!v.closest(".ai-out"))v.play().catch(()=>{})})}),{rootMargin:"150px 0px"});
+    e.target.querySelectorAll("video[autoplay],video[data-autoplay]").forEach(v=>{if(!on)v.pause();else if(v.classList.contains("on")||!v.closest(".ai-out"))v.play().catch(()=>{})})}),{rootMargin:"150px 0px"});
   document.querySelectorAll("section.sec,section.hero").forEach(s=>io.observe(s))})();
 </script>
 </body>
