@@ -866,6 +866,8 @@ html.intro-on,html.intro-on body{overflow:hidden}
 .vc-box{width:min(1100px,calc(92 * var(--vw,1vw)));display:flex;flex-direction:column;gap:14px;animation:vcIn .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes vcIn{from{transform:translateY(24px) scale(.96);opacity:0}}
 .vc-box video{width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.vc-modal.vert .vc-box{width:min(420px,calc(34 * var(--vh,1vh)),calc(92 * var(--vw,1vw)))}
+.vc-modal.vert .vc-box video{aspect-ratio:9/16}
 .vc-info{color:#fff;display:flex;flex-direction:column;gap:4px}
 .vc-info b{font-size:1.4rem}.vc-info p{color:rgba(255,255,255,.7);font-size:.95rem;max-width:60ch}
 .vc-src{font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.12em;color:var(--pink3,#F7B8CC);text-transform:uppercase}
@@ -3807,6 +3809,9 @@ addEventListener("DOMContentLoaded",function(){
   (window.SQ_FILMS||[]).forEach(f=>L.push({src:f.parts?f.parts[0]:f.src,parts:f.parts||null,poster:f.poster,t:f.t,s:f.s,from:{ar:"قصص أنيميشن",en:"Animated stories"}}));
   Object.entries(window.SQ_BVIDS||{}).forEach(([id,vs])=>{const b=BOOK[id];vs.forEach(v=>L.push({src:v.src,poster:v.poster,t:v.t,from:b?b.title:{ar:id,en:id},
     s:b?{ar:"مشهد متحرك من كتاب "+b.title.ar+".",en:"An animated scene from "+b.title.en+"."}:v.t}))});
+  L.unshift({src:"motion/reels/thobe-reel.mp4",poster:"motion/reels/thobe-reel.jpg",vert:true,from:{ar:"ريلز",en:"Reels"},
+    t:{ar:"ريل: الثوب اللي بيحكي",en:"Reel: The thobe that speaks"},
+    s:{ar:"ريل قصصي عن الثوب المطرّز والتطريز كرمز للهوية: فكرة وسكربت وتصميم وموشن وصوت.",en:"A story reel about the embroidered thobe and tatreez as a symbol of identity. Concept, script, design, motion and sound."}});
   const N=L.length;if(!N)return;
   const row=document.getElementById("rlRow");
   const cards=L.map((v,i)=>{const c=document.createElement("div");c.className="rl-card";c.dataset.i=i;
@@ -3850,7 +3855,7 @@ addEventListener("DOMContentLoaded",function(){
   root.addEventListener("pointercancel",()=>{drag=false;root.classList.remove("drag")});
   /* player */
   const M=document.getElementById("vcModal"),V=document.getElementById("vcVideo");let part=0;
-  function play(i){open=i;part=0;const v=L[i];M.hidden=false;document.body.style.overflow="hidden";cards.forEach(c=>{if(c.on){c.vid.pause();c.on=false}});
+  function play(i){open=i;part=0;const v=L[i];M.hidden=false;M.classList.toggle("vert",!!v.vert);document.body.style.overflow="hidden";cards.forEach(c=>{if(c.on){c.vid.pause();c.on=false}});
     V.poster=v.poster;V.src=v.parts?v.parts[0]:v.src;V.play().catch(()=>{});
     document.getElementById("vcSrc").innerHTML=bi(v.from);document.getElementById("vcTitle").innerHTML=bi(v.t);document.getElementById("vcDesc").innerHTML=bi(v.s||v.t)}
   V.addEventListener("ended",()=>{const v=L[open];if(v&&v.parts&&part<v.parts.length-1){part++;V.src=v.parts[part];V.play().catch(()=>{})}});
