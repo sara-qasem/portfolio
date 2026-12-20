@@ -1777,6 +1777,38 @@ html[dir="ltr"] .ai-guide img{transform:scaleX(-1)}
 .foot{display:flex;justify-content:space-between;gap:var(--s2);flex-wrap:wrap;padding-block:var(--s3) var(--s4);font-size:.82rem;color:var(--mist)}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ---------- social scroll story (CSS 3D, driven by scroll) ---------- */
+.sx{position:relative;height:calc(var(--vh,1vh) * 420);margin:0 calc(50% - 50 * var(--vw,1vw)) calc(var(--vh,1vh) * -55);width:calc(100 * var(--vw,1vw))}
+.sx-stage{position:sticky;top:0;height:calc(var(--vh,1vh) * 100);overflow:hidden;background:radial-gradient(120% 90% at 50% 60%,#FFF6F9 0,var(--bg) 60%,color-mix(in srgb,var(--bg) 80%,var(--accent)) 100%)}
+.sx-dots{position:absolute;inset:0;background-image:radial-gradient(circle,color-mix(in srgb,var(--accent) 55%,transparent) 1.2px,transparent 1.6px),radial-gradient(circle,color-mix(in srgb,var(--ink) 25%,transparent) 1px,transparent 1.4px);background-size:90px 90px,53px 53px;background-position:0 0,27px 31px;opacity:.5;transform:translateY(calc(var(--p,0) * -120px))}
+.sx-scene{position:absolute;inset:0;perspective:1400px;perspective-origin:50% 40%}
+.sx-fit{position:absolute;left:50%;top:56%;width:0;height:0;transform-style:preserve-3d;transform:scale(var(--fit,1))}
+.sx-rig{position:absolute;transform-style:preserve-3d;will-change:transform}
+.sx-phone{position:absolute;left:-120px;top:-250px;width:240px;height:500px;transform-style:preserve-3d;will-change:transform}
+.sx-th{position:absolute;inset:0;border-radius:40px;background:color-mix(in srgb,var(--ink) 92%,#000);transform:translateZ(var(--z))}
+.sx-back{background:color-mix(in srgb,var(--ink) 80%,#000);box-shadow:0 40px 80px -20px rgba(58,20,38,.45)}
+.sx-front{position:absolute;inset:0;border-radius:40px;background:var(--ink);padding:9px;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 60%,#fff)}
+.sx-notch{position:absolute;left:50%;top:16px;width:70px;height:20px;margin-left:-35px;border-radius:20px;background:#000;z-index:2}
+.sx-screen{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:var(--bg)}
+.sx-feed{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding-top:52px;transform:translateY(calc(var(--feed,0) * -1px));opacity:var(--feedo,1)}
+.sx-feed img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.sx-ring{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
+.sx-card{position:absolute;left:-62px;top:-78px;width:124px;height:155px;border-radius:12px;overflow:hidden;background:#fff;
+  transform:rotateY(calc(var(--i) * 30deg)) translateZ(calc(var(--R,250px) * var(--open,0))) translateY(calc((1 - var(--rise,0)) * 220px)) scale(calc(.25 + .75 * var(--rise,0)));
+  opacity:var(--rise,0);box-shadow:0 0 0 3px #fff,0 18px 30px -12px rgba(58,20,38,.4)}
+.sx-card img{width:100%;height:100%;object-fit:cover;display:block}
+.sx-bub{position:absolute;width:46px;height:46px;margin:-23px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:20px;color:#fff;background:var(--accent);box-shadow:0 10px 20px -8px var(--accent);opacity:var(--bub,0);transform:translate3d(var(--x),calc(var(--y) - var(--bub,0) * 40px),var(--zz)) scale(var(--bub,0))}
+.sx-bub.b1{--x:-230px;--y:-210px;--zz:60px}.sx-bub.b2{--x:240px;--y:-260px;--zz:-40px;background:#fff;color:var(--accent)}.sx-bub.b3{--x:210px;--y:40px;--zz:90px;background:#fff;color:var(--accent);font-size:26px;font-family:Georgia,serif}.sx-bub.b4{--x:-190px;--y:60px;--zz:-60px;width:34px;height:34px;margin:-17px;font-size:15px}
+.sx-q{position:absolute;max-width:min(380px,80vw);margin:0;font-family:"Libre Caslon Display",Georgia,var(--f-ar),serif;font-size:clamp(20px,2.2vw,30px);line-height:1.3;color:var(--ink);opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+:root[data-lang="ar"] .sx-q{font-family:var(--f-ar);font-weight:800}
+.sx-q.on{opacity:1;transform:none}
+.sx-q.q1{inset-inline-start:7%;top:30%}.sx-q.q2{inset-inline-end:7%;top:40%;text-align:end}.sx-q.q3{inset-inline-start:7%;top:62%}
+.sx~*{position:relative;z-index:1}
+.sx-fill{position:absolute;inset:0;background:var(--bg);opacity:var(--fill,0);pointer-events:none}
+.sx-hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:.8rem;color:var(--muted,#8a6);opacity:calc(1 - var(--p,0) * 8)}
+@media (max-width:760px){.sx{height:calc(var(--vh,1vh) * 380);margin-bottom:calc(var(--vh,1vh) * -50)}.sx-q{font-size:19px;max-width:84vw}.sx-q.q1{top:9%}.sx-q.q2{top:9%}.sx-q.q3{top:auto;bottom:9%}.sx-fit{top:58%}}
+@media (prefers-reduced-motion:reduce){.sx{display:none!important}}
 </style>
 </head>
 <body>
@@ -2397,6 +2429,28 @@ html[dir="ltr"] .ai-guide img{transform:scaleX(-1)}
     <div class="tt"><h2><span class="la">سوشال ميديا</span><span class="le">Social media</span></h2><span class="en-sub la">Social media</span></div>
     <p class="lead"><span class="la">بوستات لعملاء من مجالات مختلفة: ألعاب، سفر، مجوهرات، عصائر، حلويات، وتقنية، وقسم «أفكار» لبوستات إبداعية من عندي. اختار عميل لتشوف بوستاته.</span><span class="le">Posts for clients across gaming, travel, jewellery, juice, desserts and tech, plus an “Ideas” set of my own creative posts. Pick a client to see their feed.</span></p>
   </header>
+
+  <!-- scroll story: the phone tilts back, the posts pop out of the screen as a spinning ring, then we dive into the screen -->
+  <div class="sx" id="sx" aria-hidden="true">
+    <div class="sx-stage">
+      <div class="sx-dots"></div>
+      <div class="sx-scene"><div class="sx-fit">
+        <div class="sx-rig">
+          <div class="sx-phone">
+            <i class="sx-th" style="--z:-2px"></i><i class="sx-th" style="--z:-5px"></i><i class="sx-th" style="--z:-8px"></i><i class="sx-th" style="--z:-11px"></i><i class="sx-th sx-back" style="--z:-14px"></i>
+            <div class="sx-front"><span class="sx-notch"></span><div class="sx-screen"><div class="sx-feed"><img src="social/ravv/post-01.jpg" alt="" loading="lazy" decoding="async"><img src="social/remal/post-02.jpg" alt="" loading="lazy" decoding="async"><img src="social/panthera/post-01.jpg" alt="" loading="lazy" decoding="async"><img src="social/crunchico/post-02.jpg" alt="" loading="lazy" decoding="async"><img src="social/trunks/post-01.jpg" alt="" loading="lazy" decoding="async"><img src="social/assembla/post-02.jpg" alt="" loading="lazy" decoding="async"><img src="social/ideas/post-01.jpg" alt="" loading="lazy" decoding="async"><img src="social/remal-eid/post-01.jpg" alt="" loading="lazy" decoding="async"><img src="social/ravv/post-03.jpg" alt="" loading="lazy" decoding="async"><img src="social/remal/post-04.jpg" alt="" loading="lazy" decoding="async"><img src="social/ravv/post-05.jpg" alt="" loading="lazy" decoding="async"><img src="social/trunks/post-03.jpg" alt="" loading="lazy" decoding="async"><img src="social/remal-eid/post-03.jpg" alt="" loading="lazy" decoding="async"><img src="social/panthera/post-05.jpg" alt="" loading="lazy" decoding="async"><img src="social/assembla/post-04.jpg" alt="" loading="lazy" decoding="async"><img src="social/crunchico/post-04.jpg" alt="" loading="lazy" decoding="async"><img src="social/ideas/post-05.jpg" alt="" loading="lazy" decoding="async"><img src="social/remal/post-06.jpg" alt="" loading="lazy" decoding="async"></div></div></div>
+          </div>
+          <div class="sx-ring"><i class="sx-card" style="--i:0"><img src="social/ravv/post-01.jpg" alt="" loading="lazy" decoding="async"></i><i class="sx-card" style="--i:1"><img src="social/remal/post-02.jpg" alt="" loading="lazy" decoding="async"></i><i class="sx-card" style="--i:2"><img src="social/panthera/post-01.jpg" alt="" loading="lazy" decoding="async"></i><i class="sx-card" style="--i:3"><img src="social/crunchico/post-02.jpg" alt="" loading="lazy" decoding="async"></i><i class="sx-card" style="--i:4"><img src="social/trunks/post-01.jpg" alt="" loading="lazy" decoding="async"></i><i class="sx-card" style="--i:5"><img src="social/assembla/post-02.jpg" alt="" loading="lazy" decoding="async"></i><i class="sx-card" style="--i:6"><img src="social/ideas/post-01.jpg" alt="" loading="lazy" decoding="async"></i><i class="sx-card" style="--i:7"><img src="social/remal-eid/post-01.jpg" alt="" loading="lazy" decoding="async"></i><i class="sx-card" style="--i:8"><img src="social/ravv/post-03.jpg" alt="" loading="lazy" decoding="async"></i><i class="sx-card" style="--i:9"><img src="social/panthera/post-03.jpg" alt="" loading="lazy" decoding="async"></i><i class="sx-card" style="--i:10"><img src="social/crunchico/post-01.jpg" alt="" loading="lazy" decoding="async"></i><i class="sx-card" style="--i:11"><img src="social/ideas/post-03.jpg" alt="" loading="lazy" decoding="async"></i></div>
+          <i class="sx-bub b1">❤</i><i class="sx-bub b2">✦</i><i class="sx-bub b3">❝</i><i class="sx-bub b4">❤</i>
+        </div>
+      </div></div>
+      <p class="sx-q q1"><span class="la">البوست الناجح بيوقّف الإصبع عن السكرول.</span><span class="le">A good post stops the thumb mid-scroll.</span></p>
+      <p class="sx-q q2"><span class="la">لكل براند صوت، ولكل بوست قصة: ألعاب، سفر، مجوهرات، عصائر وحلويات.</span><span class="le">Every brand has a voice, every post a story: games, travel, jewellery, juice and sweets.</span></p>
+      <p class="sx-q q3"><span class="la">تعال جوّا الشاشة وشوف الشغل.</span><span class="le">Step inside the screen and see the work.</span></p>
+      <div class="sx-fill"></div>
+      <span class="sx-hint"><span class="la">مرّر لتحت</span><span class="le">Scroll</span> ↓</span>
+    </div>
+  </div>
   <div class="soc-tabs chips rv" id="socTabs" role="tablist" aria-label="Clients"></div>
   <div class="social">
     <div class="phone-wrap rv">
@@ -4125,6 +4179,39 @@ addEventListener("DOMContentLoaded",function(){
   const io=new IntersectionObserver(es=>es.forEach(e=>{const on=e.isIntersecting;e.target.classList.toggle("zz",!on);
     e.target.querySelectorAll("video[autoplay],video[data-autoplay]").forEach(v=>{if(!on)v.pause();else if(v.classList.contains("on")||!v.closest(".ai-out"))v.play().catch(()=>{})})}),{rootMargin:"150px 0px"});
   document.querySelectorAll("section.sec,section.hero").forEach(s=>io.observe(s))})();
+</script>
+
+<script>
+/* social scroll story: one rAF loop, runs only while the block is on screen */
+(function(){const sx=document.getElementById("sx");if(!sx||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const st=sx.querySelector(".sx-stage"),fit=sx.querySelector(".sx-fit"),rig=sx.querySelector(".sx-rig"),ph=sx.querySelector(".sx-phone"),ring=sx.querySelector(".sx-ring"),
+        cards=[...sx.querySelectorAll(".sx-card")],bubs=[...sx.querySelectorAll(".sx-bub")],qs=[...sx.querySelectorAll(".sx-q")],feed=sx.querySelector(".sx-feed");
+  const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eo=t=>1-Math.pow(1-t,3);
+  let on=false,raf=0,cur=0,tgt=0;
+  function measure(){const w=st.clientWidth,h=st.clientHeight;fit.style.setProperty("--fit",Math.min(1,w/820,h/760).toFixed(3))}
+  function read(){const r=sx.getBoundingClientRect(),h=st.getBoundingClientRect().height;tgt=cl(-r.top/Math.max(1,r.height-h))}
+  function frame(){cur+=(tgt-cur)*.14;if(Math.abs(tgt-cur)<.0004)cur=tgt;const p=cur;
+    sx.style.setProperty("--p",p.toFixed(4));
+    const a=eo(seg(p,0,.16)),tilt=ez(seg(p,.14,.4)),rise=seg(p,.34,.56),dive=ez(seg(p,.7,.88));
+    /* phone: rises in, tilts back under the ring, then turns to face the camera for the dive */
+    const tl=tilt*(1-dive);
+    ph.style.transform=`translate3d(0,${(1-a)*420+tl*150+dive*-60}px,0) rotateX(${tl*62}deg) rotateZ(${(-6-tilt*14)*(1-dive)}deg)`;
+    feed.style.setProperty("--feed",(seg(p,.02,.35)*120).toFixed(1));feed.style.setProperty("--feedo",(1-seg(p,.84,.9)).toFixed(3));
+    /* ring of posts pops out of the screen, spins with the scroll, and flies past the camera on the dive */
+    ring.style.transform=`translate3d(0,${-120-rise*80+dive*40}px,${tilt*40}px) rotateX(-14deg) rotateY(${p*420}deg)`;
+    const open=eo(seg(p,.38,.6));ring.style.setProperty("--open",(open+dive*3).toFixed(3));ring.style.opacity=(1-seg(p,.76,.85)).toFixed(3);
+    cards.forEach((c,i)=>c.style.setProperty("--rise",eo(cl(rise*1.6-i*.05)).toFixed(3)));
+    bubs.forEach((b,i)=>b.style.setProperty("--bub",(eo(seg(p,.3+i*.04,.45+i*.04))*(1-seg(p,.68,.76))).toFixed(3)));
+    /* dive: the camera pushes into the screen, then the page colour takes over */
+    rig.style.transform=`translate3d(0,${dive*-70}px,${dive*1180}px)`;
+    sx.style.setProperty("--fill",seg(p,.86,.92).toFixed(3));
+    qs[0].classList.toggle("on",p>.05&&p<.3);qs[1].classList.toggle("on",p>.4&&p<.6);qs[2].classList.toggle("on",p>.62&&p<.8);
+    raf=on&&(cur!==tgt)?requestAnimationFrame(frame):0}
+  function kick(){read();if(!raf)raf=requestAnimationFrame(frame)}
+  new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on){measure();kick()}},{rootMargin:"100px 0px"}).observe(sx);
+  addEventListener("scroll",()=>{if(on)kick()},{passive:true});
+  addEventListener("resize",()=>{measure();kick()});measure();read();cur=tgt;frame();
+})();
 </script>
 </body>
 </html>
