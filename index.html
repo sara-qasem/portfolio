@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>/* site sound effects are off (Sara, 2026-12-20): every synth sound uses Web Audio inside try/catch, so removing it silences them all; videos keep their own audio */try{window.AudioContext=undefined;window.webkitAudioContext=undefined}catch(e){}</script>
 <script>/* same look on every computer screen: lay the page out at 1440px wide and scale it to the window (phones and tablets stay responsive) */
 (function(){var B=1440,r=document.documentElement;function fit(){var w=window.innerWidth,z=(w>=1024&&matchMedia("(pointer:fine)").matches)?w/B:1;r.style.zoom=z===1?"":z.toFixed(4);r.style.setProperty("--vw",(w/z/100)+"px");r.style.setProperty("--vh",(window.innerHeight/z/100)+"px");r.dataset.fit=z.toFixed(4)}fit();addEventListener("resize",fit)})();</script>
 <title>Sara Qasem</title>
@@ -617,6 +618,7 @@ html.intro-on,html.intro-on body{overflow:hidden}
 .m-sound{position:absolute;bottom:12px;inset-inline-start:-6px;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);
   background:#fff;font-size:.9rem;display:grid;place-items:center;opacity:.85}
 .m-sound[aria-pressed="false"]{opacity:.55}
+.m-sound{display:none!important}
 @media (max-width:700px){.mascot{width:96px}.m-bubble{min-width:130px;font-size:.78rem}}
 @media (prefers-reduced-motion:reduce){.m-body,.m-body.hop{animation:none}}
 /* ---------------- BRANDS: each identity sits in a glossy envelope with its files peeking out ---------------- */
@@ -2582,7 +2584,7 @@ html[dir="ltr"] .ai-guide img{transform:scaleX(-1)}
     <button type="button" role="tab" aria-selected="true" data-p="books"><span class="la">شخصيات الكتب</span><span class="le">Book characters</span></button>
     <button type="button" role="tab" aria-selected="false" data-p="ksa"><span class="ksw-dot"></span><span class="la">التراث السعودي</span><span class="le">Saudi heritage</span></button>
     <button type="button" role="tab" aria-selected="false" data-p="jo"><span class="ksw-dot jo"></span><span class="la">التراث الأردني</span><span class="le">Jordanian heritage</span></button>
-  </div><div class="ksw-guide" aria-live="polite"><img src="mascot/point.png" alt=""><span class="ksw-say"></span></div></div>
+  </div><div class="ksw-guide" aria-live="polite"><img src="mascot/point.png?v=2" alt=""><span class="ksw-say"></span></div></div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
     <filter id="flagWave" x="-10%" y="-20%" width="120%" height="140%">
       <feTurbulence type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="2" seed="4" result="n">
@@ -2626,7 +2628,7 @@ html[dir="ltr"] .ai-guide img{transform:scaleX(-1)}
       <div class="ed-foot"><span class="label" id="aiTool" style="color:var(--pink3)">AI video · 16:9</span><button class="copy" id="copyBtn"><span class="la">نسخ البرومبت</span><span class="le">Copy prompt</span></button></div>
     </div>
     <div class="output rv">
-      <figure class="ai-out wide"><video class="on" src="ai/jewel-reel.mp4" muted loop playsinline data-autoplay preload="none" aria-label="AI video: macro shot of a gold ring paved with multicoloured gemstones"></video><img src="ai/jewel-portrait.webp" alt="AI image: an elegant woman in an ivory silk blouse wearing a sapphire butterfly necklace, holding a hellebore stem" loading="lazy"><img src="ai/jewel-closeup.webp" alt="AI image: close-up of a woman in profile wearing a sapphire cuff with a diamond flower" loading="lazy"><figcaption><span class="la" id="aiCapAr">الفيديو الناتج</span><span class="le" id="aiCapEn">Output video</span><small id="aiRatio">16:9</small></figcaption><div class="ai-sw" role="group" aria-label="Examples"><button type="button" aria-pressed="true" data-i="0">▶ 01</button><button type="button" aria-pressed="false" data-i="1">02</button><button type="button" aria-pressed="false" data-i="2">03</button></div></figure><div class="ai-guide" aria-live="polite"><span class="ksw-say"></span><img loading="lazy" src="mascot/point.png" alt=""></div>
+      <figure class="ai-out wide"><video class="on" src="ai/jewel-reel.mp4" muted loop playsinline data-autoplay preload="none" aria-label="AI video: macro shot of a gold ring paved with multicoloured gemstones"></video><img src="ai/jewel-portrait.webp" alt="AI image: an elegant woman in an ivory silk blouse wearing a sapphire butterfly necklace, holding a hellebore stem" loading="lazy"><img src="ai/jewel-closeup.webp" alt="AI image: close-up of a woman in profile wearing a sapphire cuff with a diamond flower" loading="lazy"><figcaption><span class="la" id="aiCapAr">الفيديو الناتج</span><span class="le" id="aiCapEn">Output video</span><small id="aiRatio">16:9</small></figcaption><div class="ai-sw" role="group" aria-label="Examples"><button type="button" aria-pressed="true" data-i="0">▶ 01</button><button type="button" aria-pressed="false" data-i="1">02</button><button type="button" aria-pressed="false" data-i="2">03</button></div></figure><div class="ai-guide" aria-live="polite"><span class="ksw-say"></span><img loading="lazy" src="mascot/point.png?v=2" alt=""></div>
     </div>
   </div>
 
@@ -2692,8 +2694,8 @@ html[dir="ltr"] .ai-guide img{transform:scaleX(-1)}
 <div class="mascot" id="mascot" aria-live="polite">
   <div class="m-bubble" hidden><span class="m-text"></span></div>
   <button class="m-body" type="button" aria-label="Sara">
-    <img class="m-pose on" src="mascot/arms.png" alt="">
-    <img class="m-pose" src="mascot/arms.png" alt="">
+    <img class="m-pose on" src="mascot/arms.png?v=2" alt="">
+    <img class="m-pose" src="mascot/arms.png?v=2" alt="">
   </button>
   <button class="m-sound" type="button" aria-pressed="true" aria-label="Sound on/off">🔊</button>
 </div>
@@ -3130,7 +3132,7 @@ document.querySelectorAll(".lg-img img").forEach(im=>{const fit=()=>{const ar=im
     motion:{img:"ok",hi:["الموشن؟ تمام 👌","Motion? Perfect 👌"],lines:[["الحركة بتحكي القصة 🎬","Motion tells the story 🎬"],["من الستوري بورد للنهاية 🎞️","From storyboard to final 🎞️"]]},
     contact:{img:"point",hi:["إنتَ! خلينا نشتغل سوا 😉","You! Let's work together 😉"],lines:[["ابعتيلي رسالة 💌","Send me a message 💌"],["عندك فكرة؟ احكيلي 💡","Got an idea? Tell me 💡"]]}};
   const secs=Object.keys(SCENES).map(id=>document.getElementById(id)).filter(Boolean);
-  Object.values(SCENES).forEach(sc=>{const i=new Image();i.src="mascot/"+sc.img+".png"});   /* preload */
+  Object.values(SCENES).forEach(sc=>{const i=new Image();i.src="mascot/"+sc.img+".png?v=2"});   /* preload */
   /* sound: tiny synthesised voices; browsers allow it only after the visitor clicks or types once */
   let ac=null,soundOn=true;try{soundOn=localStorage.getItem("sq-sound")!=="0"}catch(e){}
   snd.setAttribute("aria-pressed",soundOn);snd.textContent=soundOn?"🔊":"🔈";
@@ -3155,8 +3157,8 @@ document.querySelectorAll(".lg-img img").forEach(im=>{const fit=()=>{const ar=im
     txt.innerHTML=thinking?"<i></i><i></i><i></i>":html;bub.style.animation="none";void bub.offsetWidth;bub.style.animation="";
     if(ms)hideT=setTimeout(()=>{bub.hidden=true},ms)}
   function hop(){body.classList.remove("hop");void body.offsetWidth;body.classList.add("hop")}
-  function setImg(name){const next=layers[1-front];if(layers[front].getAttribute("src")==="mascot/"+name+".png")return;
-    next.src="mascot/"+name+".png";next.classList.add("on");layers[front].classList.remove("on");front=1-front}
+  function setImg(name){const next=layers[1-front];if(layers[front].getAttribute("src")==="mascot/"+name+".png?v=2")return;
+    next.src="mascot/"+name+".png?v=2";next.classList.add("on");layers[front].classList.remove("on");front=1-front}
   /* which section is in view → that reaction */
   let cur=null,li=0,busy=false,loop=null;const ratios={};
   function enter(id){if(cur===id)return;cur=id;li=0;const sc=SCENES[id];setImg(sc.img);hop();S.whoosh();
@@ -4111,7 +4113,7 @@ addEventListener("DOMContentLoaded",function(){
     const m=seen.size===1?["👆 اكبس على 02 و 03، في نتائج ثانية لنفس الفكرة!","👆 Tap 02 and 03 for more results!"]
       :left?["حلو؟ 😍 ضل واحد، جرّبه 👆","Nice? 😍 One more to go 👆"]
       :["شفت كل الأمثلة! 🎉 انسخ البرومبت وجرّبه بنفسك","You've seen them all! 🎉 Copy the prompt and try it"];
-    img.src=left?"mascot/point.png":"mascot/excited.png";
+    img.src=left?"mascot/point.png?v=2":"mascot/excited.png?v=2";
     say.innerHTML=bi(m[0],m[1]);say.classList.remove("aipop");void say.offsetWidth;say.classList.add("aipop")}
   bs.forEach(b=>b.addEventListener("click",()=>setTimeout(upd,30)));
   g.onclick=()=>{const next=bs.find(b=>!seen.has(b.dataset.i))||bs[(bs.findIndex(b=>b.getAttribute("aria-pressed")==="true")+1)%bs.length];next.click()};
