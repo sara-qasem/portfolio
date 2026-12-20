@@ -911,6 +911,8 @@ html.intro-on,html.intro-on body{overflow:hidden}
   -webkit-mask:url(brand/logo.png) center/contain no-repeat;mask:url(brand/logo.png) center/contain no-repeat}
 .vbk .sp b{position:relative;flex:1;display:flex;align-items:center;justify-content:center;margin:calc(var(--ws) * .3) 0;writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;
   font-family:var(--rnd),sans-serif;font-weight:700;font-size:calc(var(--ws) * .4);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.vbk .sp b.sp-long{font-size:calc(var(--ws) * .3);letter-spacing:.1em}
+.vbk .sp b{min-height:0;overflow:hidden}
 .vbk .sp b.ar+u{transform:none;font-family:var(--f-ar);letter-spacing:0;text-transform:none}
 .vbk .sp b.ar{transform:none;font-family:var(--f-ar);font-weight:800;letter-spacing:0;text-transform:none}
 .vbk .sp em{position:relative;flex:none;width:calc(var(--ws) * .62);aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);display:grid;place-items:center;
@@ -3728,7 +3730,7 @@ cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(do
   const tapes=[];
   for(let c=0;c<COP;c++)BK.forEach((x,i)=>{const el=document.createElement("div");el.className="vbk";const src=x.b.coverSrc||`books/${x.b.id}/cover.jpg`;
     const sp=spineOf(x);
-    el.innerHTML=`<i class="sp" style="--c:${x.b.c}"><s></s><b${sp.ar?' class="ar"':""}>${sp.name}</b>${sp.lvl.length<=2?`<em>${sp.lvl}</em>`:`<u>${sp.lvl}</u>`}</i><i class="cv" style="background-image:url('${src}')"></i>`;
+    el.innerHTML=`<i class="sp" style="--c:${x.b.c}"><s></s><b class="${sp.ar?"ar":""}${!sp.ar&&sp.name.length>16?" sp-long":""}">${sp.name}</b>${sp.lvl.length<=2?`<em>${sp.lvl}</em>`:`<u>${sp.lvl}</u>`}</i><i class="cv" style="background-image:url('${src}')"></i>`;
     const t={el,v:c*N+i,i,lift:0,lt:0,sp:el.children[0],cv:el.children[1]};
     stage.append(el);tapes.push(t)});
   /* series tabs */
