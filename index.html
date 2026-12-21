@@ -1686,7 +1686,7 @@ html[dir="rtl"] .kp-name{font-family:inherit}
 .ai-out{position:relative;margin:0;aspect-ratio:4/5;border-radius:24px;overflow:hidden;
   background:radial-gradient(65% 55% at 50% 42%,#fff 0%,#FFE3EF 55%,#F9C9DD 100%);box-shadow:0 30px 60px -30px rgba(58,20,38,.3),0 0 0 1px rgba(232,80,138,.15)}
 .ai-out::after{content:"";position:absolute;left:12%;right:12%;bottom:0;height:9%;background:radial-gradient(closest-side,rgba(180,60,110,.18),transparent)}
-.ai-out{transition:aspect-ratio .5s}.ai-out.wide{aspect-ratio:16/9}.ai-out{width:100%}
+.ai-out{transition:aspect-ratio .5s}.ai-out.wide{aspect-ratio:16/9}.ai-out.sq{aspect-ratio:1/1}.ai-out{width:100%}
 .ai-out video,.ai-out img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transform:scale(1.03);transition:opacity .6s,transform 1.2s cubic-bezier(.2,.7,.2,1)}.ai-out img.on,.ai-out video.on{opacity:1;transform:none}.ai-out video{width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity .6s}
 .ai-out::after{display:none}
 .ai-sw{position:absolute;bottom:14px;inset-inline-end:14px;z-index:2;display:flex;gap:6px;padding:4px;border-radius:999px;background:rgba(255,255,255,.88);box-shadow:0 6px 16px rgba(58,20,38,.12)}
@@ -1817,6 +1817,30 @@ html[dir="ltr"] .ai-guide img{transform:scaleX(-1)}
 .sx-hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:.8rem;color:var(--muted,#8a6);opacity:calc(1 - var(--p,0) * 8)}
 @media (max-width:760px){.sx{height:calc(var(--vh,1vh) * 380);margin-bottom:calc(var(--vh,1vh) * -50)}.sx-q{font-size:19px;max-width:84vw}.sx-q.q1{top:9%}.sx-q.q2{top:9%}.sx-q.q3{top:auto;bottom:9%}.sx-fit{top:58%}}
 @media (prefers-reduced-motion:reduce){.sx{display:none!important}}
+
+/* ---------- prompt engineering ---------- */
+.pe-cases{margin-bottom:var(--s3)}
+.pe{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s4,40px);align-items:start}
+.pe-media{position:relative;margin:0;display:grid;justify-items:center;gap:10px}
+.pe-media video,.pe-media img{display:none;width:min(100%,340px);aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#0c0a0b;box-shadow:0 30px 60px -30px rgba(58,20,38,.55)}
+.pe-media .on{display:block}
+.pe-media figcaption{font-size:.78rem;color:var(--muted);letter-spacing:.04em}
+.pe-lv{display:flex;gap:8px;flex-wrap:wrap}
+.pe-lv button{display:inline-flex;align-items:center;gap:8px;padding:.55rem 1.05rem;border-radius:999px;border:1px solid var(--line);background:#fff;font:700 .9rem/1 var(--f-ar),sans-serif;color:var(--ink);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.pe-lv button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.pe-lv [data-lv="weak"]{--c:#D8434B}.pe-lv [data-lv="medium"]{--c:#E9A23B}.pe-lv [data-lv="strong"]{--c:#3BA36B}
+.pe-lv button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pe-meter{height:6px;border-radius:6px;background:color-mix(in srgb,var(--ink) 10%,transparent);margin:14px 0;overflow:hidden}
+.pe-meter b{display:block;height:100%;width:var(--w,100%);background:var(--mc,#3BA36B);border-radius:inherit;transition:width .5s cubic-bezier(.2,.7,.2,1),background .4s}
+.pe-box{border-radius:16px;background:#1d1418;color:#F4E9EE;overflow:hidden;box-shadow:0 18px 40px -24px rgba(58,20,38,.6)}
+.pe-bar{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:#2a1d23;font:600 .72rem/1 ui-monospace,Menlo,monospace;color:#c9aebb}
+.pe-copy{border:0;border-radius:999px;padding:.35rem .8rem;background:var(--accent);color:#fff;font:700 .72rem/1 var(--f-ar),sans-serif;cursor:pointer}
+.pe-txt{margin:0;padding:16px 18px;white-space:pre-wrap;word-break:break-word;font:400 .84rem/1.6 ui-monospace,Menlo,monospace;max-height:380px;overflow:auto;text-align:left}
+.pe-note{margin:16px 0 0;font-size:.95rem;line-height:1.7;color:var(--ink)}
+.pe-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.pe-chips{display:flex;gap:6px;flex-wrap:wrap}
+.pe-chips span{padding:.35rem .75rem;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--ink);font:700 .78rem/1 var(--rnd),sans-serif}
+@media (max-width:860px){.pe{grid-template-columns:1fr}.pe-media video,.pe-media img{width:min(78%,300px)}}
 </style>
 </head>
 <body>
@@ -1836,6 +1860,7 @@ html[dir="ltr"] .ai-guide img{transform:scaleX(-1)}
       <a href="#motion"><span class="la">موشن</span><span class="le">Motion</span></a>
       <a href="#characters"><span class="la">شخصيات</span><span class="le">Characters</span></a>
       <a href="#ai"><span class="la">ذكاء اصطناعي</span><span class="le">AI</span></a>
+      <a href="#prompts"><span class="la">برومبتات</span><span class="le">Prompts</span></a>
       <a href="#contact"><span class="la">تواصل</span><span class="le">Contact</span></a>
     </nav>
     <div class="tools">
@@ -2685,21 +2710,54 @@ html[dir="ltr"] .ai-guide img{transform:scaleX(-1)}
   <div class="grid12">
     <div class="editor rv">
       <div class="ed-top"><span class="dots"><i></i><i></i><i></i></span><span class="label" style="color:var(--pink3)">prompt.txt</span></div>
-      <p class="code" id="prompt"><span class="pf">/video</span> <span class="tk tk-a">extreme macro slow push-in over a dome-shaped gold ring fully paved with multicoloured gemstones, facets sparkling as the light moves</span>, <span class="tk tk-b">dark velvet ring box, deep moody shadows</span>, <span class="tk tk-c">cinematic luxury jewelry commercial, shallow depth of field, creamy bokeh</span>, <span class="tk tk-d">warm golden key light, slow camera move, 24fps, 10s</span> --ar 16:9</p>
+      <p class="code" id="prompt"><span class="pf">/imagine</span> <span class="tk tk-a">extreme close-up portrait of a young woman, honey-blonde box braids wrapped in multicoloured thread, freckles across her nose and cheeks, piercing pale blue eyes looking straight into the lens, three yellow paint stripes on each cheek, small silver hoop earrings, black choker and layered necklaces</span>, <span class="tk tk-b">plain mid-grey studio backdrop</span>, <span class="tk tk-c">raw editorial beauty photography, hyper-detailed natural skin texture and pores, slightly high camera angle, intense mood</span>, <span class="tk tk-d">soft frontal key light, 100mm macro lens, f/8, sharp focus on the eyes</span> --ar 1:1</p>
       <div class="legend"><span><span class="tk tk-a">■</span> Subject</span><span><span class="tk tk-b">■</span> Setting</span><span><span class="tk tk-c">■</span> Style</span><span><span class="tk tk-d">■</span> Light · Camera</span></div>
-      <div class="ed-foot"><span class="label" id="aiTool" style="color:var(--pink3)">AI video · 16:9</span><button class="copy" id="copyBtn"><span class="la">نسخ البرومبت</span><span class="le">Copy prompt</span></button></div>
+      <div class="ed-foot"><span class="label" id="aiTool" style="color:var(--pink3)">AI image · 1:1</span><button class="copy" id="copyBtn"><span class="la">نسخ البرومبت</span><span class="le">Copy prompt</span></button></div>
     </div>
     <div class="output rv">
-      <figure class="ai-out wide"><video class="on" src="ai/jewel-reel.mp4" muted loop playsinline data-autoplay preload="none" aria-label="AI video: macro shot of a gold ring paved with multicoloured gemstones"></video><img src="ai/jewel-portrait.webp" alt="AI image: an elegant woman in an ivory silk blouse wearing a sapphire butterfly necklace, holding a hellebore stem" loading="lazy"><img src="ai/jewel-closeup.webp" alt="AI image: close-up of a woman in profile wearing a sapphire cuff with a diamond flower" loading="lazy"><figcaption><span class="la" id="aiCapAr">الفيديو الناتج</span><span class="le" id="aiCapEn">Output video</span><small id="aiRatio">16:9</small></figcaption><div class="ai-sw" role="group" aria-label="Examples"><button type="button" aria-pressed="true" data-i="0">▶ 01</button><button type="button" aria-pressed="false" data-i="1">02</button><button type="button" aria-pressed="false" data-i="2">03</button></div></figure><div class="ai-guide" aria-live="polite"><span class="ksw-say"></span><img loading="lazy" src="mascot/point.webp?v=3" alt=""></div>
+      <figure class="ai-out sq"><img class="on" src="ai/braids-portrait.webp" alt="AI image: extreme close-up portrait of a young woman with honey-blonde box braids wrapped in coloured thread, freckles, pale blue eyes and yellow paint stripes on her cheeks" loading="lazy"><img src="ai/jewel-portrait.webp" alt="AI image: an elegant woman in an ivory silk blouse wearing a sapphire butterfly necklace, holding a hellebore stem" loading="lazy"><img src="ai/jewel-closeup.webp" alt="AI image: close-up of a woman in profile wearing a sapphire cuff with a diamond flower" loading="lazy"><figcaption><span class="la" id="aiCapAr">الصورة الناتجة</span><span class="le" id="aiCapEn">Output image</span><small id="aiRatio">1:1</small></figcaption><div class="ai-sw" role="group" aria-label="Examples"><button type="button" aria-pressed="true" data-i="0">01</button><button type="button" aria-pressed="false" data-i="1">02</button><button type="button" aria-pressed="false" data-i="2">03</button></div></figure><div class="ai-guide" aria-live="polite"><span class="ksw-say"></span><img loading="lazy" src="mascot/point.webp?v=3" alt=""></div>
     </div>
   </div>
 
 </section>
 
 <!-- ================= PROCESS ================= -->
-<section class="sec" id="process">
+
+<!-- ================= 07 PROMPT ENGINEERING ================= -->
+<section class="sec" id="prompts">
   <header class="sec-head rv">
     <div class="no">07</div>
+    <div class="tt"><h2><span class="la">هندسة البرومبتات</span><span class="le">Prompt engineering</span></h2><span class="en-sub la">Prompt engineering</span></div>
+    <p class="lead"><span class="la">نفس الفكرة بثلاث برومبتات: ضعيف، متوسط، وقوي. بدّل بينهم وشوف شو بيفرق، وتحت كل مثال البرامج اللي استخدمتها.</span><span class="le">The same idea in three prompts: weak, medium and strong. Switch between them to see what changes, with the tools I used under each example.</span></p>
+  </header>
+  <div class="pe-cases chips rv" role="tablist" aria-label="Examples">
+    <button type="button" class="on" data-case="video"><span class="la">فيديو</span><span class="le">Video</span></button>
+    <button type="button" data-case="image"><span class="la">صورة</span><span class="le">Image</span></button>
+  </div>
+  <div class="pe rv" id="pe">
+    <figure class="pe-media">
+      <video class="pe-v on" src="motion/reels/ai-question.mp4" poster="motion/reels/ai-question.jpg" controls playsinline preload="none"></video>
+      <img class="pe-i" src="ai/prompt-replacement.webp" alt="I trained my replacement — AI poster" loading="lazy" decoding="async">
+      <figcaption><span class="la">النتيجة</span><span class="le">The result</span> · <b class="pe-cap"></b></figcaption>
+    </figure>
+    <div class="pe-panel">
+      <div class="pe-lv" role="tablist" aria-label="Prompt strength">
+        <button type="button" data-lv="weak"><i></i><span class="la">ضعيف</span><span class="le">Weak</span></button>
+        <button type="button" data-lv="medium"><i></i><span class="la">متوسط</span><span class="le">Medium</span></button>
+        <button type="button" data-lv="strong" class="on"><i></i><span class="la">قوي</span><span class="le">Strong</span></button>
+      </div>
+      <div class="pe-meter"><b></b></div>
+      <div class="pe-box" dir="ltr"><div class="pe-bar"><span>prompt.txt</span><button type="button" class="pe-copy"><span class="la">نسخ</span><span class="le">Copy</span></button></div><pre class="pe-txt"></pre></div>
+      <p class="pe-note"></p>
+      <div class="pe-tools"><span class="label"><span class="la">البرامج</span><span class="le">Tools</span></span><div class="pe-chips"></div></div>
+    </div>
+  </div>
+  <script type="application/json" id="peData">{"P": {"video": {"weak": "Make a video about AI taking our jobs.", "medium": "Make a 25-second vertical Arabic reel about AI. We taught it to write and think, then it started replacing people. Black background, 3D characters, animated text, sound effects.", "strong": "Create a 26-second vertical reel, 1080×1920, 30 fps, in Jordanian Arabic.\n\nSTORY — 6 beats:\n1. 0–3s · A young designer at his laptop, a small robot beside him: «علّمنا الذكاء الاصطناعي عشان يسهّل حياتنا»\n2. 3–7s · The robot learns to write, then to think (brain icon): «علّمناه كيف يكتب… كيف يفكّر»\n3. 7–12s · Twist — the man, shocked: «بس فجأة تغيّر كل شي». The robot takes the laptop: «صار يشتغل محلّنا… أسرع!»\n4. 13–17s · A man walks away carrying a box: «وفي ناس عن جد خسروا شغلهم»\n5. 18–20s · «والذكاء الاصطناعي لسّه عم بتطوّر» → «وهون السؤال…»\n6. 20–26s · An empty office chair with headphones: «شو بصير لو العالم ما عاد بحاجتنا؟»\n\nLOOK: near-black background; ONE thin red line snakes down the frame and links every scene; glossy white 3D robot with red eyes; red / white palette only; \"sara\" logo top-centre.\nTYPE: bold white Arabic headline, key word in red, words pop in one by one, correct RTL shaping.\nCAMERA: follows the red line with smooth, eased vertical moves — no hard cuts.\nSOUND: soft tense pulse; a whoosh on every transition; a light impact on the twist; silence right before the final question."}, "image": {"weak": "AI replacing people.", "medium": "A gold AI chip connected by a red line to gold human figures, one figure breaking into cubes, dark background, text \"I trained my replacement\".", "strong": "Vertical 9:16 premium editorial poster on a near-black background.\n\nTOP: a brushed-gold microchip with black embossed \"AI\" letters and glossy pins, floating at a slight angle.\nLINE: a thin glowing red neon line leaves the chip's corner, curves down the right side and sweeps across the bottom.\nBOTTOM: a row of five polished gold pawn-like human figures receding into depth; the closest figure disintegrates into small gold cubes on one side, lit red where the line passes through it.\nTEXT: centre-left headline in bold white sans-serif with a soft glow, exactly: \"I trained my replacement.\"\nLIGHT: cinematic low-key lighting, warm gold highlights, soft reflections on a dark glossy floor, shallow depth of field, high detail. No other text."}}, "N": {"weak": {"ar": "جملة وحدة بدون تفاصيل: الأداة بتخمّن كل إشي، فبتطلع نتيجة عامة زي صور الستوك، بدون قصة ولا هوية ولا نص.", "en": "One line, no details: the tool guesses everything, so the result is generic and stock-like, with no story, identity or text."}, "medium": {"ar": "العناصر صح، بس التكوين والإضاءة ومكان النص والتوقيت متروكين للأداة، فكل مرة بتطلع نتيجة مختلفة ومش مضبوطة.", "en": "The right elements, but composition, light, text placement and timing are left to the tool, so every run comes out different and loose."}, "strong": {"ar": "بيحدّد كل إشي: المقاس، والقصة مشهد مشهد، والألوان، والخامات، والإضاءة، والنص بالحرف، وحركة الكاميرا والصوت. هاد البرومبت اللي طلّع النتيجة اللي قدامك.", "en": "It pins everything down: format, the story beat by beat, palette, materials, light, the exact text, camera and sound. This is the prompt behind the result you see."}}}</script>
+</section>
+
+<section class="sec" id="process">
+  <header class="sec-head rv">
+    <div class="no">08</div>
     <div class="tt"><h2><span class="la">طريقة الشغل</span><span class="le">How I work</span></h2><span class="en-sub la">Process</span></div>
     <p class="lead"><span class="la">أربع خطوات ثابتة بكل مشروع.</span><span class="le">Four steps, every project.</span></p>
   </header>
@@ -3192,6 +3250,7 @@ document.querySelectorAll(".lg-img img").forEach(im=>{const fit=()=>{const ar=im
     social:{img:"excited",hi:["يي! السوشال ميديا 🎉","Yay! Social media 🎉"],lines:[["كل بوست إله روح 📱","Every post has a soul 📱"],["بحب المحتوى المتناسق 💗","I love a consistent feed 💗"]]},
     print:{img:"wow",hi:["واو! شوف الكتب 📚","Wow! Look at the books 📚"],lines:[["اضغط على أي كتاب ليطلع 😍","Tap a book to pull it out 😍"],["كل صفحة مبنية على شبكة 📐","Every page sits on a grid 📐"]]},
     motion:{img:"ok",hi:["الموشن؟ تمام 👌","Motion? Perfect 👌"],lines:[["الحركة بتحكي القصة 🎬","Motion tells the story 🎬"],["من الستوري بورد للنهاية 🎞️","From storyboard to final 🎞️"]]},
+    prompts:{img:"think",think:true,hi:["البرومبت هو السر 🤫","The prompt is the secret 🤫"],lines:[["جرّب الضعيف وبعدين القوي 👀","Try the weak one, then the strong one 👀"],["كل كلمة بتفرق بالنتيجة ✨","Every word changes the result ✨"]]},
     process:{img:"coffee",hi:["هيك بشتغل، خطوة بخطوة ☕","This is how I work, step by step ☕"],lines:[["كل مشروع بيبلّش بسؤال 💭","Every project starts with a question 💭"],["وبيخلص بتفاصيل مزبوطة ✨","And ends with every detail just right ✨"]]},
     contact:{img:"point",hi:["إنتَ! خلينا نشتغل سوا 😉","You! Let's work together 😉"],lines:[["ابعتيلي رسالة 💌","Send me a message 💌"],["عندك فكرة؟ احكيلي 💡","Got an idea? Tell me 💡"]]}};
   const secs=Object.keys(SCENES).map(id=>document.getElementById(id)).filter(Boolean);
@@ -3784,9 +3843,9 @@ const cb=document.getElementById("copyBtn");
 (function(){const sw=document.querySelector(".ai-sw");if(!sw)return;const fig=document.querySelector(".ai-out"),media=[...fig.querySelectorAll(":scope>video,:scope>img")],pr=document.getElementById("prompt");
   const P=[pr.innerHTML,'<span class="pf">/imagine</span> <span class="tk tk-a">an elegant young woman with sleek black hair in a low bun, ivory silk high-neck blouse, holding a stem of pale green hellebore, wearing a butterfly necklace, ear climber and bracelet in diamonds and ombre blue sapphires, a diamond leaf ring</span>, <span class="tk tk-b">seamless pure white studio</span>, <span class="tk tk-c">photorealistic high-jewelry editorial, luxury magazine campaign, natural skin texture</span>, <span class="tk tk-d">soft even beauty light, medium format, 85mm, f/5.6, waist-up</span> --ar 4:5','<span class="pf">/imagine</span> <span class="tk tk-a">close-up of an elegant young woman in three-quarter profile, hand raised to her ear, a wide cuff paved with deep blue sapphires and a large diamond flower, a butterfly ear climber</span>, <span class="tk tk-b">seamless white studio</span>, <span class="tk tk-c">photorealistic luxury jewelry campaign, dewy skin with real texture and pores</span>, <span class="tk tk-d">soft frontal beauty light, 100mm macro, f/8, razor-sharp gemstone facets</span> --ar 4:5'];
   const vid=media[0],tool=document.getElementById("aiTool"),ra=document.getElementById("aiRatio"),ca=document.getElementById("aiCapAr"),ce=document.getElementById("aiCapEn");
-  sw.querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,isV=i===0;sw.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-    media.forEach((m,k)=>m.classList.toggle("on",k===i));fig.classList.toggle("wide",isV);isV?vid.play().catch(()=>{}):vid.pause();
-    tool.textContent=isV?"AI video · 16:9":"AI image · 4:5";ra.textContent=isV?"16:9":"4:5";ca.textContent=isV?"الفيديو الناتج":"الصورة الناتجة";ce.textContent=isV?"Output video":"Output image";
+  sw.querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,isV=false,sq=i===0;fig.classList.toggle("sq",sq);sw.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    media.forEach((m,k)=>m.classList.toggle("on",k===i));fig.classList.toggle("wide",isV);
+    tool.textContent=sq?"AI image · 1:1":"AI image · 4:5";ra.textContent=sq?"1:1":"4:5";ca.textContent=isV?"الفيديو الناتج":"الصورة الناتجة";ce.textContent=isV?"Output video":"Output image";
     pr.style.opacity=0;setTimeout(()=>{pr.innerHTML=P[i];pr.style.opacity=1},180)})})();
 cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("prompt").innerText);cb.dataset.ok=1;cb.style.background="var(--accent)";setTimeout(()=>cb.style.background="",1200)}catch(e){}});
 </script>
@@ -4247,6 +4306,27 @@ addEventListener("DOMContentLoaded",function(){
   new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on){measure();kick()}},{rootMargin:"100px 0px"}).observe(sx);
   addEventListener("scroll",()=>{if(on)kick()},{passive:true});
   addEventListener("resize",()=>{measure();kick()});measure();read();cur=tgt;frame();
+})();
+</script>
+
+<script>
+/* prompt engineering: two cases (video / image) x three prompt strengths */
+(function(){const root=document.getElementById("pe");if(!root)return;const D=JSON.parse(document.getElementById("peData").textContent);
+  const T={video:{cap:{ar:"ريل: شو بصير لو العالم ما عاد بحاجتنا؟",en:"Reel: What if the world no longer needs us?"},tools:["Codex","Python"]},
+           image:{cap:{ar:"بوستر: I trained my replacement",en:"Poster: I trained my replacement"},tools:["ChatGPT","gpt-image"]}};
+  const W={weak:["30%","#D8434B"],medium:["62%","#E9A23B"],strong:["100%","#3BA36B"]};
+  const cases=[...document.querySelectorAll(".pe-cases button")],lvs=[...root.querySelectorAll(".pe-lv button")],
+        txt=root.querySelector(".pe-txt"),note=root.querySelector(".pe-note"),meter=root.querySelector(".pe-meter"),chips=root.querySelector(".pe-chips"),
+        cap=root.querySelector(".pe-cap"),vid=root.querySelector(".pe-v"),img=root.querySelector(".pe-i"),copy=root.querySelector(".pe-copy");
+  const bi=o=>`<span class="la">${o.ar}</span><span class="le">${o.en}</span>`;
+  let c="video",l="strong";
+  function draw(){txt.textContent=D.P[c][l];note.innerHTML=bi(D.N[l]);meter.style.setProperty("--w",W[l][0]);meter.style.setProperty("--mc",W[l][1]);
+    cap.innerHTML=bi(T[c].cap);chips.innerHTML=T[c].tools.map(t=>`<span>${t}</span>`).join("");
+    vid.classList.toggle("on",c==="video");img.classList.toggle("on",c==="image");if(c!=="video")vid.pause();
+    cases.forEach(b=>b.classList.toggle("on",b.dataset.case===c));lvs.forEach(b=>b.classList.toggle("on",b.dataset.lv===l));txt.scrollTop=0}
+  cases.forEach(b=>b.onclick=()=>{c=b.dataset.case;draw()});lvs.forEach(b=>b.onclick=()=>{l=b.dataset.lv;draw()});
+  copy.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(D.P[c][l]).then(()=>{copy.classList.add("ok");const o=copy.innerHTML;copy.innerHTML=bi({ar:"انسخ ✓",en:"Copied ✓"});setTimeout(()=>copy.innerHTML=o,1500)})};
+  draw();
 })();
 </script>
 </body>
