@@ -1929,7 +1929,7 @@ html[data-lang="ar"] .ai-snd .le,html[data-lang="en"] .ai-snd .la{display:none!i
 .kq-pal i{aspect-ratio:1;border-radius:8px;background:var(--h);position:relative}
 .kq-pal b{position:absolute;top:calc(100% + 4px);left:0;right:0;text-align:center;font:500 .56rem/1 "JetBrains Mono",monospace;color:#6a6a78}
 .kq-open{margin-top:auto;align-self:flex-start;border:0;border-radius:999px;padding:.7rem 1.15rem;background:var(--c);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 12px 24px -12px var(--c);transform:translateY(14px)}
-@media (max-width:900px){.kq{grid-template-columns:1fr}.kq-sheet{border-inline-start:0;border-top:1px solid #E6E2DC}.kq-open{transform:none;margin-top:16px}}
+@media (max-width:900px){.kq-pal i{aspect-ratio:auto;height:54px}.kq{grid-template-columns:1fr}.kq-sheet{border-inline-start:0;border-top:1px solid #E6E2DC}.kq-open{transform:none;margin-top:16px}}
 @media (max-width:760px){.kq-stage{height:560px}.kq-stage::before{bottom:104px}.kq-k{height:300px;bottom:112px}.kq-title{max-width:80%;left:18px;top:58px}.kq-tabs{left:12px;right:12px;top:12px;overflow-x:auto;scrollbar-width:none}
   .kq-tabs button{white-space:nowrap;font-size:.66rem}.kq-count{left:16px;bottom:62px}.kq-count b{font-size:1.7rem}.kq-nav{right:12px;bottom:58px}.kq-nav button{width:36px;height:36px}.kq-zoom{bottom:12px}.kq-concept{font-size:.64rem}}
 .kq-count,.kq-nav{direction:ltr}
@@ -4452,9 +4452,9 @@ addEventListener("DOMContentLoaded",function(){
 (function(){const row=document.querySelector(".ksw-row");if(!row)return;
   const tabs=[...row.querySelectorAll(".ksw button")],say=row.querySelector(".ksw-say"),seen=new Set();
   const bi=(a,e)=>`<span class="la">${a}</span><span class="le">${e}</span>`;
-  const T={books:["👉 اكبس هون، في شخصيات تراثية بتلف ٣٦٠°!","Tap here 👈 heritage characters that spin 360°!"],
+  const T={books:["👉 اكبس هون، في شخصيات تراثية بتلف ٣٦٠°!","👈 Tap here for heritage characters that spin 360°!"],
     ksa:["حلوين؟ 😍 جرّب كمان التراث الأردني 👉","Nice? 😍 Try the Jordanian family too 👈"],
-    jo:["كبّست على كل العيل! 🎉 ارجع لشخصيات الكتب","You've met every family! 🎉 Back to the book characters"]};
+    jo:["شفت كل العيل! 🎉 ارجع لشخصيات الكتب","You've met every family! 🎉 Back to the book characters"]};
   function upd(){const cur=tabs.find(b=>b.getAttribute("aria-selected")==="true")||tabs[0],k=cur.dataset.p;seen.add(k);
     tabs.forEach(b=>b.classList.toggle("new",!seen.has(b.dataset.p)));
     let m=T[k];if(k!=="books"&&seen.has("ksa")&&seen.has("jo"))m=T.jo;else if(k==="jo"&&!seen.has("ksa"))m=["حلوين؟ 😍 جرّب كمان التراث السعودي 👉","Nice? 😍 Try the Saudi family too 👈"];
