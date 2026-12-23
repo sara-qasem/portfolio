@@ -1883,7 +1883,13 @@ html[data-lang="ar"] .ai-snd .le,html[data-lang="en"] .ai-snd .la{display:none!i
 .kq-tabs button[aria-pressed="true"]{background:#1d1d27;color:#fff}
 .kq-title{position:absolute;top:22px;left:28px;z-index:30;display:grid;grid-template-columns:auto auto;align-items:start;column-gap:8px;max-width:48%}
 .kq-name{margin:0;font:400 clamp(3rem,6.2vw,5.2rem)/.9 "Anton",sans-serif;text-transform:uppercase;color:#17171f;letter-spacing:.01em}
-:root[data-lang="ar"] .kq-name{font-family:"Changa",sans-serif;font-weight:700;font-size:clamp(2.6rem,5vw,4.2rem);line-height:1.1}
+:root[data-lang="ar"] .kq-name{font-family:"Changa",sans-serif;font-weight:700;font-size:clamp(2.2rem,4.2vw,3.4rem);line-height:1.15}
+.kq-name{white-space:nowrap}
+.kq-name.long .le{font-size:.72em}:root[data-lang="ar"] .kq-name.long-ar{font-size:clamp(1.8rem,3.2vw,2.6rem)}
+:root[data-lang="ar"] .kq-concept{font-family:"Tajawal",sans-serif;font-size:.85rem;letter-spacing:0}
+:root[data-lang="ar"] .kq-concept bdi{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.06em}
+:root[data-lang="ar"] .kq-lbl{font-family:"Tajawal",sans-serif;font-size:.8rem;letter-spacing:0}
+:root[data-lang="ar"] .kq-turn small{font-family:"Tajawal",sans-serif;font-size:.7rem}
 .kq-no{font:700 1rem/1 "JetBrains Mono",monospace;color:var(--c);margin-top:.4rem}
 .kq-concept{grid-column:1/-1;margin-top:.7rem;font:600 .74rem/1.4 "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:#3a3a48}
 .kq-title.in>*{animation:kqUp .55s cubic-bezier(.2,.8,.2,1) both}.kq-title.in>.kq-concept{animation-delay:.08s}
@@ -2972,7 +2978,7 @@ window.SQ_KIDS=[{"k": "danny", "en": "Danny", "ar": "داني", "b": "Talking Ti
   function zoom(z){zm=z;box.querySelectorAll(".kq-zoom button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.z===z));stage.dataset.z=z}
   function pick(i,keepZoom){cur=(i+C.length)%C.length;const c=C[cur];
     box.style.setProperty("--c",c.c);lay();if(!keepZoom)zoom("full");
-    q(".kq-name").innerHTML=bi(c.ar,c.en);q(".kq-no").textContent=String(nIn(c)).padStart(2,"0");
+    const nm=q(".kq-name");nm.innerHTML=bi(c.ar,c.en);nm.classList.toggle("long",c.en.length>7);nm.classList.toggle("long-ar",c.ar.length>6);q(".kq-no").textContent=String(nIn(c)).padStart(2,"0");
     q(".kq-concept").innerHTML=`<bdi>${c.b}</bdi> · ${bi(c.s[0],c.s[1])}`;
     q(".kq-cur").textContent=String(cur+1).padStart(2,"0");q(".kq-ser").innerHTML=`<bdi>${c.b}</bdi>`;
     box.querySelectorAll(".kq-tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===c.b));
