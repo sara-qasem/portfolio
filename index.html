@@ -1860,6 +1860,16 @@ html[data-lang="ar"] .ai-snd .le,html[data-lang="en"] .ai-snd .la{display:none!i
 .aix-tile span{position:absolute;top:10px;inset-inline-start:10px;font:800 .72rem/1 ui-monospace,monospace;padding:.3rem .55rem;border-radius:999px;background:rgba(255,255,255,.9);color:var(--ink)}
 .aix-tile.on{outline-color:var(--accent)}.aix-tile.on span{background:var(--accent);color:#fff}
 @media (max-width:900px){.aix-row,.aix-flip{grid-template-columns:1fr}.aix-flip .aix-tiles{order:2}.aix-flip .aix-card{order:3}.aix-tile{min-height:0;aspect-ratio:4/5}.aix-kick small{margin-inline-start:0;width:100%}}
+
+/* full-image viewer for AI tiles */
+.aix-lb{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(20,10,16,.88);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.aix-lb.open{opacity:1;pointer-events:auto}
+.aix-lb img{max-width:min(92vw,1100px);max-height:86vh;width:auto;height:auto;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:scale(.96);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.aix-lb.open img{transform:none}
+.aix-lb button{position:absolute;border:0;border-radius:50%;width:46px;height:46px;background:rgba(255,255,255,.92);color:#2a1d23;font:700 1.3rem/1 sans-serif;cursor:pointer}
+.aix-lb .x{top:20px;right:20px}.aix-lb .pv{left:20px;top:50%;margin-top:-23px}.aix-lb .nx{right:20px;top:50%;margin-top:-23px}
+.aix-tile::after{content:"";position:absolute;bottom:10px;inset-inline-end:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1d23' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center/15px no-repeat;opacity:.9}
+@media (max-width:600px){.aix-lb .pv,.aix-lb .nx{top:auto;bottom:24px;margin:0}}
 </style>
 </head>
 <body>
@@ -3832,8 +3842,18 @@ const gb=document.getElementById("gridBtn");
 gb.addEventListener("click",()=>{const on=gb.getAttribute("aria-pressed")!=="true";gb.setAttribute("aria-pressed",on);book.classList.toggle("grid-on",on)});
 /* AI output: a video and two images, each with its own prompt */
 (function(){const P=['<span class="pf">/imagine</span> <span class="tk tk-a">extreme close-up portrait of a young woman, honey-blonde box braids wrapped in multicoloured thread, freckles across her nose and cheeks, piercing pale blue eyes looking straight into the lens, three yellow paint stripes on each cheek, small silver hoop earrings, black choker and layered necklaces</span>, <span class="tk tk-b">plain mid-grey studio backdrop</span>, <span class="tk tk-c">raw editorial beauty photography, hyper-detailed natural skin texture and pores, slightly high camera angle, intense mood</span>, <span class="tk tk-d">soft frontal key light, 100mm macro lens, f/8, sharp focus on the eyes</span> --ar 1:1', '<span class="pf">/imagine</span> <span class="tk tk-a">an elegant young woman with sleek black hair in a low bun, ivory silk high-neck blouse, holding a stem of pale green hellebore, wearing a butterfly necklace, ear climber and bracelet in diamonds and ombre blue sapphires, a diamond leaf ring</span>, <span class="tk tk-b">seamless pure white studio</span>, <span class="tk tk-c">photorealistic high-jewelry editorial, luxury magazine campaign, natural skin texture</span>, <span class="tk tk-d">soft even beauty light, medium format, 85mm, f/5.6, waist-up</span> --ar 4:5', '<span class="pf">/imagine</span> <span class="tk tk-a">close-up of an elegant young woman in three-quarter profile, hand raised to her ear, a wide cuff paved with deep blue sapphires and a large diamond flower, a butterfly ear climber</span>, <span class="tk tk-b">seamless white studio</span>, <span class="tk tk-c">photorealistic luxury jewelry campaign, dewy skin with real texture and pores</span>, <span class="tk tk-d">soft frontal beauty light, 100mm macro, f/8, razor-sharp gemstone facets</span> --ar 4:5'],pi=document.getElementById("promptImg");if(!pi)return;const tiles=[...document.querySelectorAll(".aix-tile")],ra=pi.closest(".aix-card").querySelector(".aix-tool b");
+  const lb=document.createElement("div");lb.className="aix-lb";lb.setAttribute("role","dialog");lb.setAttribute("aria-label","Image");
+  lb.innerHTML='<img alt=""><button type="button" class="x" aria-label="Close">✕</button><button type="button" class="pv" aria-label="Previous">‹</button><button type="button" class="nx" aria-label="Next">›</button>';document.body.append(lb);
+  const lbi=lb.querySelector("img");let cur=0;
+  function openLb(i){const t=tiles[i],im=t.querySelector("img");cur=i;lbi.src=im.currentSrc||im.src;lbi.alt=im.alt;lb.classList.add("open");document.documentElement.style.overflow="hidden"}
+  function closeLb(){lb.classList.remove("open");document.documentElement.style.overflow=""}
+  const step=d=>tiles[(cur+d+tiles.length)%tiles.length].click();
+  lb.addEventListener("click",e=>{if(e.target===lb||e.target.classList.contains("x"))closeLb()});
+  lb.querySelector(".pv").onclick=e=>{e.stopPropagation();step(-1)};lb.querySelector(".nx").onclick=e=>{e.stopPropagation();step(1)};
+  addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+  
   tiles.forEach(t=>t.onclick=()=>{const i=+t.dataset.i;tiles.forEach(x=>{x.classList.toggle("on",x===t);x.setAttribute("aria-pressed",x===t)});
-    ra.textContent=i===0?"1:1":"4:5";pi.style.opacity=0;setTimeout(()=>{pi.innerHTML=P[i];pi.style.opacity=1},180)});
+    ra.textContent=i===0?"1:1":"4:5";pi.style.opacity=0;setTimeout(()=>{pi.innerHTML=P[i];pi.style.opacity=1},180);openLb(i)});
   document.querySelectorAll(".aix [data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).innerText);b.style.background="var(--accent)";setTimeout(()=>b.style.background="",1200)}catch(e){}});
 })();
 </script>
