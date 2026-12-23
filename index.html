@@ -1818,30 +1818,6 @@ html[dir="ltr"] .ai-guide img{transform:scaleX(-1)}
 @media (max-width:760px){.sx{height:calc(var(--vh,1vh) * 380);margin-bottom:calc(var(--vh,1vh) * -50)}.sx-q{font-size:19px;max-width:84vw}.sx-q.q1{top:9%}.sx-q.q2{top:9%}.sx-q.q3{top:auto;bottom:9%}.sx-fit{top:58%}}
 @media (prefers-reduced-motion:reduce){.sx{display:none!important}}
 
-/* ---------- prompt engineering ---------- */
-.pe-cases{margin-bottom:var(--s3)}
-.pe{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s4,40px);align-items:start}
-.pe-media{position:relative;margin:0;display:grid;justify-items:center;gap:10px}
-.pe-media>video,.pe-media>img{display:none;width:min(100%,340px);aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#0c0a0b;box-shadow:0 30px 60px -30px rgba(58,20,38,.55)}
-.pe-media>.on{display:block}
-.pe-refs{width:min(100%,340px);display:grid;gap:8px;margin-top:6px}.pe-refs>div{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.pe-refs img{height:74px;width:auto;border-radius:10px;flex:none;box-shadow:0 6px 14px -8px rgba(58,20,38,.5)}
-.pe-media figcaption{font-size:.78rem;color:var(--muted);letter-spacing:.04em}
-.pe-lv{display:flex;gap:8px;flex-wrap:wrap}
-.pe-lv button{display:inline-flex;align-items:center;gap:8px;padding:.55rem 1.05rem;border-radius:999px;border:1px solid var(--line);background:#fff;font:700 .9rem/1 var(--f-ar),sans-serif;color:var(--ink);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
-.pe-lv button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
-.pe-lv [data-lv="weak"]{--c:#D8434B}.pe-lv [data-lv="medium"]{--c:#E9A23B}.pe-lv [data-lv="strong"]{--c:#3BA36B}
-.pe-lv button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.pe-meter{height:6px;border-radius:6px;background:color-mix(in srgb,var(--ink) 10%,transparent);margin:14px 0;overflow:hidden}
-.pe-meter b{display:block;height:100%;width:var(--w,100%);background:var(--mc,#3BA36B);border-radius:inherit;transition:width .5s cubic-bezier(.2,.7,.2,1),background .4s}
-.pe-box{border-radius:16px;background:#1d1418;color:#F4E9EE;overflow:hidden;box-shadow:0 18px 40px -24px rgba(58,20,38,.6)}
-.pe-bar{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:#2a1d23;font:600 .72rem/1 ui-monospace,Menlo,monospace;color:#c9aebb}
-.pe-copy{border:0;border-radius:999px;padding:.35rem .8rem;background:var(--accent);color:#fff;font:700 .72rem/1 var(--f-ar),sans-serif;cursor:pointer}
-.pe-txt{margin:0;padding:16px 18px;white-space:pre-wrap;word-break:break-word;font:400 .84rem/1.6 ui-monospace,Menlo,monospace;max-height:380px;overflow:auto;text-align:left}
-.pe-note{margin:16px 0 0;font-size:.95rem;line-height:1.7;color:var(--ink)}
-.pe-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
-.pe-chips{display:flex;gap:6px;flex-wrap:wrap}
-.pe-chips span{padding:.35rem .75rem;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--ink);font:700 .78rem/1 var(--rnd),sans-serif}
-@media (max-width:860px){.pe{grid-template-columns:1fr}.pe-media>video,.pe-media>img{width:min(78%,300px)}}
 
 /* AI: video | prompt | image */
 .ai3{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);align-items:stretch}
@@ -1873,7 +1849,6 @@ html[dir="ltr"] .ai-guide img{transform:scaleX(-1)}
       <a href="#motion"><span class="la">موشن</span><span class="le">Motion</span></a>
       <a href="#characters"><span class="la">شخصيات</span><span class="le">Characters</span></a>
       <a href="#ai"><span class="la">ذكاء اصطناعي</span><span class="le">AI</span></a>
-      <a href="#prompts"><span class="la">برومبتات</span><span class="le">Prompts</span></a>
       <a href="#contact"><span class="la">تواصل</span><span class="le">Contact</span></a>
     </nav>
     <div class="tools">
@@ -2737,43 +2712,9 @@ html[dir="ltr"] .ai-guide img{transform:scaleX(-1)}
 
 <!-- ================= PROCESS ================= -->
 
-<!-- ================= 07 PROMPT ENGINEERING ================= -->
-<section class="sec" id="prompts">
-  <header class="sec-head rv">
-    <div class="no">07</div>
-    <div class="tt"><h2><span class="la">هندسة البرومبتات</span><span class="le">Prompt engineering</span></h2><span class="en-sub la">Prompt engineering</span></div>
-    <p class="lead"><span class="la">نفس الفكرة بثلاث برومبتات: ضعيف، متوسط، وقوي. بدّل بينهم وشوف شو بيفرق، وتحت كل مثال البرامج اللي استخدمتها.</span><span class="le">The same idea in three prompts: weak, medium and strong. Switch between them to see what changes, with the tools I used under each example.</span></p>
-  </header>
-  <div class="pe-cases chips rv" role="tablist" aria-label="Examples">
-    <button type="button" class="on" data-case="video"><span class="la">فيديو</span><span class="le">Video</span></button>
-    <button type="button" data-case="story"><span class="la">فيديو قصة</span><span class="le">Story video</span></button>
-    <button type="button" data-case="image"><span class="la">صورة</span><span class="le">Image</span></button>
-  </div>
-  <div class="pe rv" id="pe">
-    <figure class="pe-media">
-      <video class="pe-v on" src="motion/reels/ai-question.mp4" poster="motion/reels/ai-question.jpg" controls playsinline preload="none"></video>
-      <img class="pe-i" src="ai/prompt-replacement.webp" alt="I trained my replacement — AI poster" loading="lazy" decoding="async">
-      <figcaption><span class="la">النتيجة</span><span class="le">The result</span> · <b class="pe-cap"></b></figcaption>
-      <div class="pe-refs" hidden><span class="label"><span class="la">الصور المرجعية</span><span class="le">Reference images</span></span><div><img src="ai/ref-young.webp" alt="Character sheet: the grandson" loading="lazy"><img src="ai/ref-grandpa.webp" alt="Character sheet: the grandfather" loading="lazy"><img src="ai/ref-door.webp" alt="Key frame: at the door" loading="lazy"><img src="ai/ref-photo.webp" alt="Key frame: the family photo" loading="lazy"><img src="ai/ref-hug.webp" alt="Key frame: the embrace" loading="lazy"></div></div>
-    </figure>
-    <div class="pe-panel">
-      <div class="pe-lv" role="tablist" aria-label="Prompt strength">
-        <button type="button" data-lv="weak"><i></i><span class="la">ضعيف</span><span class="le">Weak</span></button>
-        <button type="button" data-lv="medium"><i></i><span class="la">متوسط</span><span class="le">Medium</span></button>
-        <button type="button" data-lv="strong" class="on"><i></i><span class="la">قوي</span><span class="le">Strong</span></button>
-      </div>
-      <div class="pe-meter"><b></b></div>
-      <div class="pe-box" dir="ltr"><div class="pe-bar"><span>prompt.txt</span><button type="button" class="pe-copy"><span class="la">نسخ</span><span class="le">Copy</span></button></div><pre class="pe-txt"></pre></div>
-      <p class="pe-note"></p>
-      <div class="pe-tools"><span class="label"><span class="la">البرامج</span><span class="le">Tools</span></span><div class="pe-chips"></div></div>
-    </div>
-  </div>
-  <script type="application/json" id="peData">{"P": {"video": {"weak": "Make a video about AI taking our jobs.", "medium": "Make a 25-second vertical Arabic reel about AI. We taught it to write and think, then it started replacing people. Black background, 3D characters, animated text, sound effects.", "strong": "Create a 26-second vertical reel, 1080×1920, 30 fps, in Jordanian Arabic.\n\nSTORY — 6 beats:\n1. 0–3s · A young designer at his laptop, a small robot beside him: «علّمنا الذكاء الاصطناعي عشان يسهّل حياتنا»\n2. 3–7s · The robot learns to write, then to think (brain icon): «علّمناه كيف يكتب… كيف يفكّر»\n3. 7–12s · Twist — the man, shocked: «بس فجأة تغيّر كل شي». The robot takes the laptop: «صار يشتغل محلّنا… أسرع!»\n4. 13–17s · A man walks away carrying a box: «وفي ناس عن جد خسروا شغلهم»\n5. 18–20s · «والذكاء الاصطناعي لسّه عم بتطوّر» → «وهون السؤال…»\n6. 20–26s · An empty office chair with headphones: «شو بصير لو العالم ما عاد بحاجتنا؟»\n\nLOOK: near-black background; ONE thin red line snakes down the frame and links every scene; glossy white 3D robot with red eyes; red / white palette only; \"sara\" logo top-centre.\nTYPE: bold white Arabic headline, key word in red, words pop in one by one, correct RTL shaping.\nCAMERA: follows the red line with smooth, eased vertical moves — no hard cuts.\nSOUND: soft tense pulse; a whoosh on every transition; a light impact on the twist; silence right before the final question."}, "image": {"weak": "AI replacing people.", "medium": "A gold AI chip connected by a red line to gold human figures, one figure breaking into cubes, dark background, text \"I trained my replacement\".", "strong": "Vertical 9:16 premium editorial poster on a near-black background.\n\nTOP: a brushed-gold microchip with black embossed \"AI\" letters and glossy pins, floating at a slight angle.\nLINE: a thin glowing red neon line leaves the chip's corner, curves down the right side and sweeps across the bottom.\nBOTTOM: a row of five polished gold pawn-like human figures receding into depth; the closest figure disintegrates into small gold cubes on one side, lit red where the line passes through it.\nTEXT: centre-left headline in bold white sans-serif with a soft glow, exactly: \"I trained my replacement.\"\nLIGHT: cinematic low-key lighting, warm gold highlights, soft reflections on a dark glossy floor, shallow depth of field, high detail. No other text."}, "story": {"weak": "An old man hugging his grandson.", "medium": "Emotional video of a young Jordanian man coming home to his grandfather in an old stone house. The grandfather looks at an old family photo and cries, then they hug. Warm light, cinematic.", "strong": "Short emotional story in 3 vertical shots, 9:16, cinematic, 8–10s each. Keep BOTH characters identical in every shot — use the attached character sheets as reference.\n\nCHARACTERS\n· Grandson: Jordanian man, late 20s, short dark curly hair, short beard, tan canvas field jacket, white tee, dark jeans, olive backpack.\n· Grandfather: 80s, white beard, red-and-white shemagh with black agal, brown bisht with gold trim over a white thobe.\n\nSHOT 1 · The return — the grandson pushes open an old wooden door with an iron knocker, olive trees and a stone courtyard behind him. He looks in, his smile breaks, eyes fill with tears. Slow push-in.\nSHOT 2 · The memory — the grandfather in profile by a window, a sepia family photo on the stone wall. A single tear runs down his cheek, then he turns toward the door and his face lights up. Dust in the sunbeams.\nSHOT 3 · The embrace — on a red woven floor majlis, they hold each other cheek to cheek, both crying and smiling; brass dallah and coffee cups in the foreground. They pull back and laugh. Gentle handheld drift.\n\nLOOK: golden-hour sunlight through the window, warm amber grade, soft film grain, shallow depth of field, natural skin texture, real emotion — no exaggerated acting, no text."}}, "N": {"weak": {"ar": "جملة وحدة بدون تفاصيل: الأداة بتخمّن كل إشي، فبتطلع نتيجة عامة زي صور الستوك، بدون قصة ولا هوية ولا نص.", "en": "One line, no details: the tool guesses everything, so the result is generic and stock-like, with no story, identity or text."}, "medium": {"ar": "العناصر صح، بس التكوين والإضاءة ومكان النص والتوقيت متروكين للأداة، فكل مرة بتطلع نتيجة مختلفة ومش مضبوطة.", "en": "The right elements, but composition, light, text placement and timing are left to the tool, so every run comes out different and loose."}, "strong": {"ar": "بيحدّد كل إشي: المقاس، والقصة مشهد مشهد، والألوان، والخامات، والإضاءة، والنص بالحرف، وحركة الكاميرا والصوت. هاد البرومبت اللي طلّع النتيجة اللي قدامك.", "en": "It pins everything down: format, the story beat by beat, palette, materials, light, the exact text, camera and sound. This is the prompt behind the result you see."}}, "N2": {"story": {"weak": {"ar": "ما في وصف للشخصيات ولا المكان، فكل مرة بيطلع جد وحفيد مختلفين، والحركة عامة وبدون إحساس.", "en": "No characters or place described, so every run gives different people, with generic motion and no feeling."}, "medium": {"ar": "القصة واضحة، بس بدون صور مرجعية ولا وصف ثابت للشخصيات، فالوجوه واللبس بيتغيروا من لقطة للقطة.", "en": "The story is clear, but with no reference images or fixed character description the faces and clothes change from shot to shot."}, "strong": {"ar": "شخصيات ثابتة بصور مرجعية، وثلاث لقطات كل وحدة بحركتها وإحساسها، وإضاءة وجو موحّد. هيك طلعت القصة متناسقة كأنها مصوّرة.", "en": "Fixed characters from reference sheets, three shots each with its own action and emotion, one consistent light and mood. That is why the story holds together like real footage."}}}}</script>
-</section>
-
 <section class="sec" id="process">
   <header class="sec-head rv">
-    <div class="no">08</div>
+    <div class="no">07</div>
     <div class="tt"><h2><span class="la">طريقة الشغل</span><span class="le">How I work</span></h2><span class="en-sub la">Process</span></div>
     <p class="lead"><span class="la">أربع خطوات ثابتة بكل مشروع.</span><span class="le">Four steps, every project.</span></p>
   </header>
@@ -3266,7 +3207,6 @@ document.querySelectorAll(".lg-img img").forEach(im=>{const fit=()=>{const ar=im
     social:{img:"excited",hi:["يي! السوشال ميديا 🎉","Yay! Social media 🎉"],lines:[["كل بوست إله روح 📱","Every post has a soul 📱"],["بحب المحتوى المتناسق 💗","I love a consistent feed 💗"]]},
     print:{img:"wow",hi:["واو! شوف الكتب 📚","Wow! Look at the books 📚"],lines:[["اضغط على أي كتاب ليطلع 😍","Tap a book to pull it out 😍"],["كل صفحة مبنية على شبكة 📐","Every page sits on a grid 📐"]]},
     motion:{img:"ok",hi:["الموشن؟ تمام 👌","Motion? Perfect 👌"],lines:[["الحركة بتحكي القصة 🎬","Motion tells the story 🎬"],["من الستوري بورد للنهاية 🎞️","From storyboard to final 🎞️"]]},
-    prompts:{img:"think",think:true,hi:["البرومبت هو السر 🤫","The prompt is the secret 🤫"],lines:[["جرّب الضعيف وبعدين القوي 👀","Try the weak one, then the strong one 👀"],["كل كلمة بتفرق بالنتيجة ✨","Every word changes the result ✨"]]},
     process:{img:"coffee",hi:["هيك بشتغل، خطوة بخطوة ☕","This is how I work, step by step ☕"],lines:[["كل مشروع بيبلّش بسؤال 💭","Every project starts with a question 💭"],["وبيخلص بتفاصيل مزبوطة ✨","And ends with every detail just right ✨"]]},
     contact:{img:"point",hi:["إنتَ! خلينا نشتغل سوا 😉","You! Let's work together 😉"],lines:[["ابعتيلي رسالة 💌","Send me a message 💌"],["عندك فكرة؟ احكيلي 💡","Got an idea? Tell me 💡"]]}};
   const secs=Object.keys(SCENES).map(id=>document.getElementById(id)).filter(Boolean);
@@ -4327,32 +4267,6 @@ addEventListener("DOMContentLoaded",function(){
   new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on){measure();kick()}},{rootMargin:"100px 0px"}).observe(sx);
   addEventListener("scroll",()=>{if(on)kick()},{passive:true});
   addEventListener("resize",()=>{measure();kick()});measure();read();cur=tgt;frame();
-})();
-</script>
-
-<script>
-/* prompt engineering: two cases (video / image) x three prompt strengths */
-(function(){const root=document.getElementById("pe");if(!root)return;const D=JSON.parse(document.getElementById("peData").textContent);
-  const T={video:{cap:{ar:"ريل: شو بصير لو العالم ما عاد بحاجتنا؟",en:"Reel: What if the world no longer needs us?"},tools:["Codex","Python"]},
-           image:{cap:{ar:"بوستر: I trained my replacement",en:"Poster: I trained my replacement"},tools:["ChatGPT","gpt-image"]},
-           story:{cap:{ar:"قصة: رجعة لبيت جدّي (3 لقطات)",en:"Story: Coming home to grandpa (3 shots)"},tools:["Higgsfield","AI character sheets"],parts:["ai/homecoming-1.mp4","ai/homecoming-2.mp4","ai/homecoming-3.mp4"],poster:"ai/homecoming.jpg"}};
-  const W={weak:["30%","#D8434B"],medium:["62%","#E9A23B"],strong:["100%","#3BA36B"]};
-  const cases=[...document.querySelectorAll(".pe-cases button")],lvs=[...root.querySelectorAll(".pe-lv button")],
-        txt=root.querySelector(".pe-txt"),note=root.querySelector(".pe-note"),meter=root.querySelector(".pe-meter"),chips=root.querySelector(".pe-chips"),
-        cap=root.querySelector(".pe-cap"),vid=root.querySelector(".pe-v"),img=root.querySelector(".pe-i"),copy=root.querySelector(".pe-copy");
-  const bi=o=>`<span class="la">${o.ar}</span><span class="le">${o.en}</span>`;
-  const refs=root.querySelector(".pe-refs"),VS={src:"motion/reels/ai-question.mp4",poster:"motion/reels/ai-question.jpg"};let part=0,curV="";
-  function setVid(){const key=c==="story"?"story":"video";if(curV===key)return;curV=key;part=0;vid.pause();
-    if(key==="story"){vid.poster=T.story.poster;vid.src=T.story.parts[0]}else{vid.poster=VS.poster;vid.src=VS.src}}
-  vid.addEventListener("ended",()=>{if(curV==="story"&&part<T.story.parts.length-1){part++;vid.src=T.story.parts[part];vid.play().catch(()=>{})}else if(curV==="story"){part=0;vid.src=T.story.parts[0]}});
-  let c="video",l="strong";
-  function draw(){txt.textContent=D.P[c][l];note.innerHTML=bi(c==="story"?D.N2.story[l]:D.N[l]);if(c!=="image")setVid();refs.hidden=c!=="story";meter.style.setProperty("--w",W[l][0]);meter.style.setProperty("--mc",W[l][1]);
-    cap.innerHTML=bi(T[c].cap);chips.innerHTML=T[c].tools.map(t=>`<span>${t}</span>`).join("");
-    vid.classList.toggle("on",c!=="image");img.classList.toggle("on",c==="image");if(c!=="video")vid.pause();
-    cases.forEach(b=>b.classList.toggle("on",b.dataset.case===c));lvs.forEach(b=>b.classList.toggle("on",b.dataset.lv===l));txt.scrollTop=0}
-  cases.forEach(b=>b.onclick=()=>{c=b.dataset.case;draw()});lvs.forEach(b=>b.onclick=()=>{l=b.dataset.lv;draw()});
-  copy.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(D.P[c][l]).then(()=>{copy.classList.add("ok");const o=copy.innerHTML;copy.innerHTML=bi({ar:"انسخ ✓",en:"Copied ✓"});setTimeout(()=>copy.innerHTML=o,1500)})};
-  draw();
 })();
 </script>
 </body>
