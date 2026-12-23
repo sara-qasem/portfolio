@@ -1872,6 +1872,37 @@ html[data-lang="ar"] .ai-snd .le,html[data-lang="en"] .ai-snd .la{display:none!i
 .aix-lb .x{top:20px;right:20px}.aix-lb .pv{left:20px;top:50%;margin-top:-23px}.aix-lb .nx{right:20px;top:50%;margin-top:-23px}
 .aix-tile::after{content:"";position:absolute;bottom:10px;inset-inline-end:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1d23' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center/15px no-repeat;opacity:.9}
 @media (max-width:600px){.aix-lb .pv,.aix-lb .nx{top:auto;bottom:24px;margin:0}}
+
+/* ---------- kids: class-photo shelves ---------- */
+.kl{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,2fr);gap:24px;align-items:start}
+.kl-card{position:sticky;top:90px;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -36px rgba(58,20,38,.45)}
+.kl-pic{position:relative;height:330px;display:grid;place-items:end center;padding-top:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 16%,#fff),#fff 85%)}
+.kl-pic::after{content:"";position:absolute;bottom:14px;left:30%;right:30%;height:14px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.18),transparent)}
+.kl-pic img{position:relative;height:290px;width:auto;max-width:90%;object-fit:contain;mix-blend-mode:multiply}
+.kl-card.in .kl-pic img{animation:klIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes klIn{from{opacity:0;transform:translateY(18px) scale(.96)}}
+.kl-txt{padding:18px 22px 22px;display:grid;gap:6px}
+.kl-no{font:italic 700 1.3rem/1 var(--hand,cursive);color:var(--c)}
+.kl-series{font-size:.8rem;font-weight:800;color:var(--c);letter-spacing:.02em}
+.kl-name{margin:0;font-size:1.8rem;line-height:1.1;color:var(--ink)}
+.kl-d{margin:0;color:var(--mist);font-size:.95rem;line-height:1.6}
+.kl-open{justify-self:start;margin-top:8px;border:0;border-radius:999px;padding:.65rem 1.1rem;background:var(--c);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 10px 22px -10px var(--c)}
+.kl-shelves{display:grid;gap:18px}
+.kl-shelf{position:relative;border-radius:22px;background:#fff;box-shadow:0 20px 40px -30px rgba(58,20,38,.35);padding:14px 16px 0;overflow:hidden}
+.kl-shelf header{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem;color:var(--ink)}
+.kl-shelf header i{font-style:normal;font-size:.72rem;background:var(--ink);color:#fff;border-radius:999px;padding:.15rem .5rem}
+.kl-row{display:flex;justify-content:center;align-items:flex-end;gap:10px;padding-top:6px;border-bottom:10px solid color-mix(in srgb,var(--ink) 12%,#fff);overflow-x:auto;scrollbar-width:none}
+.kl-row::-webkit-scrollbar{display:none}
+.kl-kid{position:relative;flex:none;border:0;background:none;padding:0 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.kl-kid img{height:170px;width:auto;mix-blend-mode:multiply;transition:filter .3s}
+.kl-kid:hover{transform:translateY(-8px)}
+.kl-kid.on{transform:translateY(-12px)}
+.kl-kid::after{content:"";position:absolute;bottom:-6px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--c);opacity:0;transition:opacity .3s}
+.kl-kid.on::after{opacity:1}
+.kl-tag{position:absolute;top:-4px;left:50%;transform:translate(-50%,6px);white-space:nowrap;padding:.25rem .6rem;border-radius:999px;background:var(--c);color:#fff;font-size:.72rem;font-weight:800;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.kl-kid:hover .kl-tag,.kl-kid.on .kl-tag{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){.kl{grid-template-columns:1fr}.kl-card{position:relative;top:0;display:grid;grid-template-columns:40% 1fr}.kl-pic{height:auto;min-height:240px}.kl-pic img{height:220px}.kl-txt{padding:14px}.kl-name{font-size:1.4rem}.kl-d{font-size:.85rem}
+  .kl-row{justify-content:flex-start}.kl-kid img{height:150px}}
 </style>
 </head>
 <body>
@@ -2885,22 +2916,24 @@ window.SQ_KIDS=[{"k": "danny", "en": "Danny", "ar": "داني", "b": "Talking Ti
   const bi=(a,e)=>`<span class="la">${a}</span><span class="le">${e}</span>`;
   /* one row per series, every card the same size: the character's front view; tap for the full model sheet */
   const S=[...new Set(C.map(c=>c.b))];
-  /* a curtain: every character is a narrow slat; the one you pick opens wide */
+  /* class photo: one shelf per series, the kids stand side by side; the one you pick shows in the card */
   const nIn=c=>C.filter(x=>x.b===c.b).indexOf(c)+1;
-  box.innerHTML=`<div class="kb-filter" role="group" aria-label="Series"><button type="button" aria-pressed="true" data-s="">${bi("الكل","All")} <i>${C.length}</i></button>${S.map(b=>`<button type="button" aria-pressed="false" data-s="${b}"><bdi>${b}</bdi> <i>${C.filter(c=>c.b===b).length}</i></button>`).join("")}</div>
-    <div class="kcur">${C.map((c,i)=>`<div class="kc-s${i?"":" on"}" style="--c:${c.c}" data-s="${c.b}" role="button" tabindex="0" aria-expanded="${!i}" aria-label="${c.en}">
-      <img src="characters/kids/turn/${c.k}-1.jpg?v=4" alt="" loading="lazy">
-      <span class="kc-n">${String(nIn(c)).padStart(2,"0")}</span>
-      <span class="kc-v"><b>${bi(c.ar,c.en)}</b></span>
-      <span class="kc-info"><span class="kc-series"><bdi>${c.b}</bdi></span><span class="kc-name">${bi(c.ar,c.en)}</span><span class="kc-d">${bi(c.dar,c.den)}</span>
-        <button type="button" class="kc-open" data-zoom="characters/kids/${c.k}.jpg" data-ar="${c.ar}" data-en="${c.en}">⤢ ${bi(c.s[0],c.s[1])}</button></span></div>`).join("")}</div>`;
-  const slats=[...box.querySelectorAll(".kc-s")];
-  const pick=el=>slats.forEach(x=>{const on=x===el;x.classList.toggle("on",on);x.setAttribute("aria-expanded",on)});
-  slats.forEach(x=>{x.addEventListener("click",e=>{if(!e.target.closest(".kc-open"))pick(x)});
-    x.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(x)}})});
-  box.querySelectorAll(".kb-filter button").forEach(b=>b.onclick=()=>{box.querySelectorAll(".kb-filter button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-    slats.forEach(x=>x.hidden=!!b.dataset.s&&x.dataset.s!==b.dataset.s);
-    const cur=slats.find(x=>x.classList.contains("on")&&!x.hidden);if(!cur)pick(slats.find(x=>!x.hidden))});
+  box.innerHTML=`<div class="kl">
+    <article class="kl-card" aria-live="polite"><div class="kl-pic"><img alt=""></div>
+      <div class="kl-txt"><span class="kl-no"></span><span class="kl-series"></span><h3 class="kl-name"></h3><p class="kl-d"></p>
+      <button type="button" class="kl-open kc-open">⤢ <span class="kl-s"></span></button></div></article>
+    <div class="kl-shelves">${S.map(b=>`<section class="kl-shelf"><header><bdi>${b}</bdi><i>${C.filter(c=>c.b===b).length}</i></header>
+      <div class="kl-row">${C.filter(c=>c.b===b).map(c=>`<button type="button" class="kl-kid" style="--c:${c.c}" data-k="${c.k}" aria-label="${c.en}">
+        <img src="characters/kids/cut/${c.k}.jpg?v=1" alt="" loading="lazy"><span class="kl-tag">${bi(c.ar,c.en)}</span></button>`).join("")}</div></section>`).join("")}</div></div>`;
+  const kids=[...box.querySelectorAll(".kl-kid")],card=box.querySelector(".kl-card"),q=c=>card.querySelector(c),op=q(".kl-open");
+  function pick(k){const c=C.find(x=>x.k===k);kids.forEach(x=>{const on=x.dataset.k===k;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});
+    card.style.setProperty("--c",c.c);card.classList.remove("in");void card.offsetWidth;card.classList.add("in");
+    q(".kl-pic img").src=`characters/kids/cut/${c.k}.jpg?v=1`;q(".kl-pic img").alt=c.en;
+    q(".kl-no").textContent=String(nIn(c)).padStart(2,"0");q(".kl-series").innerHTML=`<bdi>${c.b}</bdi>`;
+    q(".kl-name").innerHTML=bi(c.ar,c.en);q(".kl-d").innerHTML=bi(c.dar,c.den);q(".kl-s").innerHTML=bi(c.s[0],c.s[1]);
+    op.dataset.zoom=`characters/kids/${c.k}.jpg`;op.dataset.ar=c.ar;op.dataset.en=c.en}
+  kids.forEach(x=>x.onclick=()=>{pick(x.dataset.k);if(matchMedia("(max-width:900px)").matches&&card.getBoundingClientRect().top<0)card.scrollIntoView({behavior:"smooth",block:"start"})});
+  pick(C[0].k);
 })();
 /* ---------- CV downloads: the viewer saves the PDF through the downloads capability ---------- */
 (function(){
