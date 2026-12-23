@@ -1842,6 +1842,18 @@ html[dir="ltr"] .ai-guide img{transform:scaleX(-1)}
 .pe-chips{display:flex;gap:6px;flex-wrap:wrap}
 .pe-chips span{padding:.35rem .75rem;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--ink);font:700 .78rem/1 var(--rnd),sans-serif}
 @media (max-width:860px){.pe{grid-template-columns:1fr}.pe-media>video,.pe-media>img{width:min(78%,300px)}}
+
+/* AI: video | prompt | image */
+.ai3{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);align-items:stretch}
+.ai3 .editor,.ai3 .output{grid-column:auto}
+.ai-vid{position:relative;margin:0;border-radius:24px;overflow:hidden;background:#140d10;min-height:380px;cursor:pointer}
+.ai-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ai-vid figcaption{position:absolute;top:14px;inset-inline-start:14px;z-index:2;display:flex;gap:8px;align-items:center;padding:.3rem .8rem;border-radius:999px;background:rgba(255,255,255,.9);font-size:.75rem;font-weight:800;color:var(--ink)}
+.ai-vid figcaption small{font-family:ui-monospace,monospace;color:var(--pink,#E8508A)}
+.ai-vid,.ai3 .ai-out{outline:3px solid transparent;outline-offset:4px;transition:outline-color .3s}
+.ai-vid.act,.ai3 .ai-out.act{outline-color:var(--accent)}
+.ai3 .ai-out{cursor:pointer}
+@media (max-width:900px){.ai3{grid-template-columns:1fr}.ai-vid{min-height:0;aspect-ratio:16/9}}
 </style>
 </head>
 <body>
@@ -2708,15 +2720,16 @@ html[dir="ltr"] .ai-guide img{transform:scaleX(-1)}
     <div class="tt"><h2><span class="la">التصميم بالذكاء الاصطناعي</span><span class="le">AI & prompt design</span></h2><span class="en-sub la">AI & prompt design</span></div>
     <p class="lead"><span class="la">البرومبت مفكّك لأجزاء، وجنبه النتيجة.</span><span class="le">The prompt broken into parts, next to its result.</span></p>
   </header>
-  <div class="grid12">
+  <div class="grid12 ai3">
+    <figure class="ai-vid rv act" tabindex="0" aria-label="Show the video prompt"><video src="ai/jewel-reel.mp4" muted loop playsinline data-autoplay preload="none" aria-label="AI video: macro shot of a gold ring paved with multicoloured gemstones"></video><figcaption><span class="la">الفيديو الناتج</span><span class="le">Output video</span><small>16:9</small></figcaption></figure>
     <div class="editor rv">
-      <div class="ed-top"><span class="dots"><i></i><i></i><i></i></span><span class="label" style="color:var(--pink3)">prompt.txt</span></div>
-      <p class="code" id="prompt"><span class="pf">/imagine</span> <span class="tk tk-a">extreme close-up portrait of a young woman, honey-blonde box braids wrapped in multicoloured thread, freckles across her nose and cheeks, piercing pale blue eyes looking straight into the lens, three yellow paint stripes on each cheek, small silver hoop earrings, black choker and layered necklaces</span>, <span class="tk tk-b">plain mid-grey studio backdrop</span>, <span class="tk tk-c">raw editorial beauty photography, hyper-detailed natural skin texture and pores, slightly high camera angle, intense mood</span>, <span class="tk tk-d">soft frontal key light, 100mm macro lens, f/8, sharp focus on the eyes</span> --ar 1:1</p>
+      <div class="ed-top"><span class="dots"><i></i><i></i><i></i></span><span class="label" style="color:var(--pink3)">prompt.txt · <b id="aiFor">video</b></span></div>
+      <p class="code" id="prompt"><span class="pf">/video</span> <span class="tk tk-a">extreme macro slow push-in over a dome-shaped gold ring fully paved with multicoloured gemstones, facets sparkling as the light moves</span>, <span class="tk tk-b">dark velvet ring box, deep moody shadows</span>, <span class="tk tk-c">cinematic luxury jewelry commercial, shallow depth of field, creamy bokeh</span>, <span class="tk tk-d">warm golden key light, slow camera move, 24fps, 10s</span> --ar 16:9</p>
       <div class="legend"><span><span class="tk tk-a">■</span> Subject</span><span><span class="tk tk-b">■</span> Setting</span><span><span class="tk tk-c">■</span> Style</span><span><span class="tk tk-d">■</span> Light · Camera</span></div>
-      <div class="ed-foot"><span class="label" id="aiTool" style="color:var(--pink3)">AI image · 1:1</span><button class="copy" id="copyBtn"><span class="la">نسخ البرومبت</span><span class="le">Copy prompt</span></button></div>
+      <div class="ed-foot"><span class="label" id="aiTool" style="color:var(--pink3)">AI video · 16:9</span><button class="copy" id="copyBtn"><span class="la">نسخ البرومبت</span><span class="le">Copy prompt</span></button></div>
     </div>
     <div class="output rv">
-      <figure class="ai-out sq"><img class="on" src="ai/braids-portrait.webp" alt="AI image: extreme close-up portrait of a young woman with honey-blonde box braids wrapped in coloured thread, freckles, pale blue eyes and yellow paint stripes on her cheeks" loading="lazy"><img src="ai/jewel-portrait.webp" alt="AI image: an elegant woman in an ivory silk blouse wearing a sapphire butterfly necklace, holding a hellebore stem" loading="lazy"><img src="ai/jewel-closeup.webp" alt="AI image: close-up of a woman in profile wearing a sapphire cuff with a diamond flower" loading="lazy"><figcaption><span class="la" id="aiCapAr">الصورة الناتجة</span><span class="le" id="aiCapEn">Output image</span><small id="aiRatio">1:1</small></figcaption><div class="ai-sw" role="group" aria-label="Examples"><button type="button" aria-pressed="true" data-i="0">01</button><button type="button" aria-pressed="false" data-i="1">02</button><button type="button" aria-pressed="false" data-i="2">03</button></div></figure><div class="ai-guide" aria-live="polite"><span class="ksw-say"></span><img loading="lazy" src="mascot/point.webp?v=3" alt=""></div>
+      <figure class="ai-out sq" tabindex="0"><img class="on" src="ai/braids-portrait.webp" alt="AI image: extreme close-up portrait of a young woman with honey-blonde box braids wrapped in coloured thread, freckles, pale blue eyes and yellow paint stripes on her cheeks" loading="lazy"><img src="ai/jewel-portrait.webp" alt="AI image: an elegant woman in an ivory silk blouse wearing a sapphire butterfly necklace, holding a hellebore stem" loading="lazy"><img src="ai/jewel-closeup.webp" alt="AI image: close-up of a woman in profile wearing a sapphire cuff with a diamond flower" loading="lazy"><figcaption><span class="la" id="aiCapAr">الصورة الناتجة</span><span class="le" id="aiCapEn">Output image</span><small id="aiRatio">1:1</small></figcaption><div class="ai-sw" role="group" aria-label="Examples"><button type="button" aria-pressed="true" data-i="0">01</button><button type="button" aria-pressed="false" data-i="1">02</button><button type="button" aria-pressed="false" data-i="2">03</button></div></figure><div class="ai-guide" aria-live="polite"><span class="ksw-say"></span><img loading="lazy" src="mascot/point.webp?v=3" alt=""></div>
     </div>
   </div>
 
@@ -3843,13 +3856,18 @@ const gb=document.getElementById("gridBtn");
 gb.addEventListener("click",()=>{const on=gb.getAttribute("aria-pressed")!=="true";gb.setAttribute("aria-pressed",on);book.classList.toggle("grid-on",on)});
 const cb=document.getElementById("copyBtn");
 /* AI output: a video and two images, each with its own prompt */
-(function(){const sw=document.querySelector(".ai-sw");if(!sw)return;const fig=document.querySelector(".ai-out"),media=[...fig.querySelectorAll(":scope>video,:scope>img")],pr=document.getElementById("prompt");
-  const P=[pr.innerHTML,'<span class="pf">/imagine</span> <span class="tk tk-a">an elegant young woman with sleek black hair in a low bun, ivory silk high-neck blouse, holding a stem of pale green hellebore, wearing a butterfly necklace, ear climber and bracelet in diamonds and ombre blue sapphires, a diamond leaf ring</span>, <span class="tk tk-b">seamless pure white studio</span>, <span class="tk tk-c">photorealistic high-jewelry editorial, luxury magazine campaign, natural skin texture</span>, <span class="tk tk-d">soft even beauty light, medium format, 85mm, f/5.6, waist-up</span> --ar 4:5','<span class="pf">/imagine</span> <span class="tk tk-a">close-up of an elegant young woman in three-quarter profile, hand raised to her ear, a wide cuff paved with deep blue sapphires and a large diamond flower, a butterfly ear climber</span>, <span class="tk tk-b">seamless white studio</span>, <span class="tk tk-c">photorealistic luxury jewelry campaign, dewy skin with real texture and pores</span>, <span class="tk tk-d">soft frontal beauty light, 100mm macro, f/8, razor-sharp gemstone facets</span> --ar 4:5'];
-  const vid=media[0],tool=document.getElementById("aiTool"),ra=document.getElementById("aiRatio"),ca=document.getElementById("aiCapAr"),ce=document.getElementById("aiCapEn");
-  sw.querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,isV=false,sq=i===0;fig.classList.toggle("sq",sq);sw.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-    media.forEach((m,k)=>m.classList.toggle("on",k===i));fig.classList.toggle("wide",isV);
-    tool.textContent=sq?"AI image · 1:1":"AI image · 4:5";ra.textContent=sq?"1:1":"4:5";ca.textContent=isV?"الفيديو الناتج":"الصورة الناتجة";ce.textContent=isV?"Output video":"Output image";
-    pr.style.opacity=0;setTimeout(()=>{pr.innerHTML=P[i];pr.style.opacity=1},180)})})();
+(function(){const sw=document.querySelector(".ai-sw");if(!sw)return;const fig=document.querySelector(".ai-out"),media=[...fig.querySelectorAll(":scope>img")],pr=document.getElementById("prompt"),vf=document.querySelector(".ai-vid");
+  const VP=pr.innerHTML,P=['<span class="pf">/imagine</span> <span class="tk tk-a">extreme close-up portrait of a young woman, honey-blonde box braids wrapped in multicoloured thread, freckles across her nose and cheeks, piercing pale blue eyes looking straight into the lens, three yellow paint stripes on each cheek, small silver hoop earrings, black choker and layered necklaces</span>, <span class="tk tk-b">plain mid-grey studio backdrop</span>, <span class="tk tk-c">raw editorial beauty photography, hyper-detailed natural skin texture and pores, slightly high camera angle, intense mood</span>, <span class="tk tk-d">soft frontal key light, 100mm macro lens, f/8, sharp focus on the eyes</span> --ar 1:1','<span class="pf">/imagine</span> <span class="tk tk-a">an elegant young woman with sleek black hair in a low bun, ivory silk high-neck blouse, holding a stem of pale green hellebore, wearing a butterfly necklace, ear climber and bracelet in diamonds and ombre blue sapphires, a diamond leaf ring</span>, <span class="tk tk-b">seamless pure white studio</span>, <span class="tk tk-c">photorealistic high-jewelry editorial, luxury magazine campaign, natural skin texture</span>, <span class="tk tk-d">soft even beauty light, medium format, 85mm, f/5.6, waist-up</span> --ar 4:5','<span class="pf">/imagine</span> <span class="tk tk-a">close-up of an elegant young woman in three-quarter profile, hand raised to her ear, a wide cuff paved with deep blue sapphires and a large diamond flower, a butterfly ear climber</span>, <span class="tk tk-b">seamless white studio</span>, <span class="tk tk-c">photorealistic luxury jewelry campaign, dewy skin with real texture and pores</span>, <span class="tk tk-d">soft frontal beauty light, 100mm macro, f/8, razor-sharp gemstone facets</span> --ar 4:5'];
+  const tool=document.getElementById("aiTool"),ra=document.getElementById("aiRatio"),fr=document.getElementById("aiFor");let img=0;
+  function show(html){pr.style.opacity=0;setTimeout(()=>{pr.innerHTML=html;pr.style.opacity=1},180)}
+  function pickVideo(){vf.classList.add("act");fig.classList.remove("act");tool.textContent="AI video · 16:9";fr.textContent="video";show(VP)}
+  function pickImage(i){img=i;const sq=i===0;fig.classList.toggle("sq",sq);sw.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.i===i));
+    media.forEach((m,k)=>m.classList.toggle("on",k===i));vf.classList.remove("act");fig.classList.add("act");
+    tool.textContent=sq?"AI image · 1:1":"AI image · 4:5";ra.textContent=sq?"1:1":"4:5";fr.textContent="image";show(P[i])}
+  sw.querySelectorAll("button").forEach(b=>b.onclick=e=>{e.stopPropagation();pickImage(+b.dataset.i)});
+  fig.addEventListener("click",()=>pickImage(img));vf.addEventListener("click",pickVideo);
+  [fig,vf].forEach(el=>el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}}));
+})();
 cb.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(document.getElementById("prompt").innerText);cb.dataset.ok=1;cb.style.background="var(--accent)";setTimeout(()=>cb.style.background="",1200)}catch(e){}});
 </script>
 
