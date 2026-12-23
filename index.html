@@ -1829,7 +1829,18 @@ html[dir="ltr"] .ai-guide img{transform:scaleX(-1)}
 .ai-vid,.ai3 .ai-out{outline:3px solid transparent;outline-offset:4px;transition:outline-color .3s}
 .ai-vid.act,.ai3 .ai-out.act{outline-color:var(--accent)}
 .ai3 .ai-out{cursor:pointer}
-@media (max-width:900px){.ai3{grid-template-columns:1fr}.ai-vid{min-height:0;aspect-ratio:16/9}}
+
+.ai3{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.ai3 .ai-vid{grid-column:1/-1;min-height:0;aspect-ratio:16/9}
+.ai-snd{position:absolute;bottom:16px;inset-inline-end:16px;z-index:3;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:.6rem 1.05rem;background:rgba(255,255,255,.92);color:var(--ink);font:800 .85rem/1 var(--f-ar),sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .2s}
+.ai-snd:hover{transform:scale(1.05)}
+.ai-snd .w,.ai-snd .t-off{display:none}
+.ai-snd[aria-pressed="true"] .w{display:inline}.ai-snd[aria-pressed="true"] .x{display:none}
+.ai-snd[aria-pressed="true"] .t-on{display:none}.ai-snd[aria-pressed="true"] .t-off{display:inline}
+html[data-lang="ar"] .ai-snd .le,html[data-lang="en"] .ai-snd .la{display:none!important}
+.ai-snd[aria-pressed="false"]{animation:sndPulse 2.2s ease-in-out infinite}
+@keyframes sndPulse{50%{box-shadow:0 0 0 8px rgba(255,255,255,.25),0 8px 20px rgba(0,0,0,.25)}}
+@media (max-width:900px){.ai-snd{padding:.4rem .75rem;font-size:.72rem;bottom:10px;inset-inline-end:10px}.ai3{grid-template-columns:1fr}.ai-vid{min-height:0;aspect-ratio:16/9}}
 </style>
 </head>
 <body>
@@ -2696,7 +2707,7 @@ html[dir="ltr"] .ai-guide img{transform:scaleX(-1)}
     <p class="lead"><span class="la">البرومبت مفكّك لأجزاء، وجنبه النتيجة.</span><span class="le">The prompt broken into parts, next to its result.</span></p>
   </header>
   <div class="grid12 ai3">
-    <figure class="ai-vid rv act" tabindex="0" aria-label="Show the video prompt"><video src="ai/jewel-reel.mp4" muted loop playsinline data-autoplay preload="none" aria-label="AI video: macro shot of a gold ring paved with multicoloured gemstones"></video><figcaption><span class="la">الفيديو الناتج</span><span class="le">Output video</span><small>16:9</small></figcaption></figure>
+    <figure class="ai-vid rv act" tabindex="0" aria-label="Show the video prompt"><video src="ai/jewel-reel.mp4" muted loop playsinline data-autoplay preload="none" aria-label="AI video: macro shot of a gold ring paved with multicoloured gemstones"></video><figcaption><span class="la">الفيديو الناتج</span><span class="le">Output video</span><small>16:9</small></figcaption><button type="button" class="ai-snd" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 5 6m0-6-5 6"/></svg><span class="la t-on">شغّل الصوت</span><span class="le t-on">Sound on</span><span class="la t-off">اكتم الصوت</span><span class="le t-off">Mute</span></button></figure>
     <div class="editor rv">
       <div class="ed-top"><span class="dots"><i></i><i></i><i></i></span><span class="label" style="color:var(--pink3)">prompt.txt · <b id="aiFor">video</b></span></div>
       <p class="code" id="prompt"><span class="pf">/video</span> <span class="tk tk-a">extreme macro slow push-in over a dome-shaped gold ring fully paved with multicoloured gemstones, facets sparkling as the light moves</span>, <span class="tk tk-b">dark velvet ring box, deep moody shadows</span>, <span class="tk tk-c">cinematic luxury jewelry commercial, shallow depth of field, creamy bokeh</span>, <span class="tk tk-d">warm golden key light, slow camera move, 24fps, 10s</span> --ar 16:9</p>
@@ -4267,6 +4278,14 @@ addEventListener("DOMContentLoaded",function(){
   new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on){measure();kick()}},{rootMargin:"100px 0px"}).observe(sx);
   addEventListener("scroll",()=>{if(on)kick()},{passive:true});
   addEventListener("resize",()=>{measure();kick()});measure();read();cur=tgt;frame();
+})();
+</script>
+
+<script>
+/* jewelry video: sound toggle (autoplay must start muted) */
+(function(){const b=document.querySelector(".ai-snd");if(!b)return;const v=b.closest(".ai-vid").querySelector("video");
+  b.addEventListener("click",e=>{e.stopPropagation();const on=v.muted;v.muted=!on;if(on){v.currentTime=0;v.volume=1;v.play().catch(()=>{})}b.setAttribute("aria-pressed",on)});
+  v.addEventListener("pause",()=>{if(!v.muted&&!v.ended){}});
 })();
 </script>
 </body>
