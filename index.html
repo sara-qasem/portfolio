@@ -2943,13 +2943,15 @@ window.SQ_KIDS=[{"k": "danny", "en": "Danny", "ar": "داني", "b": "Talking Ti
   /* cast lineup + character sheet: the picked kid stands big in the middle, the rest step back; the sheet beside shows turnaround, palette and zoom */
   const PAL={"anna": ["#AB7899", "#6B3D2F", "#341509", "#EDC4AA", "#DFA270"], "ben": ["#1F1009", "#C4AD6A", "#9E7648", "#603E26", "#DCBEA6"], "charlie": ["#341915", "#3B4A57", "#6B3A2B", "#6F7776", "#EA9D70"], "classmate": ["#E38987", "#B46A72", "#2B0C0B", "#582C28", "#885049"], "danny": ["#6D635F", "#4074B1", "#474343", "#D9B59C", "#2A558A"], "emma": ["#283356", "#6D2E24", "#975041", "#3C120D", "#4982BB"], "jack": ["#5F2426", "#242323", "#855040", "#C0B2AF", "#9D7A6F"], "john": ["#102B6D", "#3C61A5", "#D39876", "#A97055", "#361B0E"], "kate": ["#D28883", "#B05263", "#151921", "#EEBAA9", "#8A2D44"], "leo": ["#A63731", "#7A2C22", "#2E3A47", "#4D5967", "#E1BDA7"], "lucas": ["#E9A76E", "#BF7E59", "#431B13", "#C6C1BE", "#3A4761"], "mia": ["#526075", "#D69F75", "#808897", "#F1C782", "#B17546"], "millie": ["#7F4128", "#3E1C11", "#B36548", "#363F53", "#DB9073"], "nora": ["#DB8E8A", "#6F8098", "#435268", "#E5B7AC", "#291A17"], "oliver": ["#B09DB5", "#E1A387", "#E6D6D1", "#7D8C93", "#BF7350"], "rose": ["#EAC058", "#130C08", "#AD7B58", "#382C27", "#3F5570"], "ruby": ["#140E14", "#EAAAA3", "#69839C", "#CC8387", "#372F37"], "yellow-dress": ["#E8AC4D", "#C2853D", "#F8C66D", "#201B18", "#E4CFBC"]};
   const nIn=c=>C.filter(x=>x.b===c.b).indexOf(c)+1;
+  /* the front view is the sharp 4K re-render (transparent webp); the other angles stay the sheet crops */
+  const SRC=i=>/-1$/.test(i)?`characters/kids/cut/${i.slice(0,-2)}-hero.webp?v=1`:`characters/kids/cut/${i}.jpg?v=2`;
   const VW=c=>{const seen=new Set();return c.v.filter(v=>!v.f&&!seen.has(v.i)&&seen.add(v.i))};
   const Z=[["full","كامل","Full"],["face","الوجه","Face"],["fit","اللبس","Outfit"],["shoe","الحذاء","Shoes"]];
   box.innerHTML=`<div class="kq">
     <div class="kq-stage" tabindex="0" aria-label="Cast lineup">
       <div class="kq-tabs" role="group" aria-label="Series">${S.map(b=>`<button type="button" data-s="${b}"><bdi>${b}</bdi></button>`).join("")}</div>
       <div class="kq-title"><h3 class="kq-name"></h3><span class="kq-no"></span><span class="kq-concept"></span></div>
-      <div class="kq-line">${C.map((c,i)=>`<button type="button" class="kq-k" data-i="${i}" aria-label="${c.en}"><span class="kq-z"><img src="characters/kids/cut/${c.k}-1.jpg?v=2" alt="" draggable="false"></span></button>`).join("")}</div>
+      <div class="kq-line">${C.map((c,i)=>`<button type="button" class="kq-k" data-i="${i}" aria-label="${c.en}"><span class="kq-z"><img src="${SRC(c.k+"-1")}" alt="" draggable="false"></span></button>`).join("")}</div>
       <div class="kq-count"><b class="kq-cur">01</b><span>/ ${String(C.length).padStart(2,"0")}</span><small class="kq-ser"></small></div>
       <div class="kq-zoom" role="group" aria-label="Zoom">${Z.map(([k,a,e],n)=>`<button type="button" data-z="${k}" aria-pressed="${!n}">${bi(a,e)}</button>`).join("")}</div>
       <div class="kq-nav"><button type="button" class="kq-p" aria-label="Previous">‹</button><button type="button" class="kq-n" aria-label="Next">›</button></div>
@@ -2976,13 +2978,13 @@ window.SQ_KIDS=[{"k": "danny", "en": "Danny", "ar": "داني", "b": "Talking Ti
     box.querySelectorAll(".kq-tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===c.b));
     const t=q(".kq-title");t.classList.remove("in");void t.offsetWidth;t.classList.add("in");
     q(".kq-quote").innerHTML=bi(c.dar,c.den);
-    q(".kq-turn").innerHTML=VW(c).map((v,n)=>`<button type="button" data-img="${v.i}" aria-pressed="${!n}"><span><img src="characters/kids/cut/${v.i}.jpg?v=2" alt="" loading="lazy"></span><small>${bi(v.ar,v.en)}</small></button>`).join("");
+    q(".kq-turn").innerHTML=VW(c).map((v,n)=>`<button type="button" data-img="${v.i}" aria-pressed="${!n}"><span><img src="${SRC(v.i)}" alt="" loading="lazy"></span><small>${bi(v.ar,v.en)}</small></button>`).join("");
     q(".kq-pal").innerHTML=(PAL[c.k]||[]).map(h=>`<i style="--h:${h}"><b>${h}</b></i>`).join("");
     q(".kq-s").innerHTML=bi(c.s[0],c.s[1]);const op=q(".kq-open");op.dataset.zoom=`characters/kids/${c.k}.jpg`;op.dataset.ar=c.ar;op.dataset.en=c.en;
-    ks.forEach((k,n)=>{if(n!==cur)k.querySelector("img").src=`characters/kids/cut/${C[n].k}-1.jpg?v=2`})}
+    ks.forEach((k,n)=>{if(n!==cur)k.querySelector("img").src=SRC(C[n].k+"-1")})}
   q(".kq-turn").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
     q(".kq-turn").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-    const im=ks[cur].querySelector("img");im.classList.remove("sw");void im.offsetWidth;im.classList.add("sw");im.src=`characters/kids/cut/${b.dataset.img}.jpg?v=2`});
+    const im=ks[cur].querySelector("img");im.classList.remove("sw");void im.offsetWidth;im.classList.add("sw");im.src=SRC(b.dataset.img)});
   ks.forEach((k,i)=>k.onclick=()=>{if(i!==cur)pick(i)});
   q(".kq-p").onclick=()=>pick(cur-1);q(".kq-n").onclick=()=>pick(cur+1);
   box.querySelectorAll(".kq-zoom button").forEach(b=>b.onclick=()=>zoom(b.dataset.z));
